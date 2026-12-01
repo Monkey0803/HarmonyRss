@@ -752,6 +752,11 @@ struct Index {
     indexPageMap(name, pageInfos, {
       navPathStack: this.navPathStack,
       scrollers: this.routeScrollers,
+      onAddFeedRequest: (text: string): void => {
+        this.pendingAddText = text;
+        this.addSheetMode = 'feed';
+        this.showAddSheet = true;
+      },
       titleOptions: (title: ResourceStr): HdsNavigationTitleBarOptions => indexTitleOptions(title),
       articleTitleOptions: (): HdsNavigationTitleBarOptions => this.articleTitleOptions(),
       dynamicHideParams: (): DynamicHideParams => indexDynamicHideParams()

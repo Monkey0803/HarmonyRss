@@ -4697,6 +4697,38 @@
       "value": "%1$s，更多操作"
     },
     {
+      "name": "discover_add_prompt",
+      "value": "找不到想訂閱的內容？"
+    },
+    {
+      "name": "discover_add_link",
+      "value": "透過連結新增"
+    },
+    {
+      "name": "subs_link_hint",
+      "value": "輸入 RSS、網站或個人主頁連結（每行一個）"
+    },
+    {
+      "name": "subs_find",
+      "value": "尋找訂閱"
+    },
+    {
+      "name": "subs_advanced",
+      "value": "進階設定"
+    },
+    {
+      "name": "subs_via_rsshub",
+      "value": "透過 RSSHub"
+    },
+    {
+      "name": "subs_rsshub_choices",
+      "value": "透過 RSSHub 訂閱更多內容 · 點擊查看預覽"
+    },
+    {
+      "name": "subs_batch_preview",
+      "value": "確認匯入以下 %d 個連結"
+    },
+    {
       "name": "discover_health_validate",
       "value": "檢測有效性"
     }

@@ -127,6 +127,18 @@ export abstract class ArticleDatabase {
   }
 
   /**
+   * 幂等打开：还没开始打开则打开并等待完成，已开始则只等完成。
+   * 后台扩展 / 服务层可能先于界面读库，用它可以避免「库未打开 → 读到空数据」。
+   */
+  async ensureOpen(context: common.Context): Promise<void> {
+    if (!this.openStarted) {
+      await this.open(context);
+      return;
+    }
+    await this.whenReady();
+  }
+
+  /**
    * 等待库打开结束（成功或降级）。
    * open() 尚未开始时立即返回，避免旁路 Store 在测试 / 无库场景下永久挂起。
    */

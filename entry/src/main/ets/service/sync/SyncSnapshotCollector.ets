@@ -70,6 +70,15 @@ import { DedupeKeys } from '../DedupeKeys';
 
 import { DOMAIN, SYNC_SETTINGS_KEYS, TAG, DEFAULT_TEMPLATE_ID, sortedCopy, sameStringSet, sameRulePayload, ArticleSyncRow, flag, sameFeed, mergeSnapshot, sameArticleSnapshot, pickField, decodeSettings, sameSettings, feedKeyById as loadFeedKeys, tagNameById as loadTagNames, rulePayloadOf, loadHighlights } from './SyncCollectorShared';
 
+/**
+ * 是否可以为「同步记录里有、本地列表里没有」的订阅写删除墓碑（纯函数，便于单测）。
+ * 本地读到空列表但同步记录里还有订阅时，视为本次读取不可信（库未就绪 / 瞬时读空）：
+ * 一次空读不能把所有设备上的订阅批量删掉。
+ */
+export function shouldTombstoneFeeds(localCount: number, knownCount: number): boolean {
+  return localCount > 0 || knownCount === 0;
+}
+
 export class SyncSnapshotCollector {
   private readonly store: SyncStore;
   private readonly origin: string;
@@ -107,6 +116,11 @@ export class SyncSnapshotCollector {
     const known: Map<string, SyncRecord> = new Map<string, SyncRecord>();
     for (let i = 0; i < existing.length; i += 1) {
       known.set(existing[i].key, existing[i]);
+    }
+    // 读到空列表但同步记录里还有订阅：本次读取不可信，不写墓碑（否则会批量删掉各端订阅）。
+    if (!shouldTombstoneFeeds(feeds.length, existing.length)) {
+      hilog.info(DOMAIN, TAG, 'feed collect skipped: empty local read with %{public}d records', existing.length);
+      return 0;
     }
     const seen: Set<string> = new Set<string>();
     let changed: number = 0;

@@ -39,6 +39,7 @@ import { IndexRouteScrollers } from './IndexRouteScrollers';
 
 export interface IndexRouteContext {
   navPathStack: NavPathStack;
+  onAddFeedRequest: (text: string) => void;
   scrollers: IndexRouteScrollers;
   titleOptions: (title: ResourceStr) => HdsNavigationTitleBarOptions;
   articleTitleOptions: () => HdsNavigationTitleBarOptions;
@@ -350,7 +351,7 @@ export function indexPageMap(name: string, pageInfos: Object, config: IndexRoute
     } else if (name === RouterConstants.PAGE_DISCOVER) {
       HdsNavDestination() {
         ResponsiveContent() {
-          DiscoverView({ scroller: config.scrollers.discoverScroller })
+          DiscoverView({ scroller: config.scrollers.discoverScroller, onAddFeedRequest: config.onAddFeedRequest })
         }
       }
       .titleBar(config.titleOptions($r('app.string.discover_title')))

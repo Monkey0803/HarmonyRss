@@ -108,6 +108,8 @@ export class DiscoverCatalog {
       'https://sspai.com', DiscoverCategory.CN, ['cn', 'tech', 'productivity'], 88),
     new DiscoverFeed('阮一峰的网络日志', 'https://www.ruanyifeng.com/blog/atom.xml',
       'https://www.ruanyifeng.com', DiscoverCategory.CN, ['cn', 'dev', 'indie'], 85),
+    new DiscoverFeed('肘子的 Swift 记事本', 'https://fatbobman.com/zh/rss.xml',
+      'https://fatbobman.com/zh/', DiscoverCategory.CN, ['cn', 'tech', 'indie', 'apple', 'dev'], 70),
     new DiscoverFeed('V2EX', 'https://www.v2ex.com/index.xml',
       'https://www.v2ex.com', DiscoverCategory.CN, ['cn', 'tech', 'community'], 72),
     new DiscoverFeed('Hacker News 中文', 'https://hn.buzzing.cc/feed.xml',

@@ -249,6 +249,20 @@
       "popularity": 85
     },
     {
+      "title": "肘子的 Swift 记事本",
+      "feedUrl": "https://fatbobman.com/zh/rss.xml",
+      "siteUrl": "https://fatbobman.com/zh/",
+      "category": "cn",
+      "tags": [
+        "cn",
+        "tech",
+        "indie",
+        "apple",
+        "dev"
+      ],
+      "popularity": 70
+    },
+    {
       "title": "V2EX",
       "feedUrl": "https://www.v2ex.com/index.xml",
       "siteUrl": "https://www.v2ex.com",

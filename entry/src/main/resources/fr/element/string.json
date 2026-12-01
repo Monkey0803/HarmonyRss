@@ -4697,6 +4697,38 @@
       "value": "Autres actions pour %1$s"
     },
     {
+      "name": "discover_add_prompt",
+      "value": "Vous ne trouvez pas le contenu à suivre ?"
+    },
+    {
+      "name": "discover_add_link",
+      "value": "Ajouter par lien"
+    },
+    {
+      "name": "subs_link_hint",
+      "value": "Saisissez des liens RSS, de sites ou de profils (un par ligne)"
+    },
+    {
+      "name": "subs_find",
+      "value": "Chercher des flux"
+    },
+    {
+      "name": "subs_advanced",
+      "value": "Paramètres avancés"
+    },
+    {
+      "name": "subs_via_rsshub",
+      "value": "Via RSSHub"
+    },
+    {
+      "name": "subs_rsshub_choices",
+      "value": "Autres options via RSSHub · Touchez pour un aperçu"
+    },
+    {
+      "name": "subs_batch_preview",
+      "value": "Vérifiez %d liens avant de les importer"
+    },
+    {
       "name": "discover_health_validate",
       "value": "Vérifier la validité"
     }

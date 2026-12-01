@@ -66,6 +66,47 @@ export function normalizeFeedRetention(value: number): number {
   return 0;
 }
 
+/** 加载决策结果（纯字符串常量，避免字符串枚举在 ArkTS 下的兼容差异）。 */
+export class FeedLoadAction {
+  /** 库里已有订阅：直接以 RDB 为准。 */
+  static readonly DB: string = 'db';
+  /** 库空且尚未迁移：先尝试偏好库旧数据。 */
+  static readonly LEGACY: string = 'legacy';
+  /** 库空、无可迁移数据：播种内置源。 */
+  static readonly SEED: string = 'seed';
+  /** 库空且已迁移：用户确实删光了，如实返回空。 */
+  static readonly EMPTY: string = 'empty';
+}
+
+/**
+ * 加载决策（纯函数，便于单测）。
+ * 关键约束：迁移完成后 RDB 空 = 用户删光，绝不再复活偏好库旧副本或内置种子。
+ */
+export function planFeedLoad(dbAvailable: boolean, dbCount: number, migrated: boolean,
+  mirrorDirty: boolean, legacyCount: number, seedWhenEmpty: boolean): string {
+  if (dbAvailable && dbCount > 0) {
+    return FeedLoadAction.DB;
+  }
+  if (!dbAvailable) {
+    // 库打不开：镜像/旧副本是唯一数据源；已迁移且镜像干净时按实空处理，不播种。
+    if (legacyCount > 0) {
+      return FeedLoadAction.LEGACY;
+    }
+    if (migrated && !mirrorDirty) {
+      return FeedLoadAction.EMPTY;
+    }
+    return seedWhenEmpty ? FeedLoadAction.SEED : FeedLoadAction.EMPTY;
+  }
+  // 库可用但为空：尚未迁移 / 镜像比库新时才回灌旧数据，否则表示用户删光了。
+  if (!migrated || mirrorDirty) {
+    if (legacyCount > 0) {
+      return FeedLoadAction.LEGACY;
+    }
+    return seedWhenEmpty ? FeedLoadAction.SEED : FeedLoadAction.EMPTY;
+  }
+  return FeedLoadAction.EMPTY;
+}
+
 /** 全文策略归一。 */
 export function normalizeFeedFullTextMode(value: string): string {
   if (value === FullTextMode.AUTO || value === FullTextMode.ALWAYS || value === FullTextMode.NEVER) {
@@ -239,19 +280,48 @@ export function mergeFeedsForBackup(local: FeedSource[], incoming: BackupFeed[])
   return merged;
 }
 
+/**
+ * 把候选列表里「本地没有」的订阅补进结果（按归一化 URL 去重）。
+ * 用于「上次写库失败、偏好库镜像比库新」的恢复：库里的数据保留优先，只补缺的。
+ * 纯函数，返回新数组。
+ */
+export function mergeMissingFeeds(local: FeedSource[], incoming: FeedSource[]): FeedSource[] {
+  const merged: FeedSource[] = local.slice();
+  const seen: Set<string> = new Set<string>();
+  for (let i = 0; i < merged.length; i += 1) {
+    const key: string = feedMergeKey(merged[i].url, merged[i].id);
+    if (key.length > 0) {
+      seen.add(key);
+    }
+  }
+  for (let i = 0; i < incoming.length; i += 1) {
+    const candidate: FeedSource = incoming[i];
+    const key: string = feedMergeKey(candidate.url, candidate.id);
+    if (key.length === 0 || seen.has(key)) {
+      continue;
+    }
+    seen.add(key);
+    merged.push(candidate);
+  }
+  return merged;
+}
+
 export class FeedStore {
   private store: preferences.Preferences | undefined = undefined;
+  /** 最近一次 load 传入的上下文：偏好库镜像 / 迁移标记需要它懒打开。 */
+  private context: common.Context | undefined = undefined;
 
   /**
    * 从 RDB 读订阅源（v10 起的权威副本）。
-   * 库不可用 / 表还没建时返回空数组，调用方回退偏好库。
+   * 返回 undefined 表示「库不可用 / 查询失败」——与「确实没有订阅（空数组）」区分开，
+   * 避免一次读失败被当成用户删光而回退到旧副本或触发播种。
    */
-  private readFromDb(): FeedSource[] {
+  private readFromDb(): FeedSource[] | undefined {
     const store: relationalStore.RdbStore | undefined = articleDatabase.getStore();
-    const feeds: FeedSource[] = [];
     if (store === undefined) {
-      return feeds;
+      return undefined;
     }
+    const feeds: FeedSource[] = [];
     try {
       const rs: relationalStore.ResultSet = store.querySqlSync(
         'SELECT id, url, title, site_url, feed_group, etag, last_modified, last_updated,' +
@@ -290,17 +360,17 @@ export class FeedStore {
       }
     } catch (err) {
       const error: BusinessError = err as BusinessError;
-      console.error('FeedStore.readFromDb failed: ' + error.code.toString());
-      return [];
+      console.error('FeedStore.readFromDb failed: ' + error.message);
+      return undefined;
     }
     return feeds;
   }
 
-  /** 全量写 RDB（订阅量级是几百条，整体替换比逐条 diff 简单可靠）。 */
-  private writeDb(feeds: FeedSource[]): void {
+  /** 全量写 RDB（订阅量级是几百条，整体替换比逐条 diff 简单可靠）。返回是否写入成功。 */
+  private writeDb(feeds: FeedSource[]): boolean {
     const store: relationalStore.RdbStore | undefined = articleDatabase.getStore();
     if (store === undefined) {
-      return;
+      return false;
     }
     try {
       store.beginTransaction();
@@ -318,48 +388,101 @@ export class FeedStore {
               feed.notify, feed.markReadOnScroll, feed.failureCount, i]);
         }
         store.commit();
+        return true;
       } catch (inner) {
         store.rollBack();
         throw inner as Error;
       }
     } catch (err) {
       const error: BusinessError = err as BusinessError;
-      console.error('FeedStore.writeDb failed: ' + error.code.toString());
+      console.error('FeedStore.writeDb failed: ' + error.message);
+      return false;
     }
   }
 
   /**
-   * 打开偏好库并读出订阅源。
-   * seedWhenEmpty = true（默认）：没有有效数据时返回内置种子（首启体验）；
-   * false：如实返回空数组（后台任务用，避免用户删光订阅后又被种子写回文章）。
+   * 只回写抓取状态列（后台任务收尾专用）。
+   * 用逐行 UPDATE 而不是全表 DELETE+INSERT：抓取可能持续很久，期间用户新增 / 删除的订阅
+   * 不能被开始时读到的旧快照覆盖。行已被删除时 0 行受影响，静默跳过。
    */
-  async load(context: common.Context, seedWhenEmpty: boolean = true): Promise<FeedSource[]> {
-    // v10 起以 RDB 为准；读不到再回退偏好库（旧版本升级 / 数据库降级）。
-    const fromDb: FeedSource[] = this.readFromDb();
-    if (fromDb.length > 0) {
-      return fromDb;
+  updateFetchStates(feeds: FeedSource[]): void {
+    const store: relationalStore.RdbStore | undefined = articleDatabase.getStore();
+    if (store === undefined || feeds.length === 0) {
+      return;
     }
     try {
-      const store: preferences.Preferences =
-        await preferences.getPreferences(context, PreferencesConstants.STORE_NAME);
-      this.store = store;
-      const raw: preferences.ValueType =
-        store.getSync(PreferencesConstants.KEY_RSS_FEEDS, '');
-      const text: string = typeof raw === 'string' ? raw : '';
-      const stored: FeedSource[] = decodeFeedRecords(text);
-      if (stored.length > 0) {
-        // 首次升级：把偏好库里的订阅灌进 RDB，之后读写都走库（偏好库继续双写一版）。
-        this.writeDb(stored);
-        return stored;
+      store.beginTransaction();
+      try {
+        for (let i = 0; i < feeds.length; i += 1) {
+          const feed: FeedSource = feeds[i];
+          const values: relationalStore.ValuesBucket = {
+            'etag': feed.etag,
+            'last_modified': feed.lastModified,
+            'last_updated': feed.lastUpdated,
+            'last_error': feed.lastError,
+            'last_error_code': feed.lastErrorCode,
+            'failure_count': feed.failureCount
+          };
+          const byId: relationalStore.RdbPredicates =
+            new relationalStore.RdbPredicates(ArticleDbConstants.TABLE_FEEDS);
+          byId.equalTo('id', feed.id.length > 0 ? feed.id : feed.url);
+          const rows: number = store.updateSync(values, byId);
+          if (rows === 0) {
+            const byUrl: relationalStore.RdbPredicates =
+              new relationalStore.RdbPredicates(ArticleDbConstants.TABLE_FEEDS);
+            byUrl.equalTo('url', feed.url);
+            store.updateSync(values, byUrl);
+          }
+        }
+        store.commit();
+      } catch (inner) {
+        store.rollBack();
+        throw inner as Error;
       }
     } catch (err) {
       const error: BusinessError = err as BusinessError;
-      console.error('FeedStore.load failed: ' + error.code.toString());
+      console.error('FeedStore.updateFetchStates failed: ' + error.message);
     }
+  }
+
+  /** 懒打开偏好库（只作镜像 / 迁移标记，不再承担权威存储）。 */
+  private async ensurePreferences(): Promise<preferences.Preferences | undefined> {
+    if (this.store !== undefined) {
+      return this.store;
+    }
+    const context: common.Context | undefined = this.context;
+    if (context === undefined) {
+      return undefined;
+    }
+    try {
+      this.store = await preferences.getPreferences(context, PreferencesConstants.STORE_NAME);
+      return this.store;
+    } catch (err) {
+      const error: BusinessError = err as BusinessError;
+      console.error('FeedStore.getPreferences failed: ' + error.message);
+      return undefined;
+    }
+  }
+
+  /** 读偏好库里的旧订阅列表（只在迁移 / 降级回灌时使用）。 */
+  private async readLegacy(): Promise<FeedSource[]> {
+    const store: preferences.Preferences | undefined = await this.ensurePreferences();
+    if (store === undefined) {
+      return [];
+    }
+    try {
+      const raw: preferences.ValueType = store.getSync(PreferencesConstants.KEY_RSS_FEEDS, '');
+      const text: string = typeof raw === 'string' ? raw : '';
+      return decodeFeedRecords(text);
+    } catch (err) {
+      const error: BusinessError = err as BusinessError;
+      console.error('FeedStore.readLegacy failed: ' + error.message);
+      return [];
+    }
+  }
+
+  private buildSeeds(): FeedSource[] {
     const seeds: FeedSource[] = [];
-    if (!seedWhenEmpty) {
-      return seeds;
-    }
     for (let i = 0; i < DEFAULT_FEEDS.length; i += 1) {
       const seed: FeedSeed = DEFAULT_FEEDS[i];
       seeds.push(new FeedSource(seed.url, seed.title, seed.url, ''));
@@ -367,25 +490,141 @@ export class FeedStore {
     return seeds;
   }
 
-  /** 全量写回订阅源。 */
-  save(feeds: FeedSource[]): void {
-    const store: preferences.Preferences | undefined = this.store;
+  private async readFlag(key: string): Promise<boolean> {
+    const store: preferences.Preferences | undefined = await this.ensurePreferences();
+    if (store === undefined) {
+      return false;
+    }
+    try {
+      const raw: preferences.ValueType = store.getSync(key, '0');
+      if (typeof raw === 'string') {
+        return raw === '1';
+      }
+      return raw === true;
+    } catch (err) {
+      const error: BusinessError = err as BusinessError;
+      console.error('FeedStore.readFlag failed: ' + error.message);
+      return false;
+    }
+  }
+
+  private async writeFlag(key: string, value: boolean): Promise<void> {
+    const store: preferences.Preferences | undefined = await this.ensurePreferences();
     if (store === undefined) {
       return;
     }
-    // putSync 标注了可能抛异常，要求调用点 catch：写失败只影响下次启动的恢复。
     try {
-      store.putSync(PreferencesConstants.KEY_RSS_FEEDS, encodeFeeds(feeds));
+      store.putSync(key, value ? '1' : '0');
+      await store.flush();
     } catch (err) {
       const error: BusinessError = err as BusinessError;
-      console.error('FeedStore.putSync failed: ' + error.code.toString());
+      console.error('FeedStore.writeFlag failed: ' + error.message);
+    }
+  }
+
+  /**
+   * 把订阅列表镜像进偏好库（降级回滚 / 旧版本读取用）。
+   * dbOk = false 表示 RDB 没写成功：置脏标记，下次开库时用镜像回灌。
+   * 异步执行，绝不阻断主流程；失败只记日志。
+   */
+  private async mirrorPreferences(feeds: FeedSource[], dbOk: boolean): Promise<void> {
+    const store: preferences.Preferences | undefined = await this.ensurePreferences();
+    if (store === undefined) {
       return;
     }
-    store.flush().catch((err: BusinessError) => {
-      console.error('FeedStore.flush failed: ' + err.code.toString());
+    try {
+      store.putSync(PreferencesConstants.KEY_RSS_FEEDS, encodeFeeds(feeds));
+      await store.flush();
+      // 只有镜像确实写成功了，脏标记才有意义（否则标记本身也写不进去）。
+      store.putSync(PreferencesConstants.KEY_FEEDS_MIRROR_DIRTY, dbOk ? '0' : '1');
+      await store.flush();
+    } catch (err) {
+      const error: BusinessError = err as BusinessError;
+      console.error('FeedStore.mirrorPreferences failed: ' + error.message);
+    }
+  }
+
+  /**
+   * 读订阅源。
+   * seedWhenEmpty = true（默认）：从未迁移过且没有任何数据时返回内置种子（首启体验）；
+   * false：如实返回空数组（后台任务用，避免用户删光订阅后又被种子写回文章）。
+   *
+   * 库可用时 RDB 是唯一权威：库空且已迁移 = 用户删光，返回空，绝不复活旧副本。
+   */
+  async load(context: common.Context, seedWhenEmpty: boolean = true): Promise<FeedSource[]> {
+    this.context = context;
+    // 后台扩展 / 服务层可能先于界面读库：这里确保连接已打开，避免把「没开库」误判成「没有订阅」。
+    await articleDatabase.ensureOpen(context);
+    const fromDb: FeedSource[] | undefined = this.readFromDb();
+    if (fromDb !== undefined && fromDb.length > 0) {
+      const merged: FeedSource[] = await this.mergeMirrorIfDirty(fromDb);
+      this.mirrorPreferences(merged, true).catch((err: BusinessError) => {
+        console.error('FeedStore.mirror failed: ' + err.message);
+      });
+      console.info('FeedStore.load source=db count=' + merged.length.toString());
+      return merged;
+    }
+    const dbAvailable: boolean = fromDb !== undefined;
+    const dbCount: number = fromDb !== undefined ? fromDb.length : 0;
+    const migrated: boolean = await this.readFlag(PreferencesConstants.KEY_FEEDS_MIGRATED);
+    const dirty: boolean = await this.readFlag(PreferencesConstants.KEY_FEEDS_MIRROR_DIRTY);
+    const legacy: FeedSource[] = await this.readLegacy();
+    const action: string = planFeedLoad(dbAvailable, dbCount, migrated, dirty, legacy.length, seedWhenEmpty);
+    if (action === FeedLoadAction.LEGACY) {
+      const wrote: boolean = this.writeDb(legacy);
+      if (wrote) {
+        await this.writeFlag(PreferencesConstants.KEY_FEEDS_MIGRATED, true);
+      }
+      this.mirrorPreferences(legacy, wrote).catch((err: BusinessError) => {
+        console.error('FeedStore.mirror failed: ' + err.message);
+      });
+      console.info('FeedStore.load source=legacy count=' + legacy.length.toString() + ' db=' + wrote.toString());
+      return legacy;
+    }
+    if (action === FeedLoadAction.SEED) {
+      const seeds: FeedSource[] = this.buildSeeds();
+      const wrote: boolean = this.writeDb(seeds);
+      if (wrote) {
+        await this.writeFlag(PreferencesConstants.KEY_FEEDS_MIGRATED, true);
+      }
+      this.mirrorPreferences(seeds, wrote).catch((err: BusinessError) => {
+        console.error('FeedStore.mirror failed: ' + err.message);
+      });
+      console.info('FeedStore.load source=seed count=' + seeds.length.toString() + ' db=' + wrote.toString());
+      return seeds;
+    }
+    console.info('FeedStore.load source=empty count=0 db=' + dbAvailable.toString());
+    return [];
+  }
+
+  /**
+   * 上次写库失败留下的镜像（比库新）在库恢复后补回缺失订阅。
+   * 以库为准（同地址不覆盖库里的新设置），只补库里没有的；补完清脏标记。
+   */
+  private async mergeMirrorIfDirty(fromDb: FeedSource[]): Promise<FeedSource[]> {
+    const dirty: boolean = await this.readFlag(PreferencesConstants.KEY_FEEDS_MIRROR_DIRTY);
+    if (!dirty) {
+      return fromDb;
+    }
+    const legacy: FeedSource[] = await this.readLegacy();
+    const merged: FeedSource[] = mergeMissingFeeds(fromDb, legacy);
+    if (merged.length > fromDb.length) {
+      const wrote: boolean = this.writeDb(merged);
+      if (wrote) {
+        await this.writeFlag(PreferencesConstants.KEY_FEEDS_MIRROR_DIRTY, false);
+      }
+      return merged;
+    }
+    await this.writeFlag(PreferencesConstants.KEY_FEEDS_MIRROR_DIRTY, false);
+    return fromDb;
+  }
+
+  /** 全量写回订阅源：RDB 无条件写（权威），偏好库异步镜像。 */
+  save(feeds: FeedSource[]): void {
+    const dbOk: boolean = this.writeDb(feeds);
+    this.mirrorPreferences(feeds, dbOk).catch((err: BusinessError) => {
+      console.error('FeedStore.mirror failed: ' + err.message);
     });
-    // 双写：RDB 是权威副本，偏好库保留一版用于回滚 / 降级读取。
-    this.writeDb(feeds);
   }
 }
 

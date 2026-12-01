@@ -18,6 +18,7 @@ import {
   encodeFeedPayload
 } from '../../../main/ets/model/Sync';
 import { mergeSnapshot, sameArticleSnapshot, sameFeed } from '../../../main/ets/service/sync/SyncCollector';
+import { shouldTombstoneFeeds } from '../../../main/ets/service/sync/SyncSnapshotCollector';
 
 function feedRecord(payload: FeedPayload): SyncRecord {
   return new SyncRecord('feed:https://example.com/feed', SyncKinds.FEED, 100, false,
@@ -124,6 +125,23 @@ export default function syncCollectorTest() {
       const twice: ArticleStatePayload = mergeSnapshot(once, false, false, false, 0.6, 1200);
       // 第二轮值没变：不应再刷新时间戳，也不会被误判为脏。
       expect(encodeArticleStatePayload(twice)).assertEqual(encodeArticleStatePayload(once));
+    });
+
+    // ---------- 订阅墓碑空读保护 ----------
+
+    it('tombstone_skipped_when_local_read_is_empty', 0, () => {
+      // 同步记录里还有 3 个订阅，但本地这次读到 0 个：视为读失败，不写墓碑。
+      expect(shouldTombstoneFeeds(0, 3)).assertFalse();
+    });
+
+    it('tombstone_allowed_when_local_has_data', 0, () => {
+      // 本地有数据：缺失的（真正被删的）订阅才允许留墓碑传播删除。
+      expect(shouldTombstoneFeeds(2, 3)).assertTrue();
+    });
+
+    it('tombstone_allowed_when_nothing_known', 0, () => {
+      // 同步记录为空时没有可写墓碑的对象，放行不影响。
+      expect(shouldTombstoneFeeds(0, 0)).assertTrue();
     });
   });
 }

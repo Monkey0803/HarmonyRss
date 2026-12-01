@@ -4697,6 +4697,38 @@
       "value": "%1$s，更多操作"
     },
     {
+      "name": "discover_add_prompt",
+      "value": "没找到想订阅的内容？"
+    },
+    {
+      "name": "discover_add_link",
+      "value": "通过链接添加"
+    },
+    {
+      "name": "subs_link_hint",
+      "value": "输入 RSS、网站或个人主页链接（每行一个）"
+    },
+    {
+      "name": "subs_find",
+      "value": "查找订阅"
+    },
+    {
+      "name": "subs_advanced",
+      "value": "高级设置"
+    },
+    {
+      "name": "subs_via_rsshub",
+      "value": "通过 RSSHub"
+    },
+    {
+      "name": "subs_rsshub_choices",
+      "value": "通过 RSSHub 订阅更多内容 · 点击查看预览"
+    },
+    {
+      "name": "subs_batch_preview",
+      "value": "确认导入以下 %d 个链接"
+    },
+    {
       "name": "discover_health_validate",
       "value": "检测有效性"
     }

@@ -4697,6 +4697,38 @@
       "value": "Weitere Aktionen für %1$s"
     },
     {
+      "name": "discover_add_prompt",
+      "value": "Nicht gefunden, was du abonnieren möchtest?"
+    },
+    {
+      "name": "discover_add_link",
+      "value": "Über Link hinzufügen"
+    },
+    {
+      "name": "subs_link_hint",
+      "value": "RSS-, Website- oder Profillinks eingeben (einer pro Zeile)"
+    },
+    {
+      "name": "subs_find",
+      "value": "Feeds suchen"
+    },
+    {
+      "name": "subs_advanced",
+      "value": "Erweiterte Einstellungen"
+    },
+    {
+      "name": "subs_via_rsshub",
+      "value": "Über RSSHub"
+    },
+    {
+      "name": "subs_rsshub_choices",
+      "value": "Weitere Optionen über RSSHub · Für Vorschau antippen"
+    },
+    {
+      "name": "subs_batch_preview",
+      "value": "%d Links vor dem Import prüfen"
+    },
+    {
       "name": "discover_health_validate",
       "value": "Gültigkeit prüfen"
     }

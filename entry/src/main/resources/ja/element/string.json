@@ -4697,6 +4697,38 @@
       "value": "%1$s のその他の操作"
     },
     {
+      "name": "discover_add_prompt",
+      "value": "購読したいコンテンツが見つかりませんか？"
+    },
+    {
+      "name": "discover_add_link",
+      "value": "リンクから追加"
+    },
+    {
+      "name": "subs_link_hint",
+      "value": "RSS・ウェブサイト・プロフィールのリンクを入力（1行に1件）"
+    },
+    {
+      "name": "subs_find",
+      "value": "フィードを検索"
+    },
+    {
+      "name": "subs_advanced",
+      "value": "詳細設定"
+    },
+    {
+      "name": "subs_via_rsshub",
+      "value": "RSSHub 経由"
+    },
+    {
+      "name": "subs_rsshub_choices",
+      "value": "RSSHub 経由の購読候補 · タップしてプレビュー"
+    },
+    {
+      "name": "subs_batch_preview",
+      "value": "インポートする %d 件のリンクを確認"
+    },
+    {
       "name": "discover_health_validate",
       "value": "有効性を確認"
     }

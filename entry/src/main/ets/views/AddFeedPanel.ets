@@ -1,11 +1,10 @@
 /*
  * AddFeedPanel.ets — 「添加订阅源」可复用面板（纯状态管理 V2）。
  *
- * 三处复用：悬浮页签栏的底部面板（Index）、订阅源页签顶部卡片（SubscriptionsView）、
- * 系统分享进入的 SharePage。内部承载两阶段交互：
+ * 复用：全局添加面板（含发现页入口）和系统分享页。内部承载两阶段交互：
  *   阶段一 输入：多行地址 + 粘贴 / 添加按钮；
  *   阶段二 预览：可改标题、选分组、看条数与最新几条，确认后才落库。
- * 单地址走「输入 → 预览 → 确认」，多地址走「批量添加」（共享同一分组）。
+ * 单地址走「输入 → 预览 → 确认」，多地址先展示列表、确认后批量添加（共享同一分组）。
  */
 
 import { FeedPreview, PreviewItem, BatchResult } from '../model/FeedPreview';
@@ -23,6 +22,9 @@ import { MenuItemSpec, MenuSectionSpec, MenuSpec } from '../common/components/Me
 import { themePalette } from '../model/ThemePalette';
 import { ClearInputButton } from '../common/components/ClearInputButton';
 import { FeedPreviewItems } from './FeedPreviewItems';
+import { DEFAULT_RSSHUB_BASE, normalizeRssHubBase, RssHubKind, RssHubRoutes, RssHubSuggestion } from '../service/RssHubRoutes';
+import { settingsStore } from '../service/SettingsStore';
+import { Keyboard } from '@monkey0803/keyboard-kit';
 
 @ComponentV2
 export struct AddFeedPanel {
@@ -39,12 +41,21 @@ export struct AddFeedPanel {
   /** 关闭回调：由宿主收回弹层（如收起底部面板）。 */
   @Event onClose: () => void = () => {
   };
-  /** 初始输入（分享入口把解析出的地址传进来）；非空时优先于剪贴板预填。 */
+  /** 分享页或发现目录传入的初始地址；仅预填，不自动提交。 */
   @Param initialText: string = '';
   /** 成功添加一项 / 一批后回调，宿主据此关闭面板或刷新。 */
   @Event onSubmitResult: (added: boolean) => void = () => {
   };
 
+  @Local advancedOpen: boolean = false;
+  @Local rsshubBase: string = DEFAULT_RSSHUB_BASE;
+  @Local suggestions: RssHubSuggestion[] = [];
+  @Local routeCheckingUrl: string = '';
+  @Local batchUrls: string[] = [];
+  @Local lookupError: FeedError = FeedError.NONE;
+  @Local previewViaRssHub: boolean = false;
+  private rsshubPreviewUrls: string[] = [];
+  private active: boolean = false;
   @Local inputText: string = '';
   @Local submitting: boolean = false;
   /** 是否有待确认的预览（阶段二）。 */
@@ -66,21 +77,45 @@ export struct AddFeedPanel {
   private previewRequest: number = 0;
 
   aboutToAppear(): void {
+    this.active = true;
+    this.rsshubBase = normalizeRssHubBase(appSettings.rsshubBase);
     if (this.initialText.length > 0) {
       this.inputText = this.initialText;
     }
   }
 
   aboutToDisappear(): void {
+    this.persistBase();
+    this.active = false;
     this.previewRequest += 1;
   }
 
-  /** 读剪贴板：仅在用户点击粘贴控件（已获得临时授权）后调用。 */
+  private persistBase(): void {
+    const base: string = normalizeRssHubBase(this.rsshubBase);
+    this.rsshubBase = base;
+    if (appSettings.rsshubBase !== base) {
+      appSettings.rsshubBase = base;
+      settingsStore.save();
+    }
+  }
+
+  private changeInput(text: string): void {
+    this.previewRequest += 1;
+    this.inputText = text;
+    this.suggestions = [];
+    this.lookupError = FeedError.NONE;
+  }
+
+  /** 仅由系统粘贴安全控件授权后调用；不启动抓取或导入。 */
   private async fillFromClipboard(): Promise<void> {
+    const request: number = this.previewRequest;
     const text: string = await clipboardService.readText();
+    if (!this.active || request !== this.previewRequest || this.submitting) {
+      return;
+    }
     const urls: string[] = UrlText.extractUrls(text);
     if (urls.length > 0) {
-      this.inputText = urls.join('\n');
+      this.changeInput(urls.join('\n'));
     } else {
       Toast.show($r('app.string.err_empty_url'));
     }
@@ -90,35 +125,79 @@ export struct AddFeedPanel {
     if (this.submitting) {
       return;
     }
-    const input: string = this.inputText;
+    Keyboard.dismiss();
     const urls: string[] = UrlText.splitUrlLines(this.inputText);
     if (urls.length === 0) {
-      Toast.show($r('app.string.err_empty_url'));
+      this.lookupError = FeedError.EMPTY_URL;
       return;
     }
-    // 单地址：进入预览确认；多地址：批量添加。
-    if (urls.length === 1) {
-      this.submitting = true;
-      const request: number = ++this.previewRequest;
-      const choices: FeedPreview[] = await feedViewModel.previewFeeds(urls[0]);
-      if (request !== this.previewRequest) {
-        return;
+    this.lookupError = FeedError.NONE;
+    if (urls.length > 1) {
+      this.batchUrls = urls;
+      this.suggestions = [];
+      return;
+    }
+    this.persistBase();
+    this.suggestions = RssHubRoutes.suggest(urls[0], this.rsshubBase);
+    this.rsshubPreviewUrls = [];
+    this.submitting = true;
+    const request: number = ++this.previewRequest;
+    const choices: FeedPreview[] = await feedViewModel.previewFeeds(urls[0]);
+    if (!this.active || request !== this.previewRequest) {
+      return;
+    }
+    this.submitting = false;
+    this.lookupError = choices.length === 0 ? feedViewModel.errorCode : FeedError.NONE;
+    if (choices.length > 0) {
+      this.previewChoices = choices;
+      this.selectPreview(choices[0]);
+    }
+  }
+
+  /** 路由仅为候选；通过真实抓取后才可进入确认步骤。 */
+  private async inspectRoute(suggestion: RssHubSuggestion): Promise<void> {
+    if (this.submitting) {
+      return;
+    }
+    Keyboard.dismiss();
+    this.submitting = true;
+    this.routeCheckingUrl = suggestion.url;
+    this.lookupError = FeedError.NONE;
+    const request: number = ++this.previewRequest;
+    const choices: FeedPreview[] = await feedViewModel.previewFeeds(suggestion.url);
+    if (!this.active || request !== this.previewRequest) {
+      return;
+    }
+    this.submitting = false;
+    this.routeCheckingUrl = '';
+    if (choices.length === 0) {
+      this.lookupError = feedViewModel.errorCode;
+      return;
+    }
+    const combined: FeedPreview[] = this.previewChoices.slice();
+    for (let i: number = 0; i < choices.length; i += 1) {
+      const choice: FeedPreview = choices[i];
+      this.rsshubPreviewUrls.push(choice.resolvedUrl);
+      if (!combined.some((existing: FeedPreview): boolean => existing.resolvedUrl === choice.resolvedUrl)) {
+        combined.push(choice);
       }
-      this.submitting = false;
-      if (input !== this.inputText) {
-        return;
-      }
-      if (choices.length > 0) {
-        this.previewChoices = choices;
-        this.selectPreview(choices[0]);
-      }
+    }
+    this.previewChoices = combined;
+    this.selectPreview(choices[0]);
+  }
+
+  private async confirmBatch(): Promise<void> {
+    if (this.submitting || this.batchUrls.length === 0) {
       return;
     }
     this.submitting = true;
-    const result: BatchResult = await feedViewModel.addFeeds(this.inputText, this.draftGroup);
+    const request: number = ++this.previewRequest;
+    const result: BatchResult = await feedViewModel.addFeeds(this.batchUrls.join('\n'), this.draftGroup);
+    if (!this.active || request !== this.previewRequest) {
+      return;
+    }
     this.submitting = false;
-    Toast.show(
-      $r('app.string.subs_batch_result', result.added, result.duplicate, result.failed));
+    Toast.show($r('app.string.subs_batch_result', result.added, result.duplicate, result.failed));
     if (result.added > 0) {
       this.reset();
       this.onSubmitResult(true);
@@ -127,6 +206,7 @@ export struct AddFeedPanel {
 
   private selectPreview(preview: FeedPreview): void {
     this.pending = preview;
+    this.previewViaRssHub = this.rsshubPreviewUrls.indexOf(preview.resolvedUrl) >= 0;
     this.hasPreview = true;
     this.draftTitle = preview.title;
     this.previewUrl = preview.resolvedUrl;
@@ -137,12 +217,17 @@ export struct AddFeedPanel {
 
   private async confirm(): Promise<void> {
     const preview: FeedPreview | undefined = this.pending;
-    if (preview === undefined) {
+    if (preview === undefined || this.submitting) {
       return;
     }
     this.submitting = true;
+    const request: number = ++this.previewRequest;
     const ok: boolean = await feedViewModel.commitFeed(preview, this.draftTitle, this.draftGroup);
+    if (!this.active || request !== this.previewRequest) {
+      return;
+    }
     this.submitting = false;
+    this.lookupError = ok ? FeedError.NONE : feedViewModel.errorCode;
     if (ok) {
       this.reset();
       this.onSubmitResult(true);
@@ -153,12 +238,16 @@ export struct AddFeedPanel {
     this.previewRequest += 1;
     this.submitting = false;
     this.pending = undefined;
+    this.batchUrls = [];
+    this.suggestions = [];
+    this.rsshubPreviewUrls = [];
+    this.previewViaRssHub = false;
+    this.lookupError = FeedError.NONE;
     this.hasPreview = false;
     this.previewItems = [];
     this.previewChoices = [];
     this.groupEdit = false;
     this.draftNewGroup = '';
-    feedViewModel.errorCode = FeedError.NONE;
   }
 
   private reset(): void {
@@ -166,6 +255,11 @@ export struct AddFeedPanel {
     this.submitting = false;
     this.inputText = '';
     this.pending = undefined;
+    this.batchUrls = [];
+    this.suggestions = [];
+    this.rsshubPreviewUrls = [];
+    this.previewViaRssHub = false;
+    this.lookupError = FeedError.NONE;
     this.hasPreview = false;
     this.previewItems = [];
     this.previewChoices = [];
@@ -187,6 +281,52 @@ export struct AddFeedPanel {
    * 分组菜单：两个分区（分区头都是空，靠菜单分组分隔线区分）——
    * 分区 1「未分组 + 已有分组」，分区 2「新建分组」。
    */
+  private rssHubKindLabel(kind: string): ResourceStr {
+    if (kind === RssHubKind.GITHUB_COMMITS) {
+      return $r('app.string.discover_rsshub_kind_commits');
+    }
+    if (kind === RssHubKind.GITHUB_RELEASES) {
+      return $r('app.string.discover_rsshub_kind_releases');
+    }
+    if (kind === RssHubKind.GITHUB_ISSUES) {
+      return $r('app.string.discover_rsshub_kind_issues');
+    }
+    if (kind === RssHubKind.BILIBILI_VIDEO) {
+      return $r('app.string.discover_rsshub_kind_video');
+    }
+    if (kind === RssHubKind.BILIBILI_USER) {
+      return $r('app.string.discover_rsshub_kind_user_video');
+    }
+    if (kind === RssHubKind.YOUTUBE_CHANNEL) {
+      return $r('app.string.discover_rsshub_kind_channel');
+    }
+    if (kind === RssHubKind.YOUTUBE_USER) {
+      return $r('app.string.discover_rsshub_kind_user');
+    }
+    if (kind === RssHubKind.TWITTER_USER) {
+      return $r('app.string.discover_rsshub_kind_timeline');
+    }
+    if (kind === RssHubKind.WEIBO_USER) {
+      return $r('app.string.discover_rsshub_kind_timeline');
+    }
+    if (kind === RssHubKind.ZHIHU_USER) {
+      return $r('app.string.discover_rsshub_kind_activity');
+    }
+    if (kind === RssHubKind.JIANSHU_USER) {
+      return $r('app.string.discover_rsshub_kind_articles');
+    }
+    if (kind === RssHubKind.INSTAGRAM_USER) {
+      return $r('app.string.discover_rsshub_kind_posts');
+    }
+    if (kind === RssHubKind.DOUYIN_USER) {
+      return $r('app.string.discover_rsshub_kind_video');
+    }
+    if (kind === RssHubKind.MEDIUM_USER) {
+      return $r('app.string.discover_rsshub_kind_articles');
+    }
+    return $r('app.string.discover_rsshub_kind_route');
+  }
+
   @Builder
   GroupMenu() {
     AppMenu(this.groupMenuSpec());
@@ -291,14 +431,15 @@ export struct AddFeedPanel {
   @Builder
   InputPhase() {
     Column({ space: $r('app.float.space_s') }) {
-      TextArea({ text: this.inputText, placeholder: $r('app.string.subs_url_hint') })
+      TextArea({ text: this.inputText, placeholder: $r('app.string.subs_link_hint') })
         .fontSize($r('app.float.font_size_body'))
         // 进入页面时输入框会被默认焦点命中，但不要因此直接弹起软键盘（仅点击时才弹）。
         .enableKeyboardOnFocus(false)
         .maxLines(4)
-        .height(44)
+        .height(88)
+        .enabled(!this.submitting)
         .onChange((value: string) => {
-          this.inputText = value;
+          this.changeInput(value);
         })
       Row({ space: $r('app.float.space_s') }) {
         // 安全控件：用户点击后临时获得剪贴板读取授权（无需 READ_PASTEBOARD 权限）。
@@ -319,7 +460,7 @@ export struct AddFeedPanel {
             this.fillFromClipboard();
           })
         Blank()
-        Button(this.submitting ? $r('app.string.subs_adding') : $r('app.string.subs_add'))
+        Button(this.submitting ? $r('app.string.discover_checking') : $r('app.string.subs_find'))
           .buttonStyle(ButtonStyleMode.NORMAL)
           .fontSize($r('app.float.font_size_body'))
           .fontColor($r('app.color.hm_on_brand'))
@@ -334,14 +475,8 @@ export struct AddFeedPanel {
       // 粘贴（安全控件，高度由系统决定）与添加按钮同一基线，避免一高一矮。
       .alignItems(VerticalAlign.Center)
 
-      // 分组：批量添加时整批落到这里选的分组；单地址时作为预览分组的默认值。
-      this.GroupPicker()
+      this.AdvancedSettings()
 
-      if (feedViewModel.errorCode !== FeedError.NONE) {
-        Text(FeedErrorText.of(feedViewModel.errorCode))
-          .fontSize($r('app.float.font_size_caption'))
-          .fontColor($r('app.color.hm_danger'))
-      }
     }
     .width('100%')
     .alignItems(HorizontalAlign.Start)
@@ -370,6 +505,11 @@ export struct AddFeedPanel {
                   .fontColor($r('app.color.hm_text_primary'))
                   .maxLines(1)
                   .textOverflow({ overflow: TextOverflow.Ellipsis })
+                if (this.rsshubPreviewUrls.indexOf(choice.resolvedUrl) >= 0) {
+                  Text($r('app.string.subs_via_rsshub'))
+                    .fontSize($r('app.float.font_size_caption'))
+                    .fontColor($r('app.color.hm_text_secondary'))
+                }
                 Text(choice.resolvedUrl)
                   .fontSize($r('app.float.font_size_caption'))
                   .fontColor($r('app.color.hm_text_secondary'))
@@ -382,6 +522,7 @@ export struct AddFeedPanel {
               .backgroundColor(this.pending?.resolvedUrl === choice.resolvedUrl ?
                 themePalette.tint() : $r('app.color.hm_value_chip_background'))
               .borderRadius($r('app.float.radius_chip'))
+              .enabled(!this.submitting)
               .onClick(() => { this.selectPreview(choice); })
             }, (choice: FeedPreview) => choice.resolvedUrl)
           }
@@ -390,10 +531,17 @@ export struct AddFeedPanel {
         .constraintSize({ maxHeight: 180 })
       }
 
+      if (this.previewViaRssHub) {
+        Text($r('app.string.subs_via_rsshub'))
+          .fontSize($r('app.float.font_size_caption'))
+          .fontColor($r('app.color.hm_text_secondary'))
+      }
+
       // 标题可改写（留空则用 feed 自身标题）。
       Stack({ alignContent: Alignment.End }) {
         TextInput({ text: this.draftTitle, placeholder: $r('app.string.subs_rename_hint') })
           .type(InputType.Normal)
+          .enabled(!this.submitting)
           .fontSize($r('app.float.font_size_body'))
           .width('100%')
           .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_inset') })
@@ -401,7 +549,7 @@ export struct AddFeedPanel {
             this.draftTitle = value;
           })
         ClearInputButton({
-          visible: this.draftTitle.length > 0,
+          visible: this.draftTitle.length > 0 && !this.submitting,
           onClear: () => {
             this.draftTitle = '';
           }
@@ -423,7 +571,10 @@ export struct AddFeedPanel {
           .width('100%')
       }
 
-      this.GroupPicker()
+      Column() {
+        this.GroupPicker()
+      }
+      .enabled(!this.submitting)
 
       FeedPreviewItems({ count: this.previewCount, items: this.previewItems })
 
@@ -453,6 +604,102 @@ export struct AddFeedPanel {
     .alignItems(HorizontalAlign.Start)
   }
 
+  @Builder
+  AdvancedSettings() {
+    Button($r('app.string.subs_advanced'))
+      .buttonStyle(ButtonStyleMode.TEXTUAL)
+      .fontSize($r('app.float.font_size_caption'))
+      .fontColor(themePalette.accent())
+      .enabled(!this.submitting)
+      .onClick(() => {
+        if (this.advancedOpen) {
+          this.persistBase();
+        }
+        this.advancedOpen = !this.advancedOpen;
+      })
+    if (this.advancedOpen) {
+      Text($r('app.string.discover_rsshub_base'))
+        .fontSize($r('app.float.font_size_caption'))
+        .fontColor($r('app.color.hm_text_secondary'))
+      TextInput({ text: this.rsshubBase, placeholder: DEFAULT_RSSHUB_BASE })
+        .fontSize($r('app.float.font_size_body'))
+        .enabled(!this.submitting)
+        .onChange((text: string) => { this.rsshubBase = text; this.suggestions = []; })
+        .onBlur(() => { this.persistBase(); })
+        .onSubmit(() => { this.persistBase(); })
+    }
+  }
+
+  @Builder
+  RouteChoices() {
+    if (this.suggestions.length > 0) {
+      Text($r('app.string.subs_rsshub_choices'))
+        .fontSize($r('app.float.font_size_caption'))
+        .fontColor($r('app.color.hm_text_secondary'))
+        .width('100%')
+      ForEach(this.suggestions, (suggestion: RssHubSuggestion) => {
+        Button() {
+          Column({ space: $r('app.float.space_xxs') }) {
+            Text(this.routeCheckingUrl === suggestion.url ? $r('app.string.discover_checking') :
+              this.rssHubKindLabel(suggestion.kind))
+              .fontSize($r('app.float.font_size_body'))
+              .fontColor(themePalette.accent())
+            Text(suggestion.url)
+              .fontSize($r('app.float.font_size_caption'))
+              .fontColor($r('app.color.hm_text_secondary'))
+              .maxLines(2)
+              .textOverflow({ overflow: TextOverflow.Ellipsis })
+          }
+          .width('100%')
+          .alignItems(HorizontalAlign.Start)
+          .padding($r('app.float.space_m'))
+        }
+        .width('100%')
+        .backgroundColor($r('app.color.hm_value_chip_background'))
+        .borderRadius($r('app.float.radius_chip'))
+        .enabled(!this.submitting)
+        .onClick(() => { this.inspectRoute(suggestion); })
+      }, (suggestion: RssHubSuggestion) => suggestion.url)
+    }
+  }
+
+  @Builder
+  BatchPhase() {
+    Text($r('app.string.subs_batch_preview', this.batchUrls.length))
+      .fontSize($r('app.float.font_size_body'))
+      .fontColor($r('app.color.hm_text_primary'))
+    Scroll() {
+      Column({ space: $r('app.float.space_s') }) {
+        ForEach(this.batchUrls, (address: string) => {
+          Text(address)
+            .fontSize($r('app.float.font_size_caption'))
+            .fontColor($r('app.color.hm_text_secondary'))
+            .width('100%')
+        }, (address: string) => address)
+      }
+      .width('100%')
+    }
+    .width('100%')
+    .constraintSize({ maxHeight: 180 })
+    Column() {
+      this.GroupPicker()
+    }
+    .enabled(!this.submitting)
+    Row() {
+      Button($r('app.string.dialog_cancel'))
+        .buttonStyle(ButtonStyleMode.TEXTUAL)
+        .enabled(!this.submitting)
+        .onClick(() => { this.cancelPreview(); })
+      Blank()
+      Button(this.submitting ? $r('app.string.subs_adding') : $r('app.string.subs_confirm'))
+        .fontColor($r('app.color.hm_on_brand'))
+        .backgroundColor(themePalette.fill())
+        .enabled(!this.submitting)
+        .onClick(() => { this.confirmBatch(); })
+    }
+    .width('100%')
+  }
+
   build() {
     Column({ space: $r('app.float.space_m') }) {
       if (this.showTitle) {
@@ -480,11 +727,19 @@ export struct AddFeedPanel {
         .alignItems(VerticalAlign.Center)
       }
 
-      if (this.hasPreview) {
+      if (this.batchUrls.length > 0) {
+        this.BatchPhase()
+      } else if (this.hasPreview) {
         this.PreviewPhase()
       } else {
         this.InputPhase()
       }
+      if (this.lookupError !== FeedError.NONE) {
+        Text(FeedErrorText.of(this.lookupError))
+          .fontSize($r('app.float.font_size_caption'))
+          .fontColor($r('app.color.hm_danger'))
+      }
+      this.RouteChoices()
     }
     .width('100%')
     .padding($r('app.float.space_l'))

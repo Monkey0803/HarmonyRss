@@ -1883,9 +1883,48 @@ export struct ArticleDetailView {
     // 不能再跑一遍 startReader()（它会无条件把 viewMode 拽回阅读器）。
     const article: Article | undefined = feedViewModel.currentArticle();
     this.progressRatio = article?.progressRatio ?? 0;
-    // 站点记忆：该 host 之前正文提取失败过（SPA 空壳），直接进网页原文，
-    // 不再每篇都白跑一次「抓 HTML → 提取失败 → 回退」。
-    // 但这篇若已有 Reader 缓存，仍然优先正文：网页原文只会更慢，还浪费已缓存的内容。
+    // 离线时先看有没有已缓存的正文（含手动保存的网页）：网页原文在断网下只会白屏或报错，
+    // 缓存正文却完整可读，此时不应被站点记忆或「网页原文」偏好拦住。
+    if (!NetworkStatus.isOnline()) {
+      this.viewMode = MODE_READER;
+      this.loading = true;
+      this.startOfflineArticle(article).catch((err: BusinessError) => {
+        hilog.warn(DOMAIN, TAG, 'offline article start failed: %{public}d', err.code);
+        this.startPreferredMode(article);
+      });
+    } else {
+      this.startPreferredMode(article);
+    }
+    this.loadHighlights();
+    this.loadTags();
+    this.loadSources();
+    if (appSettings.readerKeepScreenOn) {
+      screenAwake.set(true, this.getUIContext().getHostContext());
+    }
+  }
+
+  /** 离线入口：补一次正文后，有缓存就进阅读器；没有缓存再按原有偏好决定网页 / 阅读器。 */
+  private async startOfflineArticle(article: Article | undefined): Promise<void> {
+    if (article === undefined) {
+      this.startReader();
+      return;
+    }
+    await feedViewModel.ensureBodyLoaded(article.id);
+    if (feedViewModel.currentArticle()?.id !== article.id) {
+      return;
+    }
+    if (article.readerHtml.length > 0) {
+      this.startReader();
+      return;
+    }
+    this.startPreferredMode(article);
+  }
+
+  /**
+   * 按「上次使用的模式」与站点记忆决定进入网页原文还是阅读器。
+   * 站点被记为需要网页原文时仍先确认缓存：有 Reader 缓存就不必再加载更慢的页面。
+   */
+  private startPreferredMode(article: Article | undefined): void {
     const siteNeedsWeb: boolean = article !== undefined && article.link.length > 0 &&
       settingsStore.isReaderSiteWebPreferred(UrlText.host(article.link));
     if (appSettings.readerViewMode === MODE_WEB && article !== undefined && article.link.length > 0) {
@@ -1901,12 +1940,6 @@ export struct ArticleDetailView {
     } else {
       this.viewMode = MODE_READER;
       this.startReader();
-    }
-    this.loadHighlights();
-    this.loadTags();
-    this.loadSources();
-    if (appSettings.readerKeepScreenOn) {
-      screenAwake.set(true, this.getUIContext().getHostContext());
     }
   }
 

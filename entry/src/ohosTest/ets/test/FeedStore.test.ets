@@ -5,7 +5,13 @@
  */
 
 import { describe, it, expect } from '@ohos/hypium';
-import { decodeFeedRecords, encodeFeeds } from '../../../main/ets/service/FeedStore';
+import {
+  decodeFeedRecords,
+  encodeFeeds,
+  FeedLoadAction,
+  mergeMissingFeeds,
+  planFeedLoad
+} from '../../../main/ets/service/FeedStore';
 import { FeedSource } from '../../../main/ets/model/Feed';
 import { FullTextMode, TriState } from '../../../main/ets/common/constants/SettingsConstants';
 import { FeedError } from '../../../main/ets/common/constants/RssConstants';
@@ -121,6 +127,69 @@ export default function feedStoreTest() {
     it('malformed_json_returns_empty', 0, () => {
       expect(decodeFeedRecords('not json').length).assertEqual(0);
       expect(decodeFeedRecords('').length).assertEqual(0);
+    });
+
+    // ---------- 加载决策：库空不再复活旧数据 ----------
+
+    it('plan_db_has_rows_wins', 0, () => {
+      expect(planFeedLoad(true, 3, true, false, 5, true)).assertEqual(FeedLoadAction.DB);
+    });
+
+    it('plan_empty_db_after_migration_is_empty', 0, () => {
+      // 用户删光后重启：库空 + 已迁移 → 即使偏好库还有旧副本也不回灌。
+      expect(planFeedLoad(true, 0, true, false, 5, true)).assertEqual(FeedLoadAction.EMPTY);
+      expect(planFeedLoad(true, 0, true, false, 0, true)).assertEqual(FeedLoadAction.EMPTY);
+    });
+
+    it('plan_first_upgrade_imports_legacy', 0, () => {
+      expect(planFeedLoad(true, 0, false, false, 2, true)).assertEqual(FeedLoadAction.LEGACY);
+    });
+
+    it('plan_dirty_mirror_is_imported', 0, () => {
+      // 上次写库失败（镜像比库新）且库为空：开库后先把镜像补回来。
+      expect(planFeedLoad(true, 0, true, true, 3, true)).assertEqual(FeedLoadAction.LEGACY);
+      // 库里有数据时直接以库为准，缺的订阅由 mergeMissingFeeds 补。
+      expect(planFeedLoad(true, 2, true, true, 3, true)).assertEqual(FeedLoadAction.DB);
+    });
+
+    it('plan_first_run_seeds_defaults', 0, () => {
+      expect(planFeedLoad(true, 0, false, false, 0, true)).assertEqual(FeedLoadAction.SEED);
+      expect(planFeedLoad(true, 0, false, false, 0, false)).assertEqual(FeedLoadAction.EMPTY);
+    });
+
+    it('plan_db_unavailable_uses_legacy_only', 0, () => {
+      expect(planFeedLoad(false, 0, true, false, 4, true)).assertEqual(FeedLoadAction.LEGACY);
+      expect(planFeedLoad(false, 0, true, false, 0, true)).assertEqual(FeedLoadAction.EMPTY);
+      expect(planFeedLoad(false, 0, false, false, 0, true)).assertEqual(FeedLoadAction.SEED);
+    });
+
+    // ---------- 镜像回灌：只补缺，不覆盖库 ----------
+
+    it('merge_missing_feeds_adds_only_absent', 0, () => {
+      const local: FeedSource[] = [
+        new FeedSource('https://a.com/rss', 'A(本地改名)', 'https://a.com/rss', '')
+      ];
+      const mirror: FeedSource[] = [
+        new FeedSource('https://a.com/rss', 'A(旧标题)', 'https://a.com/rss', ''),
+        new FeedSource('https://b.com/rss', 'B', 'https://b.com/rss', '')
+      ];
+      const merged: FeedSource[] = mergeMissingFeeds(local, mirror);
+      expect(merged.length).assertEqual(2);
+      // 库里的同址订阅优先，不被旧镜像覆盖标题。
+      expect(merged[0].title).assertEqual('A(本地改名)');
+      expect(merged[1].url).assertEqual('https://b.com/rss');
+    });
+
+    it('merge_missing_feeds_ignores_empty_and_duplicate', 0, () => {
+      const local: FeedSource[] = [];
+      const mirror: FeedSource[] = [
+        new FeedSource('', '', '', ''),
+        new FeedSource('https://a.com/rss', 'A', 'https://a.com/rss', ''),
+        new FeedSource('https://a.com/rss', 'A2', 'https://a.com/rss', '')
+      ];
+      const merged: FeedSource[] = mergeMissingFeeds(local, mirror);
+      expect(merged.length).assertEqual(1);
+      expect(merged[0].title).assertEqual('A');
     });
   });
 }

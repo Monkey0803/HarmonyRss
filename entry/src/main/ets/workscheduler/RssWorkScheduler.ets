@@ -66,12 +66,14 @@ export default class RssWorkScheduler extends WorkSchedulerExtensionAbility {
 
   private async fetchAll(): Promise<void> {
     const context: common.Context = this.context as common.Context;
+    // 必须先开库：冷启动的扩展进程里 RDB 句柄为空，先读订阅会误走偏好库旧副本，
+    // 抓取结束后再把旧副本写回库，用户刚新增的订阅就会被抹掉。
+    await articleDatabase.open(context);
     // 不播种内置源：用户删光订阅后，后台任务不应该再把默认源的文章写回来。
     const feeds: FeedSource[] = await feedStore.load(context, false);
     if (feeds.length === 0) {
       return;
     }
-    await articleDatabase.open(context);
     // 通知 / 抓取间隔 / 保留策略都存在偏好库里：扩展与界面可能不是同一份模块状态，这里自己读一次。
     await settingsStore.load(context);
     const fresh: Article[] = [];
@@ -108,7 +110,8 @@ export default class RssWorkScheduler extends WorkSchedulerExtensionAbility {
       await ruleService.applyToNew(inserted);
     }
     // 校验值 / 健康状态变了要落盘，否则下次条件请求拿不到。
-    feedStore.save(feeds);
+    // 只按行更新抓取状态：抓取期间用户新增 / 删除的订阅不能被这份旧快照全表覆盖。
+    feedStore.updateFetchStates(feeds);
     await offlineDownloadService.prepare(feeds);
     hilog.info(DOMAIN, TAG, 'background refresh done, fetched: %{public}d', fresh.length);
 

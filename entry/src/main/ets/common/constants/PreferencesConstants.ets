@@ -79,8 +79,12 @@ export class PreferencesConstants {
   static readonly KEY_ANTI_PEEP_ENABLED: string = 'antiPeepEnabled';
   /** App logo 变体（语义 id）。 */
   static readonly KEY_LOGO_KIND: string = 'logoKind';
-  /** RSS 订阅源列表（JSON 数组字符串）。 */
+  /** RSS 订阅源列表（JSON 数组字符串；v10 起仅作 RDB 的镜像备份）。 */
   static readonly KEY_RSS_FEEDS: string = 'rssFeeds';
+  /** v10 订阅源已完成「偏好库 → RDB」迁移：此后 RDB 空即代表用户删光，不再复活旧数据。 */
+  static readonly KEY_FEEDS_MIGRATED: string = 'feedsMigrated';
+  /** 上次写 RDB 失败时置位：偏好库镜像比库新，下次开库需回灌。 */
+  static readonly KEY_FEEDS_MIRROR_DIRTY: string = 'feedsMirrorDirty';
   /** 保留策略：'forever' | 'days' | 'unread'（是否删除本地文章）。 */
   static readonly KEY_RETENTION_MODE: string = 'retentionMode';
   /** 保留天数档位：'30' | '90' | '365'（仅 days 模式生效）。 */
