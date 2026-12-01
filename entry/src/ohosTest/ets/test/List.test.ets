@@ -71,6 +71,8 @@ import themeColorTest from './ThemeColor.test';
 import feedRowBuilderTest from './FeedRowBuilder.test';
 import articleDataSourceTest from './ArticleDataSource.test';
 import feedGroupProjectionTest from './FeedGroupProjection.test';
+import feedListUpdateTest from './FeedListUpdate.test';
+import listPerformanceFixtureTest from './ListPerformanceFixture.test';
 import feedArticleFilterTest from './FeedArticleFilter.test';
 import readerProgressQueueTest from './ReaderProgressQueue.test';
 import articleMigrationTest from './ArticleMigration.test';
@@ -142,6 +144,8 @@ export default function testsuite() {
   feedRowBuilderTest();
   articleDataSourceTest();
   feedGroupProjectionTest();
+  feedListUpdateTest();
+  listPerformanceFixtureTest();
   feedArticleFilterTest();
   readerProgressQueueTest();
   articleMigrationTest();

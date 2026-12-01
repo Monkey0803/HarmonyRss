@@ -1,0 +1,55 @@
+{
+  "variant": "optimized-cache3",
+  "count": 10000,
+  "group": "feed",
+  "layout": "thumb",
+  "pid_before": "50889",
+  "pid_after": "50889",
+  "same_process": true,
+  "gesture_count": 94,
+  "gesture_duration_seconds": 90.48,
+  "samples": 90,
+  "periods": [
+    {
+      "seconds": "0-30",
+      "pss_peak_kb": 424099,
+      "pss_last_kb": 391179,
+      "arkts_heap_peak_kb": 240576,
+      "arkts_heap_last_kb": 206231,
+      "refresh_rates": [
+        "120"
+      ],
+      "battery_temp_c": [
+        "41.000000",
+        "42.000000"
+      ]
+    },
+    {
+      "seconds": "30-60",
+      "pss_peak_kb": 405769,
+      "pss_last_kb": 405769,
+      "arkts_heap_peak_kb": 218667,
+      "arkts_heap_last_kb": 218667,
+      "refresh_rates": [
+        "120"
+      ],
+      "battery_temp_c": [
+        "42.000000",
+        "43.000000"
+      ]
+    },
+    {
+      "seconds": "60-90",
+      "pss_peak_kb": 411829,
+      "pss_last_kb": 384941,
+      "arkts_heap_peak_kb": 223231,
+      "arkts_heap_last_kb": 196800,
+      "refresh_rates": [
+        "120"
+      ],
+      "battery_temp_c": [
+        "43.000000"
+      ]
+    }
+  ]
+}

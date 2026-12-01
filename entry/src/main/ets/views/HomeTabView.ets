@@ -56,8 +56,8 @@ export struct HomeTabView {
   private dataSource: ArticleDataSource = new ArticleDataSource();
 
   /**
-   * 列表内容变化时同步到数据源：ViewModel 负责筛选/排序/分页，这里只管把结果灌进去。
-   * 必须每次都灌：文章的已读 / 收藏是原地改字段，数组引用不变，只比较引用会漏掉这类变更。
+   * 结构变化时同步筛选/排序/分页结果；已读、收藏等字段由 Article 的 @Trace 直接刷新行。
+   * 数据源比较实例顺序，只为真正改变的区间发送通知。
    */
   private syncArticles: (appended: boolean, changedIndex?: number) => void =
     (appended: boolean, changedIndex?: number) => {
@@ -638,21 +638,21 @@ export struct HomeTabView {
           }
         } else {
           if (feedViewModel.groupMode === GroupMode.NONE) {
-            // 虚拟化：只构建可见区域附近的条目（配合 ViewModel 的分页，条数多也不掉帧）
+            // 虚拟化：只构建可见区域附近的条目，避免条数增加导致节点全量创建。
             LazyForEach(this.dataSource, (item: Article) => {
               this.ArticleRow(item)
             }, (item: Article) => articleRowKey(item))
           } else {
             // 分组：组头吸顶，组内条目仍然虚拟化
             ForEach(feedViewModel.groups, (group: ArticleGroup) => {
-              ListItemGroup({ header: this.GroupHeader(group) })
-                .divider({ strokeWidth: 0 })
-                .margin({ bottom: $r('app.float.space_s') })
-
-              LazyForEach(group.source, (item: Article) => {
-                this.ArticleRow(item)
-              }, (item: Article) => articleRowKey(item))
-            }, (group: ArticleGroup) => group.key + '_' + feedViewModel.articlesRevision)
+              ListItemGroup({ header: this.GroupHeader(group) }) {
+                LazyForEach(group.source, (item: Article) => {
+                  this.ArticleRow(item)
+                }, (item: Article) => articleRowKey(item))
+              }
+              .divider({ strokeWidth: 0 })
+              .margin({ bottom: $r('app.float.space_s') })
+            }, (group: ArticleGroup) => feedViewModel.groupMode + '_' + group.key)
           }
 
           // 触底续页：还有下一屏时给一条提示尾行（滚到底自动加载）

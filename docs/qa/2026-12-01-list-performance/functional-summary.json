@@ -1,0 +1,38 @@
+{
+  "variant": "optimized-cache3",
+  "fixture_count": 1000,
+  "deep_scroll_visible_ids": [
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116
+  ],
+  "loaded_beyond_first_50": true,
+  "no_duplicate_visible_ids": true,
+  "favorite_target_id": 111,
+  "favorite_before": 0,
+  "favorite_after": 1,
+  "opened_reused_row_id_verified": true,
+  "return_anchor_before": [
+    47,
+    730,
+    1269,
+    1071
+  ],
+  "return_anchor_after": [
+    47,
+    730,
+    1269,
+    1071
+  ],
+  "multi_selection_counts": [
+    1,
+    2
+  ],
+  "unread_opened_id": 1,
+  "unread_removed_after_return": true
+}

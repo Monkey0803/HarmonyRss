@@ -77,18 +77,26 @@ export struct ArticleListItem {
   }
 
   /** 列表行的媒体标识（音频优先，其次视频）。 */
-  private mediaAudio(): Enclosure | undefined {
+  @Computed
+  private get mediaAudio(): Enclosure | undefined {
     return firstAudio(this.article.enclosures);
   }
 
-  private mediaVideo(): Enclosure | undefined {
+  @Computed
+  private get mediaVideo(): Enclosure | undefined {
     return firstVideo(this.article.enclosures);
   }
 
-  private mediaDurationText(): string {
-    const audio: Enclosure | undefined = this.mediaAudio();
+  @Computed
+  private get mediaDurationText(): string {
+    const audio: Enclosure | undefined = this.mediaAudio;
     return audio !== undefined && audio.duration > 0
       ? formatDuration(audio.duration) : '';
+  }
+
+  @Computed
+  private get publishedText(): string {
+    return DateUtil.format(this.article.publishedAt);
   }
 
   build() {
@@ -100,6 +108,8 @@ export struct ArticleListItem {
           .height($r('app.float.card_image_height'))
           .objectFit(ImageFit.Cover)
           .borderRadius($r('app.float.radius_menu_item'))
+          .autoResize(true)
+          .syncLoad(false)
           .interpolation(ImageInterpolation.Medium)
       }
 
@@ -162,18 +172,18 @@ export struct ArticleListItem {
               .maxLines(1)
               .textOverflow({ overflow: TextOverflow.Ellipsis })
           }
-          if (this.mediaAudio() !== undefined) {
+          if (this.mediaAudio !== undefined) {
             SymbolGlyph($r('sys.symbol.headphones'))
               .fontSize($r('app.float.font_size_caption'))
               .fontColor([themePalette.accent()])
               .accessibilityText($r('app.string.media_audio_label'))
-            if (this.mediaDurationText().length > 0) {
-              Text(this.mediaDurationText())
+            if (this.mediaDurationText.length > 0) {
+              Text(this.mediaDurationText)
                 .fontSize($r('app.float.font_size_caption'))
                 .fontColor(themePalette.accent())
                 .maxLines(1)
             }
-          } else if (this.mediaVideo() !== undefined) {
+          } else if (this.mediaVideo !== undefined) {
             SymbolGlyph($r('sys.symbol.play_video'))
               .fontSize($r('app.float.font_size_caption'))
               .fontColor([themePalette.accent()])
@@ -187,7 +197,7 @@ export struct ArticleListItem {
               .accessibilityText(this.article.offlineState === 'full'
                 ? $r('app.string.offline_full') : $r('app.string.offline_partial'))
           }
-          Text(DateUtil.format(this.article.publishedAt))
+          Text(this.publishedText)
             .fontSize($r('app.float.font_size_caption'))
             .fontColor($r('app.color.hm_text_secondary'))
         }
@@ -218,6 +228,8 @@ export struct ArticleListItem {
           .height(this.largeImage() ? $r('app.float.thumb_size_large') : $r('app.float.thumb_size'))
           .objectFit(ImageFit.Cover)
           .borderRadius($r('app.float.radius_menu_item'))
+          .autoResize(true)
+          .syncLoad(false)
           .interpolation(ImageInterpolation.Medium)
       }
 

@@ -189,10 +189,10 @@ export class Article {
   pageLastModified: string = '';
   /** 发布时间戳（毫秒）；解析不到时为 0。 */
   @Trace publishedAt: number;
-  /** 配图地址（网络 URL）；空串表示没有配图。入库后不再变化。 */
-  imageUrl: string;
-  /** 作者（dc:creator / author / JSON Feed author）；空串表示没有。入库后不再变化。 */
-  author: string;
+  /** 配图地址；库重载会原地合并元数据，需让稳定节点观察到变化。 */
+  @Trace imageUrl: string;
+  /** 作者（dc:creator / author / JSON Feed author）；空串表示没有。 */
+  @Trace author: string;
   /** 已读（持久化到本地库）。 */
   @Trace read: boolean;
   /** 收藏（持久化到本地库）。 */

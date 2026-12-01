@@ -26,6 +26,7 @@ import { CommonConstants } from '../common/constants/CommonConstants';
 import { UrlText } from '../common/utils/UrlText';
 import { ArticleGroup } from './ArticleDataSource';
 import { buildArticleGroups } from './FeedGroupProjection';
+import { ArticleListState, updateArticleMembership } from './FeedListUpdate';
 import { passesArticleFilter, isArchivedArticle } from './FeedArticleFilter';
 import { buildFeedRows } from './FeedRowBuilder';
 import { articleContentService } from '../service/ArticleContentService';
@@ -140,9 +141,7 @@ export class FeedViewModel {
   /** 当前筛选/排序下的总条数（分页展示用：articles 只是其中已加载的一页）。 */
   @Trace articlesTotal: number = 0;
   /**
-   * 列表版本号：每次 publish 自增。
-   * LazyForEach 只按键值复用子组件，原地改文章字段（已读 / 收藏等）时数组引用不变，
-   * 视图侧据此判断「需要把最新数组重新灌进数据源」；分组视图也用它让组节点重建。
+   * 列表结构版本号：完整发布或续页时自增；单条 @Trace 状态变化不重建分组。
    */
   @Trace articlesRevision: number = 0;
   /** 是否正在抓取。 */
@@ -193,6 +192,8 @@ export class FeedViewModel {
   private all: Article[] = [];
   /** 最近一次筛选和排序的结果；触底续页只扩展窗口，不重新扫描全库。 */
   private sortedVisible: Article[] = [];
+  /** 单条已读变化只定位所在组，不扫描所有组内文章。 */
+  private articleGroups: Map<string, ArticleGroup> = new Map<string, ArticleGroup>();
   /**
    * 列表内容变化的订阅者（视图用 LazyForEach 时，需要显式把最新数组灌进数据源）。
    * 说明：这里只用 @Trace 属性驱动「直接渲染」的视图；虚拟化列表拿不到这个时机，
@@ -1598,18 +1599,17 @@ export class FeedViewModel {
 
   /** 收藏 / 取消收藏。 */
   toggleStar(articleId: string): void {
-    for (let i = 0; i < this.all.length; i += 1) {
-      if (this.all[i].id === articleId) {
-        const next: boolean = !this.all[i].starred;
-        this.all[i].starred = next;
-        articleRepository.setStarred(articleId, next);
-        remoteSyncService.enqueueGroupState(articleId, undefined, next);
-        // 组内其它来源同步收藏（主条变化即整组变化）。
-        this.syncGroupStarred([articleId], next);
-        break;
-      }
+    const article: Article | undefined = this.findArticle(articleId);
+    if (article === undefined) {
+      return;
     }
-    this.publishState(articleId);
+    const before: ArticleListState = new ArticleListState(article, this.filter, this.scopeFeedId);
+    const next: boolean = !article.starred;
+    article.starred = next;
+    articleRepository.setStarred(articleId, next);
+    remoteSyncService.enqueueGroupState(articleId, undefined, next);
+    this.syncGroupStarred([articleId], next);
+    this.publishState(articleId, before);
   }
 
   /**
@@ -1624,15 +1624,16 @@ export class FeedViewModel {
 
   /** 稍后读切换（列表左滑 / 批量用）。 */
   toggleSaved(articleId: string): void {
-    for (let i = 0; i < this.all.length; i += 1) {
-      if (this.all[i].id === articleId) {
-        const next: boolean = !this.all[i].saved;
-        this.all[i].saved = next;
-        articleRepository.setSaved(articleId, next);
-        break;
-      }
+    const article: Article | undefined = this.findArticle(articleId);
+    if (article === undefined) {
+      return;
     }
-    this.publishState(articleId);
+    const before: ArticleListState = new ArticleListState(article, this.filter, this.scopeFeedId);
+    const next: boolean = !article.saved;
+    article.saved = next;
+    articleRepository.setSaved(articleId, next);
+
+    this.publishState(articleId, before);
   }
 
   /** 批量：已读 / 未读。 */
@@ -1819,18 +1820,17 @@ export class FeedViewModel {
 
   /** 已读 / 未读切换（列表左滑用）。 */
   toggleRead(articleId: string): void {
-    for (let i = 0; i < this.all.length; i += 1) {
-      if (this.all[i].id === articleId) {
-        const next: boolean = !this.all[i].read;
-        this.all[i].read = next;
-        articleRepository.setRead(articleId, next);
-        remoteSyncService.enqueueGroupState(articleId, next, undefined);
-        // 组内其它来源同步已读（未读计数只按主条算，因此计数只变 1）。
-        this.syncGroupRead([articleId], next);
-        break;
-      }
+    const article: Article | undefined = this.findArticle(articleId);
+    if (article === undefined) {
+      return;
     }
-    this.publishState(articleId);
+    const before: ArticleListState = new ArticleListState(article, this.filter, this.scopeFeedId);
+    const next: boolean = !article.read;
+    article.read = next;
+    articleRepository.setRead(articleId, next);
+    remoteSyncService.enqueueGroupState(articleId, next, undefined);
+    this.syncGroupRead([articleId], next);
+    this.publishState(articleId, before);
   }
 
   /**
@@ -2039,40 +2039,48 @@ export class FeedViewModel {
   }
 
   private markRead(articleId: string): void {
-    for (let i = 0; i < this.all.length; i += 1) {
-      if (this.all[i].id === articleId) {
-        if (!this.all[i].read) {
-          this.all[i].read = true;
-          articleRepository.setRead(articleId, true);
-          remoteSyncService.enqueueGroupState(articleId, true, undefined);
-        }
-        // 无论内存里是否已读，都把整组置已读（幂等）；覆盖「主条已读但成员未读」的历史脏数据。
-        this.syncGroupRead([articleId], true);
-        break;
-      }
-    }
-    this.recomputeUnread();
-    this.publish();
-  }
-
-  /** 仅行状态变化且不影响当前成员资格时，通知对应行，避免重排全量列表。 */
-  private publishState(articleId: string): void {
-    if (this.filter !== ArticleFilter.ALL || this.groupMode !== GroupMode.NONE ||
-      ArchiveDays.of(appSettings.archiveRule) > 0) {
-      this.publish();
+    const article: Article | undefined = this.findArticle(articleId);
+    if (article === undefined) {
       return;
     }
-    this.recomputeUnread();
-    let changedIndex: number = -1;
-    for (let i = 0; i < this.articles.length; i += 1) {
-      if (this.articles[i].id === articleId) {
-        changedIndex = i;
-        break;
+    const before: ArticleListState = new ArticleListState(article, this.filter, this.scopeFeedId);
+    if (!article.read) {
+      article.read = true;
+      articleRepository.setRead(articleId, true);
+      remoteSyncService.enqueueGroupState(articleId, true, undefined);
+    }
+    this.syncGroupRead([articleId], true);
+    this.publishState(articleId, before);
+  }
+
+  /** 状态变化只维护目标成员、计数与组头；不重新扫描排序全库。 */
+  private publishState(articleId: string, before: ArticleListState): void {
+    const article: Article | undefined = this.findArticle(articleId);
+    if (article === undefined) {
+      return;
+    }
+    const after: ArticleListState = new ArticleListState(article, this.filter, this.scopeFeedId);
+    const unreadDelta: number = Number(after.unread) - Number(before.unread);
+    this.unreadTotal += unreadDelta;
+    this.unreadShown += Number(after.shownUnread) - Number(before.shownUnread);
+    if (unreadDelta !== 0) {
+      const feed: FeedSource | undefined = this.feeds.find((item: FeedSource): boolean => item.id === article.feedId);
+      if (feed !== undefined) {
+        feed.unreadCount += unreadDelta;
       }
     }
-    this.articlesRevision += 1;
-    for (let i = 0; i < this.articleListeners.length; i += 1) {
-      this.articleListeners[i](false, changedIndex);
+    const next: Article[] = updateArticleMembership(this.sortedVisible, article, after.visible, this.newestFirst);
+    if (next !== this.sortedVisible) {
+      this.applyVisible(next);
+    } else {
+      const readDelta: number = Number(!after.read) - Number(!before.read);
+      if (readDelta !== 0) {
+        const group: ArticleGroup | undefined = this.articleGroups.get(articleId);
+        if (group !== undefined) {
+          group.unread += readDelta;
+        }
+      }
+      // Article 的 @Trace 字段直接驱动可见行，不触发 LazyForEach 节点重建。
     }
   }
 
@@ -2092,6 +2100,12 @@ export class FeedViewModel {
     visible.sort((a: Article, b: Article) => {
       return this.newestFirst ? b.publishedAt - a.publishedAt : a.publishedAt - b.publishedAt;
     });
+    this.applyVisible(visible);
+    this.recomputeUnread();
+  }
+
+  /** 已有序结果发布：分组保留实例，数据源只通知真正改变的区间。 */
+  private applyVisible(visible: Article[]): void {
     this.sortedVisible = visible;
     this.articlesTotal = visible.length;
     if (this.groupMode === GroupMode.NONE) {
@@ -2100,10 +2114,19 @@ export class FeedViewModel {
     } else {
       // 分组模式不再分页：列表本身已经虚拟化，切成组头视图时也不该被「只加载了 50 条」截断。
       this.articles = visible;
-      this.groups = buildArticleGroups(visible, this.groupMode);
+      this.groups = buildArticleGroups(visible, this.groupMode, this.groups);
+    }
+    this.articleGroups.clear();
+    for (let i = 0; i < this.groups.length; i += 1) {
+      const group: ArticleGroup = this.groups[i];
+      for (let j = 0; j < group.source.totalCount(); j += 1) {
+        const item: object = group.source.getData(j);
+        if (item instanceof Article) {
+          this.articleGroups.set(item.id, group);
+        }
+      }
     }
     this.feedArticles = this.collectFeedArticles();
-    this.recomputeUnread();
     this.articlesRevision += 1;
     for (let i = 0; i < this.articleListeners.length; i += 1) {
       this.articleListeners[i](false);
@@ -2168,6 +2191,7 @@ export class FeedViewModel {
     if (this.groupMode === mode) {
       return;
     }
+    this.groups = [];
     this.groupMode = mode;
     appSettings.listGroupMode = mode;
     settingsStore.save();

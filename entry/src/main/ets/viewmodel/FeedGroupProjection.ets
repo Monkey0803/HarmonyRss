@@ -10,7 +10,13 @@ const SCRATCH_DATE: Date = new Date();
  * 把（已筛选并排好序的）列表按当前分组方式切分成组。
  * 组顺序沿用列表顺序：按订阅源时是「出现顺序」，按日期时是「时间顺序」。
  */
-export function buildArticleGroups(list: Article[], groupMode: string): ArticleGroup[] {
+export function buildArticleGroups(list: Article[], groupMode: string, previous: ArticleGroup[] = []): ArticleGroup[] {
+  const retained: Map<string, ArticleGroup> = new Map<string, ArticleGroup>();
+  for (let i = 0; i < previous.length; i += 1) {
+    retained.set(previous[i].key, previous[i]);
+  }
+  const today: number = startOfDay(Date.now());
+  const weekStart: number = today - ((SCRATCH_DATE.getDay() + 6) % 7) * DAY_MS;
   const order: string[] = [];
   const buckets: Map<string, Article[]> = new Map<string, Article[]>();
   const titles: Map<string, ResourceStr> = new Map<string, ResourceStr>();
@@ -18,7 +24,7 @@ export function buildArticleGroups(list: Article[], groupMode: string): ArticleG
     const item: Article = list[i];
     const key: string = groupMode === GroupMode.FEED
       ? item.feedId
-      : dateBucket(item.publishedAt);
+      : dateBucket(item.publishedAt, today, weekStart);
     let bucket: Article[] | undefined = buckets.get(key);
     if (bucket === undefined) {
       bucket = [];
@@ -44,25 +50,31 @@ export function buildArticleGroups(list: Article[], groupMode: string): ArticleG
         unread += 1;
       }
     }
-    const source: ArticleDataSource = new ArticleDataSource();
-    source.setItems(items);
-    result.push(new ArticleGroup(order[i], title, unread, items.length, source));
+    const existing: ArticleGroup | undefined = retained.get(order[i]);
+    if (existing !== undefined) {
+      existing.title = title;
+      existing.unread = unread;
+      existing.total = items.length;
+      existing.source.setItems(items);
+      result.push(existing);
+    } else {
+      const source: ArticleDataSource = new ArticleDataSource();
+      source.setItems(items);
+      result.push(new ArticleGroup(order[i], title, unread, items.length, source));
+    }
   }
   return result;
 }
 
 /** 日期桶：今天 / 昨天 / 本周 / 更早（以周一为一周之始）。 */
-function dateBucket(ts: number): string {
-  const today: number = startOfDay(Date.now());
+function dateBucket(ts: number, today: number, weekStart: number): string {
   if (ts >= today) {
     return 'today';
   }
   if (ts >= today - DAY_MS) {
     return 'yesterday';
   }
-  SCRATCH_DATE.setTime(today);
-  const weekday: number = (SCRATCH_DATE.getDay() + 6) % 7;
-  if (ts >= today - weekday * DAY_MS) {
+  if (ts >= weekStart) {
     return 'this_week';
   }
   return 'earlier';

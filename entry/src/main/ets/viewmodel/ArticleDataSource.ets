@@ -10,16 +10,19 @@
 
 import { Article } from '../model/Feed';
 
-/**
- * LazyForEach 的行键值。
- *
- * LazyForEach 只按键值判断是否重建子组件：键不变时即使数据源通知了刷新，也会复用旧节点、
- * 不再读取新的属性 —— 已读 / 收藏这类「原地改对象字段」的状态就永远不更新。
- * 因此把会影响行渲染的可变字段并入键值（id 保持稳定身份）。
- */
+// 状态字段变化不改变节点身份；换成新实例时必须重新绑定 @Param。
+// WeakMap 不延长已移出列表的文章对象生命周期。
+const ARTICLE_INSTANCES: WeakMap<Article, number> = new WeakMap<Article, number>();
+let nextArticleInstance: number = 0;
+
 export function articleRowKey(item: Article): string {
-  return item.id + '_' + (item.read ? '1' : '0') + '_' + (item.starred ? '1' : '0') +
-    '_' + (item.saved ? '1' : '0') + '_' + Math.round(item.progressRatio * 100);
+  let identity: number | undefined = ARTICLE_INSTANCES.get(item);
+  if (identity === undefined) {
+    nextArticleInstance += 1;
+    identity = nextArticleInstance;
+    ARTICLE_INSTANCES.set(item, identity);
+  }
+  return item.id + '_' + identity;
 }
 
 /** 列表数据源：持有一份不可变数组，替换时通知刷新。 */
@@ -27,19 +30,42 @@ export class ArticleDataSource implements IDataSource {
   private items: object[] = [];
   private listeners: DataChangeListener[] = [];
 
-  /** 替换数据；仅在调用方确认是尾部续页时逐条通知新增。 */
+  /** 同一批对象无需刷新；结构变化只替换公共前后缀之间的区间。 */
   setItems(next: object[], appended: boolean = false, changedIndex: number = -1): void {
-    const priorLength: number = this.items.length;
-    this.items = next;
-    for (let i = 0; i < this.listeners.length; i += 1) {
-      if (changedIndex >= 0 && next.length === priorLength && changedIndex < next.length) {
+    const prior: object[] = this.items;
+    if (changedIndex >= 0 && next.length === prior.length && changedIndex < next.length) {
+      this.items = next;
+      for (let i = 0; i < this.listeners.length; i += 1) {
         this.listeners[i].onDataChange(changedIndex);
-      } else if (appended && next.length > priorLength) {
-        for (let index = priorLength; index < next.length; index += 1) {
-          this.listeners[i].onDataAdd(index);
-        }
-      } else {
+      }
+      return;
+    }
+    let prefix: number = 0;
+    while (prefix < prior.length && prefix < next.length && prior[prefix] === next[prefix]) {
+      prefix += 1;
+    }
+    if (prefix === prior.length && prefix === next.length) {
+      return;
+    }
+    let suffix: number = 0;
+    while (suffix < prior.length - prefix && suffix < next.length - prefix &&
+      prior[prior.length - 1 - suffix] === next[next.length - 1 - suffix]) {
+      suffix += 1;
+    }
+    this.items = next;
+    const removed: number = prior.length - prefix - suffix;
+    const inserted: number = next.length - prefix - suffix;
+    for (let i = 0; i < this.listeners.length; i += 1) {
+      // 无公共节点时一次 reload，避免全库更换产生上万次通知。
+      if (prefix === 0 && suffix === 0 && next.length > 0) {
         this.listeners[i].onDataReloaded();
+      } else {
+        for (let j = removed - 1; j >= 0; j -= 1) {
+          this.listeners[i].onDataDelete(prefix + j);
+        }
+        for (let j = 0; j < inserted; j += 1) {
+          this.listeners[i].onDataAdd(prefix + j);
+        }
       }
     }
   }
@@ -85,15 +111,16 @@ export class ArticleDataSource implements IDataSource {
  * 每组自带一个数据源，这样列表可以用「ListItemGroup + LazyForEach」组织：
  * 组头由 ListItemGroup 的 header 承载，组内条目仍然虚拟化。
  */
+@ObservedV2
 export class ArticleGroup {
   /** 组标识（订阅源 id 或日期桶 key）。 */
   readonly key: string;
   /** 组标题（订阅源名，或「今天」「昨天」等）。 */
-  readonly title: ResourceStr;
+  @Trace title: ResourceStr;
   /** 组内未读数。 */
-  readonly unread: number;
+  @Trace unread: number;
   /** 组内条目总数。 */
-  readonly total: number;
+  @Trace total: number;
   /** 组内条目的数据源。 */
   readonly source: ArticleDataSource;
 

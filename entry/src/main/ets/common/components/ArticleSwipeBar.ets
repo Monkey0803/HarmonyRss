@@ -31,45 +31,20 @@ import { MenuItemSpec, MenuSectionSpec, MenuSpec } from './MenuSpec';
 import { SwipeOverflowId, swipeOverflowIds } from './SwipeActionPlan';
 import { themePalette } from '../../model/ThemePalette';
 
-/**
- * 一个左滑直达块的数据。
- * 必须是单参 @Builder 的入参：ArkUI 的多参 @Builder 不随状态刷新（稍后读 / 已读的文案会停在旧值）。
- */
-export class SwipePillSpec {
-  readonly icon: Resource;
-  /** 文案必须是资源（accessibilityText 只接受 string / Resource 两个独立重载，不接受 ResourceStr 联合类型）。 */
-  readonly label: Resource;
-  /** true = 品牌色底（主操作）；false = 次要色底（更多 / 低频动作）。 */
-  readonly primary: boolean;
-  readonly action: () => void;
-
-  constructor(icon: Resource, label: Resource, primary: boolean, action: () => void) {
-    this.icon = icon;
-    this.label = label;
-    this.primary = primary;
-    this.action = action;
-  }
-}
-
+/** 动态图标和文案必须通过 V2 参数更新，不能保存为 Builder 的普通对象快照。 */
 @ComponentV2
-export struct ArticleSwipeBar {
-  @Require @Param article: Article;
-  /** 是否给「分享」直达块：首页 true；订阅源详情列表 false（该页还没有分享面板，块直接不渲染）。 */
-  @Param showShare: boolean = true;
-  /** 「更多」里是否给「只看该源」：首页 true；订阅源详情列表 false（已是单源视图）。 */
-  @Param showScopeFeed: boolean = true;
-  /** 分享要 UIAbilityContext + ShareViewModel + 宿主的半模态，交给宿主；其余动作这里直接落地。 */
-  @Event onShare: (article: Article) => void = () => {
-  };
+struct ArticleSwipePill {
+  @Require @Param glyph: Resource;
+  @Require @Param label: Resource;
+  @Param primary: boolean = true;
+  @Event onActivate: () => void = () => {};
 
-  /** 一个直达块：图标在上、文案在下，整块铺满行高。 */
-  @Builder
-  Pill(spec: SwipePillSpec) {
+  build() {
     Column({ space: $r('app.float.space_xs') }) {
-      SymbolGlyph(spec.icon)
+      SymbolGlyph(this.glyph)
         .fontSize($r('app.float.icon_size_small'))
         .fontColor([$r('app.color.hm_on_brand')])
-      Text(spec.label)
+      Text(this.label)
         .fontSize($r('app.float.swipe_label_font'))
         .fontColor($r('app.color.hm_on_brand'))
         .maxLines(1)
@@ -82,13 +57,21 @@ export struct ArticleSwipeBar {
     .justifyContent(FlexAlign.Center)
     .alignItems(HorizontalAlign.Center)
     .padding({ left: $r('app.float.space_xs'), right: $r('app.float.space_xs') })
-    .backgroundColor(spec.primary ? themePalette.fill() : $r('app.color.hm_text_secondary'))
+    .backgroundColor(this.primary ? themePalette.fill() : $r('app.color.hm_text_secondary'))
     .borderRadius($r('app.float.radius_menu_item'))
-    .accessibilityText(spec.label)
+    .accessibilityText(this.label)
     .onClick(() => {
-      spec.action();
+      this.onActivate();
     })
   }
+}
+
+@ComponentV2
+export struct ArticleSwipeBar {
+  @Require @Param article: Article;
+  @Param showShare: boolean = true;
+  @Param showScopeFeed: boolean = true;
+  @Event onShare: (article: Article) => void = () => {};
 
   /** 「更多」块：挂在同一个 Pill 外观上，额外挂下拉菜单（菜单内容在展开时现算）。 */
   @Builder
@@ -181,30 +164,30 @@ export struct ArticleSwipeBar {
     Row({ space: $r('app.float.space_s') }) {
       // 分享：一步直达（原先要「左滑 → 更多 → 分享」两步）。收藏不在这里 —— 行内星标已经覆盖。
       if (this.showShare) {
-        this.Pill(new SwipePillSpec(
-          $r('sys.symbol.share'),
-          $r('app.string.action_share'),
-          true,
-          (): void => {
+        ArticleSwipePill({
+          glyph: $r('sys.symbol.share'),
+          label: $r('app.string.action_share'),
+          onActivate: (): void => {
             this.onShare(this.article);
-          }))
+          }
+        })
       }
       // 稍后读：行内只有「已稍后读」的状态图标、没有点击入口，与收藏不重复。
-      this.Pill(new SwipePillSpec(
-        this.article.saved ? $r('sys.symbol.bookmark_fill') : $r('sys.symbol.bookmark'),
-        this.article.saved ? $r('app.string.action_unsave') : $r('app.string.action_save'),
-        true,
-        (): void => {
+      ArticleSwipePill({
+        glyph: this.article.saved ? $r('sys.symbol.bookmark_fill') : $r('sys.symbol.bookmark'),
+        label: this.article.saved ? $r('app.string.action_unsave') : $r('app.string.action_save'),
+        onActivate: (): void => {
           feedViewModel.toggleSaved(this.article.id);
-        }))
+        }
+      })
       // 已读：已读的文章给「空心圈 + 标为未读」，未读的给「对勾 + 标为已读」。
-      this.Pill(new SwipePillSpec(
-        this.article.read ? $r('sys.symbol.circle') : $r('sys.symbol.checkmark_circle'),
-        this.article.read ? $r('app.string.action_mark_unread') : $r('app.string.action_mark_read'),
-        true,
-        (): void => {
+      ArticleSwipePill({
+        glyph: this.article.read ? $r('sys.symbol.circle') : $r('sys.symbol.checkmark_circle'),
+        label: this.article.read ? $r('app.string.action_mark_unread') : $r('app.string.action_mark_read'),
+        onActivate: (): void => {
           feedViewModel.toggleRead(this.article.id);
-        }))
+        }
+      })
       // 更多：离线动作（下载 / 重试 / 清除）与「只看该源」收在这里。
       this.MorePill()
     }
