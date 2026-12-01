@@ -12,7 +12,7 @@
 
 import { FeedError, FeedFetchError, RssConstants } from '../common/constants/RssConstants';
 import { ParsedFeed, parseFeed } from './RssParser';
-import { isFeedDocument } from './FeedDiscovery';
+import { feedDiscovery, isFeedDocument } from './FeedDiscovery';
 import { parseJsonFeed } from './JsonFeedParser';
 import {
   HttpError,
@@ -75,7 +75,11 @@ export class ResolvedFeed {
   }
 }
 
-export class FeedService {
+export interface FeedFetcher {
+  fetchFeed(url: string, etag?: string, lastModified?: string): Promise<FeedFetchResult>;
+}
+
+export class FeedService implements FeedFetcher {
   /**
    * 下载一个订阅地址。
    * @param etag / lastModified 上一次拿到的校验值，用于条件请求；没有就传空串。
@@ -104,7 +108,7 @@ export class FeedService {
       return new FeedFetchResult(true, undefined, '', nextEtag, nextModified);
     }
     if (response.status !== 200) {
-      throw new FeedFetchError(FeedError.HTTP_ERROR, 'HTTP ' + response.status.toString());
+      throw new FeedFetchError(FeedError.HTTP_ERROR, 'HTTP ' + response.status.toString(), response.status);
     }
     const body: string = response.text;
     if (body.length === 0) {
@@ -112,16 +116,55 @@ export class FeedService {
     }
     // JSON Feed（application/feed+json）与 XML feed 在内容层区分，界面无感。
     // 解析器本身容错（HTML 也能解析出标题），这里再用文档特征确认一次，避免把网页当订阅源。
-    let parsed: ParsedFeed | undefined = undefined;
-    if (isFeedDocument(body)) {
-      try {
-        parsed = body.trim().startsWith('{') ? parseJsonFeed(body) : parseFeed(body);
-      } catch (err) {
-        parsed = undefined;
-      }
-    }
+    const parsed: ParsedFeed | undefined = parseFeedBody(body);
     return new FeedFetchResult(false, parsed, body, nextEtag, nextModified);
   }
 }
 
 export const feedService: FeedService = new FeedService();
+
+/** 无 UI 状态、无落库的地址解析；订阅和发现页检测共用。 */
+export async function resolveFeedAddress(url: string, fetcher: FeedFetcher = feedService,
+  shouldContinue: () => boolean = (): boolean => true): Promise<ResolvedFeed[]> {
+  const direct: FeedFetchResult = await fetcher.fetchFeed(url);
+  if (!shouldContinue()) {
+    return [];
+  }
+  if (direct.parsed !== undefined) {
+    return [new ResolvedFeed(url, direct.parsed, direct.etag, direct.lastModified)];
+  }
+  const candidates: string[] = feedDiscovery.candidateUrls(direct.rawBody, url);
+  const resolved: ResolvedFeed[] = [];
+  const declared: boolean = feedDiscovery.candidateUrls(direct.rawBody, url, false).length > 0;
+  let candidateError: FeedFetchError | undefined = undefined;
+  for (let i = 0; i < candidates.length && shouldContinue(); i += 1) {
+    try {
+      const result: FeedFetchResult = await fetcher.fetchFeed(candidates[i]);
+      if (result.parsed !== undefined && shouldContinue()) {
+        resolved.push(new ResolvedFeed(candidates[i], result.parsed, result.etag, result.lastModified));
+      }
+    } catch (err) {
+      // 声明的订阅地址均失败时保留真实网络错误；约定路径的 404 不冒充站点故障。
+      if (err instanceof FeedFetchError && candidateError === undefined) {
+        candidateError = err;
+      }
+      continue;
+    }
+  }
+  if (declared && resolved.length === 0 && candidateError !== undefined && shouldContinue()) {
+    throw candidateError;
+  }
+  return resolved;
+}
+
+/** 共用正文解析入口，也供无网络测试验证 HTML 与空源边界。 */
+export function parseFeedBody(body: string): ParsedFeed | undefined {
+  if (!isFeedDocument(body)) {
+    return undefined;
+  }
+  try {
+    return body.trim().startsWith('{') ? parseJsonFeed(body) : parseFeed(body);
+  } catch (err) {
+    return undefined;
+  }
+}

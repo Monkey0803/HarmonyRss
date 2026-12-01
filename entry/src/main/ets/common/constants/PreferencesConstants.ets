@@ -47,6 +47,8 @@ export class PreferencesConstants {
   static readonly KEY_OFFLINE_GROUPS: string = 'offlineGroups';
   static readonly KEY_DISCOVER_CATALOG: string = 'discoverCatalogV1';
   static readonly KEY_DISCOVER_CATALOG_AT: string = 'discoverCatalogAt';
+  /** 本机删除的精选源归一化地址；独立于在线目录，不参与同步。 */
+  static readonly KEY_DISCOVER_DELETED: string = 'discoverDeletedSourcesV1';
   /** 新文章通知开关。 */
   static readonly KEY_NOTIFY_NEW: string = 'notifyNewArticles';
   static readonly KEY_IMMERSIVE_ON: string = 'immersiveOn';

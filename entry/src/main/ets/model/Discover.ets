@@ -1,8 +1,8 @@
 /*
  * Discover.ets — 「发现与推荐」的领域模型与本地精选目录。
  *
- * 目录完全内置（无网络请求）：分类、标签、热度只用于本地筛选与排序，
- * 真正的抓取只会在用户点击「订阅」时发生（复用既有 addFeed 链路）。
+ * 目录提供内置副本及在线更新；分类、标签、热度用于本地筛选与排序。
+ * 各源仅在用户手动检测或点击订阅时抓取，检测与订阅共用地址解析能力。
  */
 
 /** 发现页分类 / 主题的语义 id（与界面文案解耦，便于单测）。 */
@@ -54,7 +54,7 @@ export class DiscoverFeed {
  * 内置精选目录。
  *
  * 说明：这里只收录公开、长期稳定提供 RSS / Atom / JSON Feed 的站点；
- * 地址写死而非运行时探测，保证「发现」页离线可用、不产生任何后台请求。
+ * 目录地址固定，保证「发现」页离线可用；未手动检测或订阅前不抓取各源。
  */
 export class DiscoverCatalog {
   static readonly FEEDS: DiscoverFeed[] = [
@@ -139,7 +139,7 @@ export class DiscoverCatalog {
       'https://www.npr.org', DiscoverCategory.BUSINESS, ['news'], 70),
     new DiscoverFeed('NASA', 'https://www.nasa.gov/feed/',
       'https://www.nasa.gov', DiscoverCategory.SCIENCE, ['science', 'research'], 73),
-    new DiscoverFeed('ESA Science', 'https://www.esa.int/rssfeed/Our_Activities/Space_Science',
+    new DiscoverFeed('ESA Science', 'https://www.esa.int/rss/science.rss',
       'https://www.esa.int', DiscoverCategory.SCIENCE, ['science', 'research'], 65),
     new DiscoverFeed('PLOS Blogs', 'https://theplosblog.plos.org/feed/',
       'https://theplosblog.plos.org', DiscoverCategory.SCIENCE, ['science', 'research'], 58),

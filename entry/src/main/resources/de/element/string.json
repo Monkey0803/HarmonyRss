@@ -4619,6 +4619,86 @@
     {
       "name": "subs_group_expand",
       "value": "Gruppe ausklappen"
+    },
+    {
+      "name": "discover_health_check",
+      "value": "Quellen prüfen"
+    },
+    {
+      "name": "discover_health_stop",
+      "value": "Prüfung stoppen"
+    },
+    {
+      "name": "discover_health_unknown",
+      "value": "Nicht geprüft"
+    },
+    {
+      "name": "discover_health_checking",
+      "value": "Wird geprüft…"
+    },
+    {
+      "name": "discover_health_available",
+      "value": "Feed lesbar"
+    },
+    {
+      "name": "discover_health_retry",
+      "value": "Erneut prüfen"
+    },
+    {
+      "name": "discover_health_progress",
+      "value": "Geprüft: %1$d / %2$d"
+    },
+    {
+      "name": "discover_health_checked_at",
+      "value": "Geprüft um %s"
+    },
+    {
+      "name": "discover_health_hint",
+      "value": "Prüft die aktuell gefilterten Quellen manuell. Ergebnisse hängen vom Netzwerk ab; ein Abonnement ist auch nach einem Fehler möglich."
+    },
+    {
+      "name": "discover_health_failed",
+      "value": "Prüfung fehlgeschlagen"
+    },
+    {
+      "name": "discover_health_http",
+      "value": "Server antwortet mit HTTP %1$d"
+    },
+    {
+      "name": "discover_remove_title",
+      "value": "Integrierte Quelle löschen?"
+    },
+    {
+      "name": "discover_remove_message",
+      "value": "„%1$s“ aus Entdecken löschen? Die Quelle bleibt auch nach Neustarts und Katalogaktualisierungen entfernt."
+    },
+    {
+      "name": "discover_remove_subscribed_message",
+      "value": "„%1$s“ und das zugehörige Abonnement löschen? Lokale Artikel einschließlich markierter und zum späteren Lesen gespeicherter Artikel werden unwiderruflich gelöscht."
+    },
+    {
+      "name": "discover_remove_failed",
+      "value": "Löschen konnte nicht gespeichert werden. Abonnement und Artikel wurden behalten."
+    },
+    {
+      "name": "discover_remove_success",
+      "value": "Quelle gelöscht"
+    },
+    {
+      "name": "discover_deleted_load_failed",
+      "value": "Einstellungen gelöschter Quellen konnten nicht geladen werden. Bitte erneut versuchen."
+    },
+    {
+      "name": "discover_catalog_loading",
+      "value": "Quellenkatalog wird geladen…"
+    },
+    {
+      "name": "discover_source_more",
+      "value": "Weitere Aktionen für %1$s"
+    },
+    {
+      "name": "discover_health_validate",
+      "value": "Gültigkeit prüfen"
     }
   ]
 }

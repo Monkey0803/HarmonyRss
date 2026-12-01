@@ -17,8 +17,7 @@ import {
   normalizeFeedRetention,
   normalizeFeedTriState
 } from '../service/FeedStore';
-import { feedService, FeedFetchResult, ResolvedFeed } from '../service/FeedService';
-import { feedDiscovery } from '../service/FeedDiscovery';
+import { feedService, FeedFetchResult, ResolvedFeed, resolveFeedAddress } from '../service/FeedService';
 import { articleDatabase, articleRepository, CacheStats, SavedWebPageResult } from '../service/ArticleServices';
 import { WebPagePreview, WEB_PAGE_FEED_ID } from '../model/WebPagePreview';
 import { DedupeKeys } from '../service/DedupeKeys';
@@ -1460,34 +1459,10 @@ export class FeedViewModel {
    * 把用户输入的地址解析成可订阅的 feed：
    *   1) 先直接当 feed 抓一次（绝大多数情况一次成功）；
    *   2) 抓回来的是 HTML（站点主页）就从页面里找 <link rel="alternate" …> 候选，逐个验证。
-   * 全部失败返回空列表，由调用方映射成「该地址不是订阅源」。
+   * 无可解析结果时返回空列表；显式声明的候选网络失败则保留真实错误。
    */
   private async resolveFeeds(url: string): Promise<ResolvedFeed[]> {
-    let direct: FeedFetchResult;
-    try {
-      direct = await feedService.fetchFeed(url);
-    } catch (err) {
-      // 网络 / 协议类错误原样上抛：让界面显示「网络错误」，而不是误报成「不是订阅源」。
-      const error: Error = err as Error;
-      throw error;
-    }
-    if (direct.parsed !== undefined) {
-      return [new ResolvedFeed(url, direct.parsed, direct.etag, direct.lastModified)];
-    }
-    const candidates: string[] = feedDiscovery.candidateUrls(direct.rawBody, url);
-    const resolved: ResolvedFeed[] = [];
-    for (let i = 0; i < candidates.length; i += 1) {
-      try {
-        const result: FeedFetchResult = await feedService.fetchFeed(candidates[i]);
-        if (result.parsed !== undefined) {
-          resolved.push(new ResolvedFeed(candidates[i], result.parsed, result.etag, result.lastModified));
-        }
-      } catch (err) {
-        // 单个候选失败就试下一个；全部试完仍失败才算「不是订阅源」。
-        continue;
-      }
-    }
-    return resolved;
+    return resolveFeedAddress(url);
   }
 
   /** 删除订阅源及其文章（含本地缓存）。 */

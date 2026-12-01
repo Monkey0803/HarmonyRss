@@ -5,6 +5,7 @@ import { DiscoverCategory, DiscoverFeed } from '../model/Discover';
 import { PreferencesConstants } from '../common/constants/PreferencesConstants';
 import { HttpOptions, httpClient } from './HttpClient';
 import { DiscoverService, normalizeFeedKey } from './DiscoverService';
+import { DiscoverDeletedStorage, DiscoverDeletedPreferences } from './DiscoverDeletedStorage';
 
 const CATALOG_URL: string =
   'https://raw.githubusercontent.com/Monkey0803/HarmonyRss/main/catalog/feeds.json';
@@ -64,29 +65,97 @@ export function decodeCatalog(text: string): DiscoverFeed[] {
 
 @ObservedV2
 export class DiscoverCatalogService {
+  @Trace ready: boolean = false;
+  @Trace loadFailed: boolean = false;
+  @Trace removing: boolean = false;
   @Trace updatedAt: number = 0;
   @Trace revision: number = 0;
   private store: preferences.Preferences | undefined = undefined;
   private refreshing: boolean = false;
+  private opening: boolean = false;
+  private deletedStorage: DiscoverDeletedStorage | undefined = undefined;
+  private deletedKeys: string[] = [];
+
+  /** 先读取独立删除记录，再允许显示目录；测试可注入隔离存储。 */
+  async loadDeletedSources(storage: DiscoverDeletedStorage): Promise<boolean> {
+    try {
+      const keys: string[] = await storage.read();
+      this.deletedKeys = keys;
+      this.deletedStorage = storage;
+      DiscoverService.setDeletedSources(keys);
+      this.ready = true;
+      this.loadFailed = false;
+      this.revision++;
+      return true;
+    } catch (err) {
+      this.loadFailed = true;
+      return false;
+    }
+  }
+
+  /** 保存成功才发布过滤结果；调用方随后执行现有订阅删除逻辑。 */
+  async removeSource(address: string): Promise<boolean> {
+    const storage: DiscoverDeletedStorage | undefined = this.deletedStorage;
+    if (!this.ready || storage === undefined || this.removing) {
+      return false;
+    }
+    const key: string = normalizeFeedKey(address);
+    if (key.length === 0) {
+      return false;
+    }
+    if (this.deletedKeys.indexOf(key) >= 0) {
+      return true;
+    }
+    this.removing = true;
+    const next: string[] = this.deletedKeys.concat([key]);
+    try {
+      await storage.save(next);
+      this.deletedKeys = next;
+      DiscoverService.setDeletedSources(next);
+      this.revision++;
+      return true;
+    } catch (err) {
+      return false;
+    } finally {
+      this.removing = false;
+    }
+  }
 
   async open(context: common.Context): Promise<void> {
+    if (this.opening) {
+      return;
+    }
+    if (this.ready) {
+      await this.refresh();
+      return;
+    }
+    this.opening = true;
+    this.loadFailed = false;
     try {
       this.store = await preferences.getPreferences(context, PreferencesConstants.STORE_NAME);
-      const cached: string = this.store.getSync(PreferencesConstants.KEY_DISCOVER_CATALOG, '') as string;
-      const feeds: DiscoverFeed[] = decodeCatalog(cached);
+      if (!await this.loadDeletedSources(new DiscoverDeletedPreferences(this.store))) {
+        return;
+      }
+      const cached: preferences.ValueType = this.store.getSync(PreferencesConstants.KEY_DISCOVER_CATALOG, '');
+      const feeds: DiscoverFeed[] = typeof cached === 'string' ? decodeCatalog(cached) : [];
       if (feeds.length > 0) {
         DiscoverService.setCatalog(feeds);
         this.revision++;
-        this.updatedAt = this.store.getSync(PreferencesConstants.KEY_DISCOVER_CATALOG_AT, 0) as number;
+        const storedAt: preferences.ValueType = this.store.getSync(PreferencesConstants.KEY_DISCOVER_CATALOG_AT, 0);
+        this.updatedAt = typeof storedAt === 'number' ? storedAt : 0;
       }
     } catch (err) {
-      // 内置目录始终可用。
+      this.loadFailed = !this.ready;
+    } finally {
+      this.opening = false;
     }
-    await this.refresh();
+    if (this.ready) {
+      await this.refresh();
+    }
   }
 
   async refresh(force: boolean = false): Promise<void> {
-    if (this.refreshing || (!force && this.updatedAt > 0 && Date.now() - this.updatedAt < TTL_MS)) {
+    if (!this.ready || this.refreshing || (!force && this.updatedAt > 0 && Date.now() - this.updatedAt < TTL_MS)) {
       return;
     }
     this.refreshing = true;

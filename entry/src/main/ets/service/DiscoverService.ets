@@ -52,7 +52,7 @@ function hostOf(raw: string): string {
 
 /**
  * 归一化订阅地址，用于「是否已订阅」比较：
- * 忽略 scheme / www / 末尾斜杠 / 锚点 / 大小写主机名，保留路径与查询（部分 feed 靠查询区分）。
+ * 忽略 scheme / www / 末尾斜杠 / 锚点 / 大小写主机名，保留非默认端口、路径与查询（部分 feed 靠查询区分）。
  */
 export function normalizeFeedKey(raw: string): string {
   const value: string = raw.trim();
@@ -61,7 +61,7 @@ export function normalizeFeedKey(raw: string): string {
   }
   try {
     const parsed: url.URL = new url.URL(value);
-    let host: string = parsed.hostname.toLowerCase();
+    let host: string = parsed.host.toLowerCase();
     if (host.startsWith('www.')) {
       host = host.substring(4);
     }
@@ -87,6 +87,15 @@ export function displayHost(siteUrl: string, feedUrl: string): string {
 
 export class DiscoverService {
   private static catalog: DiscoverFeed[] = DiscoverCatalog.FEEDS;
+  private static deletedKeys: Set<string> = new Set<string>();
+
+  static setDeletedSources(keys: string[]): void {
+    DiscoverService.deletedKeys = new Set<string>(keys);
+  }
+
+  static isDeleted(address: string): boolean {
+    return DiscoverService.deletedKeys.has(normalizeFeedKey(address));
+  }
 
   static setCatalog(feeds: DiscoverFeed[]): void {
     DiscoverService.catalog = feeds.length > 0 ? feeds : DiscoverCatalog.FEEDS;
@@ -94,7 +103,7 @@ export class DiscoverService {
 
   /** 目录全部条目。 */
   static all(): DiscoverFeed[] {
-    return DiscoverService.catalog;
+    return DiscoverService.catalog.filter((feed: DiscoverFeed): boolean => !DiscoverService.isDeleted(feed.feedUrl));
   }
 
   /** 某分类（或「全部」/「热门」）+ 关键词下的目录。 */
@@ -103,7 +112,7 @@ export class DiscoverService {
     const result: DiscoverFeed[] = [];
     for (let i = 0; i < DiscoverService.catalog.length; i += 1) {
       const feed: DiscoverFeed = DiscoverService.catalog[i];
-      if (!DiscoverService.inCategory(feed, category)) {
+      if (DiscoverService.isDeleted(feed.feedUrl) || !DiscoverService.inCategory(feed, category)) {
         continue;
       }
       if (query.length > 0 && !DiscoverService.matchesKeyword(feed, query)) {
@@ -202,7 +211,7 @@ export class DiscoverService {
     const scored: ScoredFeed[] = [];
     for (let i = 0; i < DiscoverService.catalog.length; i += 1) {
       const feed: DiscoverFeed = DiscoverService.catalog[i];
-      if (DiscoverService.isSubscribed(feed.feedUrl, existing)) {
+      if (DiscoverService.isDeleted(feed.feedUrl) || DiscoverService.isSubscribed(feed.feedUrl, existing)) {
         continue;
       }
       let overlap: number = 0;
@@ -246,4 +255,11 @@ export class DiscoverService {
     }
     return interests;
   }
+}
+
+/** 只匹配归一化源地址，不按站点匹配，避免删除同站点的其它频道。 */
+export function matchingDiscoverSubscriptionIds(address: string, feeds: FeedSource[]): string[] {
+  const key: string = normalizeFeedKey(address);
+  return feeds.filter((feed: FeedSource): boolean => normalizeFeedKey(feed.url) === key)
+    .map((feed: FeedSource): string => feed.id);
 }

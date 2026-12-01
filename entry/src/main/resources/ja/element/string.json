@@ -4619,6 +4619,86 @@
     {
       "name": "subs_group_expand",
       "value": "グループを展開"
+    },
+    {
+      "name": "discover_health_check",
+      "value": "ソースの利用状況を確認"
+    },
+    {
+      "name": "discover_health_stop",
+      "value": "確認を停止"
+    },
+    {
+      "name": "discover_health_unknown",
+      "value": "未確認"
+    },
+    {
+      "name": "discover_health_checking",
+      "value": "確認中…"
+    },
+    {
+      "name": "discover_health_available",
+      "value": "読み取り可能"
+    },
+    {
+      "name": "discover_health_retry",
+      "value": "再確認"
+    },
+    {
+      "name": "discover_health_progress",
+      "value": "確認済み %1$d / %2$d"
+    },
+    {
+      "name": "discover_health_checked_at",
+      "value": "確認時刻 %s"
+    },
+    {
+      "name": "discover_health_hint",
+      "value": "現在の絞り込み条件のソースを手動で確認します。結果はネットワーク環境に依存し、確認に失敗しても購読を試せます。"
+    },
+    {
+      "name": "discover_health_failed",
+      "value": "確認失敗"
+    },
+    {
+      "name": "discover_health_http",
+      "value": "サーバーが HTTP %1$d を返しました"
+    },
+    {
+      "name": "discover_remove_title",
+      "value": "内蔵ソースを削除しますか？"
+    },
+    {
+      "name": "discover_remove_message",
+      "value": "「%1$s」を見つけるから削除しますか？再起動やカタログ更新後も復元されません。"
+    },
+    {
+      "name": "discover_remove_subscribed_message",
+      "value": "「%1$s」を削除して購読を解除しますか？お気に入りや後で読む項目を含む、このソースのローカル記事も削除されます。元に戻せません。"
+    },
+    {
+      "name": "discover_remove_failed",
+      "value": "削除情報を保存できませんでした。購読と記事は保持されています。"
+    },
+    {
+      "name": "discover_remove_success",
+      "value": "ソースを削除しました"
+    },
+    {
+      "name": "discover_deleted_load_failed",
+      "value": "削除済みソースの設定を読み込めません。再試行してカタログを表示してください。"
+    },
+    {
+      "name": "discover_catalog_loading",
+      "value": "ソース一覧を読み込み中…"
+    },
+    {
+      "name": "discover_source_more",
+      "value": "%1$s のその他の操作"
+    },
+    {
+      "name": "discover_health_validate",
+      "value": "有効性を確認"
     }
   ]
 }

@@ -11,7 +11,7 @@
  */
 
 import { DiscoverCategory, DiscoverFeed } from '../model/Discover';
-import { displayHost, DiscoverSections, DiscoverService } from '../service/DiscoverService';
+import { displayHost, DiscoverSections, DiscoverService, matchingDiscoverSubscriptionIds } from '../service/DiscoverService';
 import {
   DEFAULT_RSSHUB_BASE,
   normalizeRssHubBase,
@@ -38,6 +38,10 @@ import { common } from '@kit.AbilityKit';
 import { themePalette } from '../model/ThemePalette';
 import { ClearInputButton } from '../common/components/ClearInputButton';
 import { DiscoverSearchField } from './DiscoverSearchField';
+import { AppMenu } from '../common/components/AppMenu';
+import { MenuItemSpec, MenuSpec } from '../common/components/MenuSpec';
+import { MaterialController } from '../service/MaterialController';
+import { discoverHealthService, DiscoverHealthState, DiscoverHealthResult } from '../service/DiscoverHealthService';
 
 /** 页面顶部的分类顺序（all / hot 固定在前）。 */
 const CHIP_ORDER: string[] = [
@@ -75,37 +79,219 @@ export struct DiscoverView {
   @Local previewCount: number = 0;
   @Local previewDuplicate: string = '';
   @Local previewChoices: FeedPreview[] = [];
-  @Local catalogRevision: number = 0;
+  @Local deleteDialogOpen: boolean = false;
+  private inspectionGeneration: number = 0;
   private pendingPreview: FeedPreview | undefined = undefined;
 
   aboutToAppear(): void {
     this.rsshubBase = normalizeRssHubBase(appSettings.rsshubBase);
+    this.loadCatalog();
+  }
+
+  private loadCatalog(): void {
     const context: common.Context | undefined = this.getUIContext().getHostContext();
     if (context !== undefined) {
-      discoverCatalogService.open(context).then(() => {
-        this.catalogRevision = discoverCatalogService.revision;
-      });
+      discoverCatalogService.open(context);
     }
   }
 
   aboutToDisappear(): void {
+    discoverHealthService.stop();
+    this.inspectionGeneration++;
+    this.checkingWebsite = false;
     this.previewSheetVisible = false;
     this.addOpen = false;
+  }
+
+  private confirmRemoveSource(feed: DiscoverFeed): void {
+    if (this.deleteDialogOpen || this.importing || discoverCatalogService.removing || DiscoverService.isDeleted(feed.feedUrl)) {
+      return;
+    }
+    this.inspectionGeneration++;
+    this.checkingWebsite = false;
+    this.cancelPreview();
+    this.deleteDialogOpen = true;
+    const cancelButton: AlertDialogButtonBaseOptions = {
+      value: $r('app.string.dialog_cancel'),
+      action: (): void => { this.deleteDialogOpen = false; }
+    };
+    const removeButton: AlertDialogButtonBaseOptions = {
+      value: $r('app.string.subs_remove'),
+      fontColor: $r('app.color.hm_danger'),
+      action: (): void => {
+        this.deleteDialogOpen = false;
+        this.removeCatalogSource(feed);
+      }
+    };
+    const params: AlertDialogParamWithButtons = {
+      title: $r('app.string.discover_remove_title'),
+      message: this.isSubscribed(feed.feedUrl)
+        ? $r('app.string.discover_remove_subscribed_message', feed.title)
+        : $r('app.string.discover_remove_message', feed.title),
+      autoCancel: true,
+      cancel: (): void => { this.deleteDialogOpen = false; },
+      primaryButton: cancelButton,
+      secondaryButton: removeButton
+    };
+    this.getUIContext().showAlertDialog(MaterialController.dialogParams(params, appSettings.immersiveOn));
+  }
+
+  private async removeCatalogSource(feed: DiscoverFeed): Promise<void> {
+    if (discoverCatalogService.removing) {
+      return;
+    }
+    discoverHealthService.stop();
+    const saved: boolean = await discoverCatalogService.removeSource(feed.feedUrl);
+    if (!saved) {
+      Toast.show($r('app.string.discover_remove_failed'));
+      return;
+    }
+    const ids: string[] = matchingDiscoverSubscriptionIds(feed.feedUrl, feedViewModel.feeds);
+    feedViewModel.removeFeeds(ids);
+    Toast.show($r('app.string.discover_remove_success'));
+  }
+
+  @Builder
+  SourceMenu(feed: DiscoverFeed) {
+    AppMenu(MenuSpec.fromItems([
+      new MenuItemSpec('check', $r('app.string.discover_health_validate'), (): void => {
+        this.checkSource(feed.feedUrl);
+      }).withEnabled(discoverCatalogService.ready && !discoverCatalogService.removing &&
+        !discoverHealthService.running && !this.deleteDialogOpen),
+      new MenuItemSpec('remove', $r('app.string.subs_remove'), (): void => {
+        this.confirmRemoveSource(feed);
+      }).markDanger().withEnabled(!discoverCatalogService.removing && !this.importing)
+    ]))
+  }
+
+  @Builder
+  CatalogLoading() {
+    Text(discoverCatalogService.loadFailed ? $r('app.string.discover_deleted_load_failed') :
+      $r('app.string.discover_catalog_loading'))
+      .fontSize($r('app.float.font_size_caption'))
+      .fontColor($r('app.color.hm_text_secondary'))
+      .width('100%')
+    if (discoverCatalogService.loadFailed) {
+      Button($r('app.string.discover_health_retry'))
+        .buttonStyle(ButtonStyleMode.TEXTUAL)
+        .onClick(() => { this.loadCatalog(); })
+    }
+  }
+
+  private checkSource(address: string): void {
+    if (!discoverCatalogService.ready || discoverCatalogService.removing || discoverHealthService.running ||
+      this.deleteDialogOpen || DiscoverService.isDeleted(address)) {
+      return;
+    }
+    discoverHealthService.start([address]);
+  }
+
+  private checkCatalog(): void {
+    if (!discoverCatalogService.ready || discoverCatalogService.removing) {
+      return;
+    }
+    const urls: string[] = [];
+    this.sections.recommended.forEach((feed: DiscoverFeed): void => { urls.push(feed.feedUrl); });
+    this.sections.catalog.forEach((feed: DiscoverFeed): void => { urls.push(feed.feedUrl); });
+    discoverHealthService.start(urls);
+  }
+
+  private healthText(address: string): ResourceStr {
+    const result: DiscoverHealthResult = discoverHealthService.result(address);
+    if (result.state === DiscoverHealthState.CHECKING) {
+      return $r('app.string.discover_health_checking');
+    }
+    if (result.state === DiscoverHealthState.AVAILABLE) {
+      return $r('app.string.discover_health_available');
+    }
+    if (result.state === DiscoverHealthState.FAILED) {
+      if (result.httpStatus > 0) {
+        return $r('app.string.discover_health_http', result.httpStatus);
+      }
+      return FeedErrorText.of(result.error);
+    }
+    return $r('app.string.discover_health_unknown');
+  }
+
+  @Builder
+  HealthControls() {
+    Column({ space: $r('app.float.space_xs') }) {
+      Row({ space: $r('app.float.space_s') }) {
+        Button(discoverHealthService.running ? $r('app.string.discover_health_stop') :
+          $r('app.string.discover_health_check'))
+          .buttonStyle(ButtonStyleMode.TEXTUAL)
+          .fontSize($r('app.float.font_size_caption'))
+          .fontColor(themePalette.accent())
+          .enabled(discoverCatalogService.ready && !discoverCatalogService.removing)
+          .onClick(() => {
+            if (discoverHealthService.running) {
+              discoverHealthService.stop();
+            } else {
+              this.checkCatalog();
+            }
+          })
+        if (discoverHealthService.total > 0) {
+          Text($r('app.string.discover_health_progress', discoverHealthService.completed,
+            discoverHealthService.total))
+            .fontSize($r('app.float.font_size_caption'))
+            .fontColor($r('app.color.hm_text_secondary'))
+        }
+      }
+      .width('100%')
+      Text($r('app.string.discover_health_hint'))
+        .fontSize($r('app.float.font_size_caption'))
+        .fontColor($r('app.color.hm_text_secondary'))
+        .width('100%')
+    }
+    .width('100%')
+    .alignItems(HorizontalAlign.Start)
+    .padding({ bottom: $r('app.float.space_s') })
+  }
+
+  @Builder
+  FeedHealth(address: string) {
+    if (discoverHealthService.result(address).state === DiscoverHealthState.FAILED) {
+      Text($r('app.string.discover_health_failed'))
+        .fontSize($r('app.float.font_size_caption'))
+        .fontColor($r('app.color.hm_danger'))
+    }
+    Text(this.healthText(address))
+      .fontSize($r('app.float.font_size_caption'))
+      .fontColor($r('app.color.hm_text_secondary'))
+      .width('100%')
+    if (discoverHealthService.result(address).checkedAt > 0) {
+      Text($r('app.string.discover_health_checked_at',
+        new Date(discoverHealthService.result(address).checkedAt).toLocaleTimeString()))
+        .fontSize($r('app.float.font_size_caption'))
+        .fontColor($r('app.color.hm_text_secondary'))
+        .width('100%')
+    }
+    if (discoverHealthService.result(address).state === DiscoverHealthState.FAILED) {
+      Button($r('app.string.discover_health_retry'))
+        .buttonStyle(ButtonStyleMode.TEXTUAL)
+        .fontSize($r('app.float.font_size_caption'))
+        .fontColor(themePalette.accent())
+        .enabled(!discoverHealthService.running && !discoverCatalogService.removing)
+        .onClick(() => { this.checkSource(address); })
+    }
   }
 
   /** 推荐与目录一次算完，保证同一订阅源不会同时出现在两段里。 */
   @Computed
   get sections(): DiscoverSections {
-    const revision: number = this.catalogRevision;
-    return DiscoverService.sections(this.category, this.keyword, feedViewModel.feeds, 6);
+    const revision: number = discoverCatalogService.revision;
+    return discoverCatalogService.ready
+      ? DiscoverService.sections(this.category, this.keyword, feedViewModel.feeds, 6)
+      : new DiscoverSections([], []);
   }
 
   /** 网站主页与 RSSHub 路由都先真实抓取并预览，再由用户确认订阅。 */
   private async inspectAddress(address: string): Promise<void> {
     Keyboard.dismiss();
-    if (this.checkingWebsite) {
+    if (this.checkingWebsite || this.importing || this.deleteDialogOpen || discoverCatalogService.removing) {
       return;
     }
+    const generation: number = ++this.inspectionGeneration;
     this.checkingWebsite = true;
     this.pendingPreview = undefined;
     this.previewTitle = '';
@@ -113,6 +299,9 @@ export struct DiscoverView {
     this.previewDuplicate = '';
     this.previewChoices = [];
     const choices: FeedPreview[] = await feedViewModel.previewFeeds(address);
+    if (generation !== this.inspectionGeneration) {
+      return;
+    }
     this.checkingWebsite = false;
     if (choices.length > 0) {
       this.previewChoices = choices;
@@ -145,7 +334,7 @@ export struct DiscoverView {
 
   private async confirmPreview(): Promise<void> {
     const preview: FeedPreview | undefined = this.pendingPreview;
-    if (preview === undefined || this.checkingWebsite) {
+    if (preview === undefined || this.checkingWebsite || this.importing || this.deleteDialogOpen || discoverCatalogService.removing) {
       return;
     }
     this.checkingWebsite = true;
@@ -201,7 +390,7 @@ export struct DiscoverView {
 
   /** 目录更新时间存在时才显示副标题；同时读取修订号，目录加载完成后刷新。 */
   private hasCatalogCaption(): boolean {
-    const revision: number = this.catalogRevision;
+    const revision: number = discoverCatalogService.revision;
     return discoverCatalogService.updatedAt > 0;
   }
 
@@ -295,20 +484,22 @@ export struct DiscoverView {
 
   /** 从剪贴板批量导入：书签 HTML / 纯文本都由 UrlText 提取地址，再逐个校验订阅。 */
   private async importFromClipboard(): Promise<void> {
-    if (this.importing) {
-      return;
-    }
-    const text: string = await clipboardService.readText();
-    const urls: string[] = UrlText.extractUrls(text);
-    if (urls.length === 0) {
-      Toast.show($r('app.string.discover_import_empty'));
+    if (this.importing || this.deleteDialogOpen || discoverCatalogService.removing) {
       return;
     }
     this.importing = true;
-    const result: BatchResult = await feedViewModel.addFeeds(urls.join('\n'), '');
-    this.importing = false;
-    Toast.show(
-      $r('app.string.discover_import_result', result.added, result.duplicate, result.failed));
+    try {
+      const text: string = await clipboardService.readText();
+      const urls: string[] = UrlText.extractUrls(text);
+      if (urls.length === 0) {
+        Toast.show($r('app.string.discover_import_empty'));
+        return;
+      }
+      const result: BatchResult = await feedViewModel.addFeeds(urls.join('\n'), '');
+      Toast.show($r('app.string.discover_import_result', result.added, result.duplicate, result.failed));
+    } finally {
+      this.importing = false;
+    }
   }
 
   @Builder
@@ -568,6 +759,7 @@ export struct DiscoverView {
           }
         }
         .width('100%')
+        this.FeedHealth(feed.feedUrl)
       }
       .layoutWeight(1)
       .alignItems(HorizontalAlign.Start)
@@ -596,13 +788,27 @@ export struct DiscoverView {
             left: $r('app.float.space_m'),
             right: $r('app.float.space_m')
           })
-          .enabled(this.subscribingUrl.length === 0)
+          .enabled(this.subscribingUrl.length === 0 && !discoverCatalogService.removing && !this.deleteDialogOpen && !this.importing)
           .flexShrink(0)
           .accessibilityText($r('app.string.discover_subscribe_a11y', feed.title))
           .onClick(() => {
             this.subscribeUrl(feed.feedUrl);
           })
       }
+      Button() {
+        SymbolGlyph($r('sys.symbol.ellipsis_circle'))
+          .fontSize($r('app.float.icon_size'))
+          .fontColor([$r('app.color.hm_text_secondary')])
+          .accessibilityLevel('no')
+      }
+      .buttonStyle(ButtonStyleMode.TEXTUAL)
+      .width(40)
+      .height(40)
+      .padding($r('app.float.space_xs'))
+      .flexShrink(0)
+      .enabled(!discoverCatalogService.removing && !this.importing)
+      .accessibilityText($r('app.string.discover_source_more', feed.title))
+      .bindMenu(this.SourceMenu(feed), MaterialController.menuOptions({}, appSettings.immersiveOn))
     }
     .width('100%')
     .padding({
@@ -840,7 +1046,7 @@ export struct DiscoverView {
                 .fontSize($r('app.float.font_size_caption'))
                 .fontColor(themePalette.accent())
                 .height($r('app.float.value_chip_height'))
-                .enabled(this.subscribingUrl.length === 0)
+                .enabled(this.subscribingUrl.length === 0 && !discoverCatalogService.removing && !this.deleteDialogOpen && !this.importing)
                 .accessibilityText($r('app.string.discover_subscribe_a11y', item.route))
                 .onClick(() => {
                   this.subscribeUrl(item.url);
@@ -973,6 +1179,7 @@ export struct DiscoverView {
 
           DiscoverSearchField({ keyword: this.keyword, onKeyword: (value: string) => { this.keyword = value; } })
           this.CategoryBar()
+          this.HealthControls()
           this.AddFeedEntry()
 
           if (this.sections.recommended.length > 0) {
@@ -981,7 +1188,9 @@ export struct DiscoverView {
           }
 
           this.CatalogHeader()
-          if (this.sections.catalog.length === 0) {
+          if (!discoverCatalogService.ready) {
+            this.CatalogLoading()
+          } else if (this.sections.catalog.length === 0) {
             this.EmptyState()
           } else {
             this.CatalogList()

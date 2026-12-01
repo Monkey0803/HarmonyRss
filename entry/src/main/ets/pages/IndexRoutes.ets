@@ -32,6 +32,7 @@ import { NotifySettingsView } from '../views/NotifySettingsView';
 import { TranslateSettingsView } from '../views/TranslateSettingsView';
 import { PrivacyView } from '../views/PrivacyView';
 import { DiscoverView } from '../views/DiscoverView';
+import { discoverHealthService } from '../service/DiscoverHealthService';
 import { DiagnosticsView } from '../views/DiagnosticsView';
 import { feedViewModel } from '../viewmodel/FeedViewModel';
 import { IndexRouteScrollers } from './IndexRouteScrollers';
@@ -357,6 +358,7 @@ export function indexPageMap(name: string, pageInfos: Object, config: IndexRoute
       .backgroundColor($r('app.color.hm_web_surface'))
       .dynamicHideTitleBar(config.dynamicHideParams())
       .bindToScrollable([config.scrollers.discoverScroller])
+      .onHidden(() => { discoverHealthService.stop(); })
     } else if (name === RouterConstants.PAGE_DIAGNOSTICS) {
       HdsNavDestination() {
         ResponsiveContent() {

@@ -65,10 +65,12 @@ export enum FeedError {
 /** 抓取失败时抛出的分类错误：携带结果码，供 ViewModel 映射到界面文案。 */
 export class FeedFetchError extends Error {
   readonly code: FeedError;
+  readonly httpStatus: number;
 
-  constructor(code: FeedError, message: string) {
+  constructor(code: FeedError, message: string, httpStatus: number = 0) {
     super(message);
     this.code = code;
+    this.httpStatus = httpStatus;
   }
 }
 

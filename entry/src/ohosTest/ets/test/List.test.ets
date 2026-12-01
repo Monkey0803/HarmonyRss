@@ -50,6 +50,8 @@ import httpClientTest from './HttpClient.test';
 import translationPolicyTest from './TranslationPolicy.test';
 import enclosureTest from './Enclosure.test';
 import discoverTest from './Discover.test';
+import discoverHealthTest from './DiscoverHealth.test';
+import discoverDeletionTest from './DiscoverDeletion.test';
 import diagnosticsTest from './Diagnostics.test';
 import feedbinModelsTest from './FeedbinModels.test';
 import syncMergeTest from './SyncMerge.test';
@@ -119,6 +121,8 @@ export default function testsuite() {
   translationPolicyTest();
   enclosureTest();
   discoverTest();
+  discoverHealthTest();
+  discoverDeletionTest();
   diagnosticsTest();
   feedbinModelsTest();
   syncMergeTest();

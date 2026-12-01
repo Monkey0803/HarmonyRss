@@ -28,7 +28,7 @@ const FALLBACK_PATHS: string[] = [
 
 export class FeedDiscovery {
   /** 从 HTML 里找出候选订阅地址；没有则返回兜底候选（可能为空）。 */
-  candidateUrls(document: string, baseUrl: string): string[] {
+  candidateUrls(document: string, baseUrl: string, includeFallbacks: boolean = true): string[] {
     const found: string[] = [];
     const seen: Set<string> = new Set();
     // 优先按页面声明的 <base href> 解析相对地址，没有再用传入的 baseUrl。
@@ -50,7 +50,7 @@ export class FeedDiscovery {
       match = LINK_PATTERN.exec(document);
     }
     // 只有完全没发现 <link> 候选时才试探约定路径：避免「已能发现」的站点白跑一堆请求。
-    if (found.length === 0) {
+    if (found.length === 0 && includeFallbacks) {
       const fallbacks: string[] = fallbackUrls(baseUrl);
       for (let i = 0; i < fallbacks.length; i += 1) {
         if (!seen.has(fallbacks[i])) {
@@ -78,10 +78,8 @@ export function isFeedDocument(body: string): boolean {
   if (head.startsWith('{')) {
     return body.indexOf('"items"') >= 0 || body.indexOf('jsonfeed.org/version') >= 0;
   }
-  if (head.indexOf('<!doctype html') >= 0 || head.indexOf('<html') >= 0) {
-    return false;
-  }
-  return head.indexOf('<rss') >= 0 || head.indexOf('<feed') >= 0 || head.indexOf('<rdf:rdf') >= 0;
+  // RSS 正文的 CDATA 可能含 <!DOCTYPE html>/<html>；只检查文档根，不能扫描正文。
+  return /^(?:\s|<\?[\s\S]*?\?>|<!--[\s\S]*?-->|<!DOCTYPE\s+(?:[^>"'\[]|"[^"]*"|'[^']*'|\[[\s\S]*?\])*>)*<(rss|feed|rdf:rdf)(?=[\s/>])/i.test(head);
 }
 
 /** 解析页面里的 <base href>（相对传入 baseUrl ）；没有则返回 baseUrl。 */

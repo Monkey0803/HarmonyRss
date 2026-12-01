@@ -4619,6 +4619,86 @@
     {
       "name": "subs_group_expand",
       "value": "Développer le groupe"
+    },
+    {
+      "name": "discover_health_check",
+      "value": "Vérifier les sources"
+    },
+    {
+      "name": "discover_health_stop",
+      "value": "Arrêter la vérification"
+    },
+    {
+      "name": "discover_health_unknown",
+      "value": "Non vérifiée"
+    },
+    {
+      "name": "discover_health_checking",
+      "value": "Vérification…"
+    },
+    {
+      "name": "discover_health_available",
+      "value": "Flux lisible"
+    },
+    {
+      "name": "discover_health_retry",
+      "value": "Revérifier"
+    },
+    {
+      "name": "discover_health_progress",
+      "value": "Vérifiées : %1$d / %2$d"
+    },
+    {
+      "name": "discover_health_checked_at",
+      "value": "Vérifiée à %s"
+    },
+    {
+      "name": "discover_health_hint",
+      "value": "Vérifie manuellement les sources du filtre actuel. Les résultats dépendent du réseau ; vous pouvez tenter un abonnement après un échec."
+    },
+    {
+      "name": "discover_health_failed",
+      "value": "Échec de vérification"
+    },
+    {
+      "name": "discover_health_http",
+      "value": "Le serveur a renvoyé HTTP %1$d"
+    },
+    {
+      "name": "discover_remove_title",
+      "value": "Supprimer la source intégrée ?"
+    },
+    {
+      "name": "discover_remove_message",
+      "value": "Supprimer « %1$s » de Découvrir ? Elle restera supprimée après les redémarrages et les mises à jour du catalogue."
+    },
+    {
+      "name": "discover_remove_subscribed_message",
+      "value": "Supprimer « %1$s » et son abonnement ? Ses articles locaux, y compris les favoris et ceux à lire plus tard, seront supprimés définitivement."
+    },
+    {
+      "name": "discover_remove_failed",
+      "value": "Impossible d’enregistrer la suppression. L’abonnement et les articles ont été conservés."
+    },
+    {
+      "name": "discover_remove_success",
+      "value": "Source supprimée"
+    },
+    {
+      "name": "discover_deleted_load_failed",
+      "value": "Impossible de charger les préférences des sources supprimées. Réessayez pour afficher le catalogue."
+    },
+    {
+      "name": "discover_catalog_loading",
+      "value": "Chargement du catalogue…"
+    },
+    {
+      "name": "discover_source_more",
+      "value": "Autres actions pour %1$s"
+    },
+    {
+      "name": "discover_health_validate",
+      "value": "Vérifier la validité"
     }
   ]
 }

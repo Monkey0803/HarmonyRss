@@ -417,7 +417,7 @@
     },
     {
       "title": "ESA Science",
-      "feedUrl": "https://www.esa.int/rssfeed/Our_Activities/Space_Science",
+      "feedUrl": "https://www.esa.int/rss/science.rss",
       "siteUrl": "https://www.esa.int",
       "category": "science",
       "tags": [

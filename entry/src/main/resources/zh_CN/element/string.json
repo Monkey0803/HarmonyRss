@@ -4619,6 +4619,86 @@
     {
       "name": "subs_group_expand",
       "value": "展开分组"
+    },
+    {
+      "name": "discover_health_check",
+      "value": "检测源可用性"
+    },
+    {
+      "name": "discover_health_stop",
+      "value": "停止检测"
+    },
+    {
+      "name": "discover_health_unknown",
+      "value": "未检测"
+    },
+    {
+      "name": "discover_health_checking",
+      "value": "检测中…"
+    },
+    {
+      "name": "discover_health_available",
+      "value": "可解析"
+    },
+    {
+      "name": "discover_health_retry",
+      "value": "重试检测"
+    },
+    {
+      "name": "discover_health_progress",
+      "value": "已检测 %1$d / %2$d"
+    },
+    {
+      "name": "discover_health_checked_at",
+      "value": "检测时间 %s"
+    },
+    {
+      "name": "discover_health_hint",
+      "value": "手动检测当前筛选下的源，结果取决于当前网络；检测失败仍可尝试订阅。"
+    },
+    {
+      "name": "discover_health_failed",
+      "value": "检测失败"
+    },
+    {
+      "name": "discover_health_http",
+      "value": "服务器返回 HTTP %1$d"
+    },
+    {
+      "name": "discover_remove_title",
+      "value": "删除内置源？"
+    },
+    {
+      "name": "discover_remove_message",
+      "value": "从发现页删除“%1$s”？重启和目录更新后也不会恢复。"
+    },
+    {
+      "name": "discover_remove_subscribed_message",
+      "value": "删除“%1$s”并取消对应订阅？该源的本地文章（包括收藏、稍后读）也会删除，无法撤销。"
+    },
+    {
+      "name": "discover_remove_failed",
+      "value": "删除记录保存失败，订阅和文章已保留"
+    },
+    {
+      "name": "discover_remove_success",
+      "value": "已删除该源"
+    },
+    {
+      "name": "discover_deleted_load_failed",
+      "value": "无法读取已删除源记录，请重试后查看目录"
+    },
+    {
+      "name": "discover_catalog_loading",
+      "value": "正在加载源目录…"
+    },
+    {
+      "name": "discover_source_more",
+      "value": "%1$s，更多操作"
+    },
+    {
+      "name": "discover_health_validate",
+      "value": "检测有效性"
     }
   ]
 }
