@@ -1,7 +1,7 @@
 /*
  * ClearInputButton.ets — 单行输入框的清除按钮。
  *
- * 只负责「图标 + 主题色 + 无障碍」三件事；是否显示、清空后的业务副作用由使用方决定：
+ * 统一图标尺寸、点击区域、右侧留白、主题色与无障碍；是否显示、清空后的业务副作用由使用方决定：
  * 调用方在输入内容非空时传 visible=true，并在 onClear 中回写输入内容，
  * 同时补齐原 onChange 里的联动（如清空搜索结果 / 预览 / 错误提示）。
  *
@@ -25,15 +25,19 @@ export struct ClearInputButton {
 
   build() {
     if (this.visible) {
-      SymbolGlyph($r('sys.symbol.xmark'))
-        .fontSize($r('app.float.icon_size_small'))
-        .fontColor([themePalette.accent()])
-        .padding($r('app.float.space_xs'))
-        .margin({ right: this.offsetRight })
-        .accessibilityText($r('app.string.discover_clear'))
-        .onClick(() => {
-          this.onClear();
-        })
+      Row() {
+        SymbolGlyph($r('sys.symbol.xmark'))
+          .fontSize($r('app.float.input_clear_icon_size'))
+          .fontColor([themePalette.accent()])
+          .width($r('app.float.input_clear_hit_size'))
+          .height($r('app.float.input_clear_hit_size'))
+          .accessibilityText($r('app.string.discover_clear'))
+          .onClick(() => {
+            this.onClear();
+          })
+      }
+      .padding({ right: $r('app.float.input_clear_edge_inset') })
+      .margin({ right: this.offsetRight })
     }
   }
 }

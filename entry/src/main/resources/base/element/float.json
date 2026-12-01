@@ -290,15 +290,27 @@
     },
     {
       "name": "input_clear_inset",
-      "value": "32"
+      "value": "44"
     },
     {
       "name": "input_clear_password_inset",
-      "value": "64"
+      "value": "78"
     },
     {
       "name": "input_clear_password_offset",
       "value": "34"
+    },
+    {
+      "name": "input_clear_icon_size",
+      "value": "14"
+    },
+    {
+      "name": "input_clear_hit_size",
+      "value": "32"
+    },
+    {
+      "name": "input_clear_edge_inset",
+      "value": "8"
     }
   ]
 }
