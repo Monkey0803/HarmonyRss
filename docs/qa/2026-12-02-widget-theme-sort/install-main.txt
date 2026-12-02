@@ -1,0 +1,2 @@
+[Info]App install path:/tmp/harmonyrss-widget-theme-20261202/project/entry/build/default/outputs/default/entry-default-signed.hap msg:install bundle successfully.
+AppMod finish

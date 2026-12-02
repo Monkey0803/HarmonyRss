@@ -31,6 +31,7 @@ function load(file, deps) {
   const provider = { updateForm: async (id, data) => updates.push({ id, data }) };
   const theme = { ThemeColorPrefs: { read: async () => '#123456' } };
   const math = { ThemeColorMath: { roles: () => ({ accent: '#123456' }) } };
+  const colors = load('entry/src/main/ets/model/WidgetThemeColors.ets', { '../common/utils/ThemeColorMath': math });
   const ability = new (load('entry/src/main/ets/form/RssWidgetAbility.ets', {
     '@kit.FormKit': { FormExtensionAbility: class { constructor() { this.context = context; } },
       formBindingData: { createFormBindingData: data => data }, formProvider: provider,
@@ -42,12 +43,14 @@ function load(file, deps) {
     '../common/constants/WidgetConstants': { WidgetConstants: wc },
     '../common/utils/DateUtil': { DateUtil: { clock: () => '' } },
     '../service/ThemeColorPrefs': theme, '../service/WidgetFormStore': { WidgetFormStore: store },
-    '../common/utils/ThemeColorMath': math
+    '../common/utils/ThemeColorMath': math, '../model/WidgetThemeColors': colors
   }).default)();
   const settle = async () => { await Promise.all(pending); for (let i = 0; i < 20; i++) await Promise.resolve(); };
   ability.onAddForm({ parameters: { id: 'new-card', dimension: 1 } });
   await settle();
   assert.deepEqual(Array.from(await store.list(context)), ['new-card'], 'onAddForm must register card');
+  assert.equal(updates[0].data.themeAccentLight, '#123456', 'initial refresh must include light accent');
+  assert.equal(updates[0].data.themeAccentDark, '#123456', 'initial refresh must include dark accent');
   assert.deepEqual(JSON.parse(disk), ['new-card'], 'registration must flush to disk');
   console.log('PASS new-card registration and persistence');
   ability.onUpdateForm('old-card'); await settle();
@@ -61,11 +64,13 @@ function load(file, deps) {
     '@kit.FormKit': { formBindingData: { createFormBindingData: data => data }, formProvider: provider },
     '@kit.LocalizationKit': { resourceManager: { ColorMode: { DARK: 1 } } },
     './ThemeColorPrefs': theme, './WidgetFormStore': { WidgetFormStore: store },
-    '../common/utils/ThemeColorMath': math
+    '../common/utils/ThemeColorMath': math, '../model/WidgetThemeColors': colors
   }).WidgetThemeSync;
   updates.length = 0; await sync.push(context);
   assert.deepEqual(updates.map(u => u.id), ['new-card', 'old-card', 'message-card']);
   assert(updates.every(u => u.data.themeAccent === '#123456'));
+  assert(updates.every(u => u.data.themeAccentLight === '#123456'), 'theme push must include light accent');
+  assert(updates.every(u => u.data.themeAccentDark === '#123456'), 'theme push must include dark accent');
   console.log('PASS registered cards receive theme update');
   ability.onRemoveForm('new-card'); for (let i = 0; i < 20; i++) await Promise.resolve();
   memory = disk;

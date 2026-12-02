@@ -12,6 +12,7 @@
 
 import { WidgetConstants } from '../common/constants/WidgetConstants';
 import { DeepLinkParams } from '../service/DeepLink';
+import { WidgetAccentText, WidgetAccentLine } from './WidgetAccent';
 
 @Entry
 @ComponentV2
@@ -28,17 +29,14 @@ struct RssWidgetCard {
   @Local sync: string = '';
   /** 卡片尺寸语义值：small（2*2）/ large（2*4）。由提供方下发，默认按大卡片渲染。 */
   @Local dimension: string = WidgetConstants.DIMENSION_LARGE;
-  /** 主题色 accent（提供方按当前深浅色算好下发）；空串回退资源默认色。 */
-  @Local themeAccent: string = '';
+  @Local themeAccentLight: string = '';
+  @Local themeAccentDark: string = '';
 
   private isSmall(): boolean {
     return this.dimension === WidgetConstants.DIMENSION_SMALL;
   }
 
-  /** 卡片品牌色：主题色优先，未收到数据时用资源默认值。 */
-  private brand(): ResourceColor {
-    return this.themeAccent.length > 0 ? this.themeAccent : $r('app.color.hm_brand');
-  }
+
 
   /**
    * 点标题：带着文章 id 拉起应用并直达详情（id 为空时退化成只打开应用）。
@@ -69,12 +67,7 @@ struct RssWidgetCard {
   @Builder
   TitleLine(text: string, articleId: string) {
     Row({ space: $r('app.float.space_s') }) {
-      Divider()
-        .vertical(true)
-        // Divider.strokeWidth 只接受 number | string，不能用资源引用。
-        .strokeWidth(2)
-        .color(this.brand())
-        .height($r('app.float.space_m'))
+      WidgetAccentLine({ lightAccent: this.themeAccentLight, darkAccent: this.themeAccentDark })
       Text(text)
         .fontSize($r('app.float.font_size_caption'))
         .fontColor($r('app.color.hm_text_primary'))
@@ -107,9 +100,12 @@ struct RssWidgetCard {
         .maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
         .layoutWeight(1)
-      Text($r('app.string.home_unread_count', this.unread))
-        .fontSize($r('app.float.font_size_caption'))
-        .fontColor(this.brand())
+      WidgetAccentText({
+        label: $r('app.string.home_unread_count', this.unread),
+        accessibilityLabel: $r('app.string.home_unread_count', this.unread),
+        lightAccent: this.themeAccentLight,
+        darkAccent: this.themeAccentDark
+      })
 
       // 刷新按钮：只让提供方重读本地库（卡片进程无法联网抓取，联网交给后台任务）。
       SymbolGlyph($r('sys.symbol.arrow_clockwise'))

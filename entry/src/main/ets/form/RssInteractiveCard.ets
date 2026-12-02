@@ -1,5 +1,6 @@
 import { WidgetConstants } from '../common/constants/WidgetConstants';
 import { DeepLinkParams } from '../service/DeepLink';
+import { WidgetAccentText } from './WidgetAccent';
 
 /** 独立 2×2 互动卡片；提供方与普通卡片共用只读数据。 */
 @Entry
@@ -8,13 +9,10 @@ struct RssInteractiveCard {
   @Local unread: number = 0;
   @Local t1: string = '';
   @Local i1: string = '';
-  /** 主题色 accent（提供方按当前深浅色算好下发）；空串回退资源默认色。 */
-  @Local themeAccent: string = '';
+  @Local themeAccentLight: string = '';
+  @Local themeAccentDark: string = '';
 
-  /** 卡片品牌色：主题色优先，未收到数据时用资源默认值。 */
-  private brand(): ResourceColor {
-    return this.themeAccent.length > 0 ? this.themeAccent : $r('app.color.hm_brand');
-  }
+
 
   private animate(): void {
     const params: Record<string, Object> = {};
@@ -38,15 +36,21 @@ struct RssInteractiveCard {
           .fontColor($r('app.color.hm_text_primary'))
           .fontWeight(FontWeight.Medium)
           .layoutWeight(1)
-        Text('✦')
-          .fontSize($r('app.float.font_size_section'))
-          .fontColor(this.brand())
-          .accessibilityText($r('app.string.widget_animate'))
+        WidgetAccentText({
+          label: '✦',
+          accessibilityLabel: $r('app.string.widget_animate'),
+          lightAccent: this.themeAccentLight,
+          darkAccent: this.themeAccentDark,
+          textSize: $r('app.float.font_size_section')
+        })
           .onClick(() => { this.animate(); })
       }
-      Text($r('app.string.home_unread_count', this.unread))
-        .fontSize($r('app.float.font_size_caption'))
-        .fontColor(this.brand())
+      WidgetAccentText({
+        label: $r('app.string.home_unread_count', this.unread),
+        accessibilityLabel: $r('app.string.home_unread_count', this.unread),
+        lightAccent: this.themeAccentLight,
+        darkAccent: this.themeAccentDark
+      })
       Text(this.t1.length > 0 ? this.t1 : $r('app.string.widget_empty'))
         .fontSize($r('app.float.font_size_caption'))
         .fontColor($r('app.color.hm_text_primary'))

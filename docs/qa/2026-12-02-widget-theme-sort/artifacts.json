@@ -1,0 +1,21 @@
+{
+  "baseline": "d1a5dde",
+  "buildRoot": "/tmp/harmonyrss-widget-theme-20261202/project",
+  "sourceSha256": {
+    "entry/src/main/ets/model/WidgetThemeColors.ets": "024f68a13648819a07e41aa5a8937302b110808df398abb43ab032bed37c179c",
+    "entry/src/main/ets/form/WidgetAccent.ets": "4271c5ed13b44bc3008497f3805f45c0e53029743ec56aea2384503fcd2829c5",
+    "entry/src/main/ets/common/constants/WidgetConstants.ets": "35b53faea05eb7ac6c784dc501f973d24a08b8a96adb7e19ce9c4c988967f97c",
+    "entry/src/main/ets/form/RssWidgetAbility.ets": "0d83df44ea60fede898a744b647fe46cb86fa5c47f4b8fd3f8423538a95ff446",
+    "entry/src/main/ets/form/RssWidgetCard.ets": "e47ad729288df9b29f9f9821d11b8d5f174a15a61dee69d574c7d74153b68154",
+    "entry/src/main/ets/form/RssInteractiveCard.ets": "cf21e4eee56cae34697497fbe5c3231bc4d51006da2c16c39e941e2a191df01c",
+    "entry/src/main/ets/service/WidgetThemeSync.ets": "e3fa625bafaba534782c7765822638db8c4a0db6ec26d4b90dbc682259f335ba",
+    "entry/src/main/ets/views/FeedArticlesView.ets": "dc27cfa43fdc6d53f64bc36f02b2edfc4db7c38d82ac6243a8de3df74f6585da",
+    "entry/src/main/resources/base/element/float.json": "479a13bbc8757526a431f4e3aea689126fcafc3a8514d0b6196e74e80f25035c",
+    "entry/src/main/resources/dark/element/float.json": "68d406aba77d227ee801cd0eb408522509e46ee814ab397225b90cf8e9b1b0a7",
+    "entry/src/ohosTest/ets/test/WidgetThemeColors.test.ets": "43cd182a004103f4abbff58ff9dc58683dfe0f3b987c0e601fa91439c69aee6a"
+  },
+  "artifacts": {
+    "default": "d8e9a0213534d59489ddd609c207bb5241e7c672c0e5a2ffebbfa0c945bcb891",
+    "ohosTest": "5d4a8f36eb5d78ce52605b33ca656d97e45cfc2df2ddc175fda9874c40c4839d"
+  }
+}

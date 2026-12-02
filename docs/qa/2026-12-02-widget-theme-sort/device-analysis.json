@@ -1,0 +1,74 @@
+{
+  "final-cards-dark": {
+    "unreadLayers": [
+      {
+        "bounds": "[965,575][1121,621]",
+        "opacity": "0.000000",
+        "text": "119 未读"
+      },
+      {
+        "bounds": "[965,575][1121,621]",
+        "opacity": "1.000000",
+        "text": "119 未读"
+      },
+      {
+        "bounds": "[273,1285][429,1331]",
+        "opacity": "0.000000",
+        "text": "119 未读"
+      },
+      {
+        "bounds": "[273,1285][429,1331]",
+        "opacity": "1.000000",
+        "text": "119 未读"
+      }
+    ]
+  },
+  "cleanup-cards": {
+    "unreadLayers": [
+      {
+        "bounds": "[965,575][1121,621]",
+        "opacity": "1.000000",
+        "text": "119 未读"
+      },
+      {
+        "bounds": "[965,575][1121,621]",
+        "opacity": "0.000000",
+        "text": "119 未读"
+      },
+      {
+        "bounds": "[273,1285][429,1331]",
+        "opacity": "1.000000",
+        "text": "119 未读"
+      },
+      {
+        "bounds": "[273,1285][429,1331]",
+        "opacity": "0.000000",
+        "text": "119 未读"
+      }
+    ]
+  },
+  "sort-default-before": {
+    "label": "最新在前",
+    "boundsPx": "[983,321][1272,453]",
+    "heightVp": 44.0,
+    "firstTimestamp": "12-02 12:05"
+  },
+  "sort-default-after": {
+    "label": "最早在前",
+    "boundsPx": "[983,321][1272,453]",
+    "heightVp": 44.0,
+    "firstTimestamp": "11-29 20:59"
+  },
+  "sort-large-before": {
+    "label": "最早在前",
+    "boundsPx": "[897,322][1272,469]",
+    "heightVp": 49.0,
+    "firstTimestamp": "11-29 20:59"
+  },
+  "sort-large-after": {
+    "label": "最新在前",
+    "boundsPx": "[897,322][1272,469]",
+    "heightVp": 49.0,
+    "firstTimestamp": "12-02 12:05"
+  }
+}

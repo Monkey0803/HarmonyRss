@@ -1,0 +1,6 @@
+{
+  "float": [
+    { "name": "widget_light_layer_opacity", "value": "0" },
+    { "name": "widget_dark_layer_opacity", "value": "1" }
+  ]
+}

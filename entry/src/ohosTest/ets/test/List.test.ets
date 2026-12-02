@@ -84,6 +84,7 @@ import backupFilesTest from './BackupFiles.test';
 import dateUtilTest from './DateUtil.test';
 import feedAvatarTest from './FeedAvatar.test';
 import widgetFormStoreTest from './WidgetFormStore.test';
+import widgetThemeColorsTest from './WidgetThemeColors.test';
 import functionalCorrectnessTest from './FunctionalCorrectness.test';
 
 export default function testsuite() {
@@ -164,4 +165,5 @@ export default function testsuite() {
   dateUtilTest();
   feedAvatarTest();
   widgetFormStoreTest();
+  widgetThemeColorsTest();
 }

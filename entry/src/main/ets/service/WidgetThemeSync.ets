@@ -11,8 +11,7 @@ import { resourceManager } from '@kit.LocalizationKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { ThemeColorPrefs } from './ThemeColorPrefs';
 import { WidgetFormStore } from './WidgetFormStore';
-import { WidgetConstants } from '../common/constants/WidgetConstants';
-import { ThemeColorMath, ThemeColorRoles } from '../common/utils/ThemeColorMath';
+import { WidgetThemeColors } from '../model/WidgetThemeColors';
 
 export class WidgetThemeSync {
   /** 把当前主题色推给所有已登记卡片。 */
@@ -24,8 +23,7 @@ export class WidgetThemeSync {
     const themeColor: string = await ThemeColorPrefs.read(context);
     const isDark: boolean =
       context.resourceManager.getConfigurationSync().colorMode === resourceManager.ColorMode.DARK;
-    const roles: ThemeColorRoles = ThemeColorMath.roles(themeColor, isDark);
-    const data: Record<string, string> = { 'themeAccent': roles.accent };
+    const data: WidgetThemeColors = new WidgetThemeColors(themeColor, isDark);
     for (let i = 0; i < ids.length; i += 1) {
       try {
         await formProvider.updateForm(ids[i], formBindingData.createFormBindingData(data));

@@ -16,6 +16,7 @@ import { RouterConstants } from '../common/constants/RouterConstants';
 import { safeArea } from '../service/SafeAreaController';
 import { ArticleSwipeBar } from '../common/components/ArticleSwipeBar';
 import { themePalette } from '../model/ThemePalette';
+import { uiMetrics } from '../model/UiMetrics';
 
 @ComponentV2
 export struct FeedArticlesView {
@@ -103,7 +104,10 @@ export struct FeedArticlesView {
 
         Button(this.newestFirst ? $r('app.string.feed_sort_newest') : $r('app.string.feed_sort_oldest'))
           .buttonStyle(ButtonStyleMode.TEXTUAL)
-          .fontSize($r('app.float.font_size_caption'))
+          .fontSize($r('app.float.font_size_action'))
+          .fontWeight(FontWeight.Medium)
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
+          .labelStyle({ maxLines: 3, overflow: TextOverflow.Clip })
           .fontColor(themePalette.accent())
           .onClick(() => {
             this.newestFirst = !this.newestFirst;

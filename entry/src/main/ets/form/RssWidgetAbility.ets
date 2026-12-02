@@ -20,7 +20,7 @@ import { WidgetConstants } from '../common/constants/WidgetConstants';
 import { DateUtil } from '../common/utils/DateUtil';
 import { ThemeColorPrefs } from '../service/ThemeColorPrefs';
 import { WidgetFormStore } from '../service/WidgetFormStore';
-import { ThemeColorMath, ThemeColorRoles } from '../common/utils/ThemeColorMath';
+import { WidgetThemeColors } from '../model/WidgetThemeColors';
 
 const DOMAIN: number = 0x0000;
 const TAG: string = 'RssWidgetAbility';
@@ -119,8 +119,8 @@ export default class RssWidgetAbility extends FormExtensionAbility {
       const themeColor: string = await ThemeColorPrefs.read(this.context);
       const isDark: boolean =
         this.context.config.colorMode === ConfigurationConstant.ColorMode.COLOR_MODE_DARK;
-      const roles: ThemeColorRoles = ThemeColorMath.roles(themeColor, isDark);
-      const data: Record<string, string | number> = this.buildData(snapshot, dimension, roles.accent);
+      const colors: WidgetThemeColors = new WidgetThemeColors(themeColor, isDark);
+      const data: Record<string, string | number> = this.buildData(snapshot, dimension, colors);
       await formProvider.updateForm(formId, formBindingData.createFormBindingData(data));
     } catch (err) {
       const error: BusinessError = err as BusinessError;
@@ -129,11 +129,13 @@ export default class RssWidgetAbility extends FormExtensionAbility {
   }
 
   private buildData(snapshot: WidgetSnapshot, dimension: string,
-    themeAccent: string): Record<string, string | number> {
+    colors: WidgetThemeColors): Record<string, string | number> {
     const data: Record<string, string | number> = this.emptyData(dimension);
     const titles: string[] = snapshot.titles;
     data[WidgetConstants.KEY_UNREAD] = snapshot.unread;
-    data[WidgetConstants.KEY_THEME_ACCENT] = themeAccent;
+    data[WidgetConstants.KEY_THEME_ACCENT] = colors.themeAccent;
+    data[WidgetConstants.KEY_THEME_ACCENT_LIGHT] = colors.themeAccentLight;
+    data[WidgetConstants.KEY_THEME_ACCENT_DARK] = colors.themeAccentDark;
     for (let i = 0; i < titles.length; i += 1) {
       const suffix: string = (i + 1).toString();
       data[WidgetConstants.KEY_TITLE_PREFIX + suffix] = titles[i];
@@ -158,7 +160,9 @@ export default class RssWidgetAbility extends FormExtensionAbility {
       'i2': '',
       'i3': '',
       'sync': '',
-      'themeAccent': ''
+      'themeAccent': '',
+      'themeAccentLight': '',
+      'themeAccentDark': ''
     };
     if (dimension.length > 0) {
       data[WidgetConstants.KEY_DIMENSION] = dimension;

@@ -1,0 +1,11 @@
+PASS new-card registration and persistence
+PASS legacy-card repair, message refresh and deduplication
+AssertionError [ERR_ASSERTION]: theme push must include light accent
+    at /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/docs/qa/2026-12-02-agents-fixes/widget-regression.cjs:69:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

@@ -1,0 +1,13 @@
+PASS current project: no forbidden V1 matches
+PASS allowed V2
+PASS block comment
+PASS line comment
+PASS strings
+PASS escaped quotes
+PASS V1 after block comment
+PASS V1 on same line
+PASS decorator newline
+PASS container
+PASS forbidden imported component
+PASS all V1 decorators
+PASS V2 container
