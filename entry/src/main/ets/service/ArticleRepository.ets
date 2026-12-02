@@ -1,5 +1,6 @@
 /* Article records, offline state, deduplication, trash and backup. */
 import { relationalStore } from '@kit.ArkData';
+import { util } from '@kit.ArkTS';
 import { common } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
@@ -1605,6 +1606,58 @@ export class ArticleRepository extends ArticleSearchStore {
       const error: BusinessError = err as BusinessError;
       hilog.warn(DOMAIN, TAG, 'offline cache size failed: %{public}d', error.code);
       return 0;
+    }
+  }
+
+  /** 补图写回前按实际 UTF-8 字节数检查总预算，并拒绝覆盖已被其他任务替换的正文。 */
+  canReplaceReaderHtmlWithinBudget(id: string, expected: string, next: string, maxBytes: number): boolean {
+    const store: relationalStore.RdbStore | undefined = this.store;
+    if (store === undefined) {
+      return false;
+    }
+    try {
+      const rs: relationalStore.ResultSet = store.querySqlSync(
+        'SELECT reader_html, LENGTH(CAST(reader_html AS BLOB)) AS old_bytes, ' +
+          '(SELECT COALESCE(SUM(LENGTH(CAST(reader_html AS BLOB))), 0) FROM ' +
+          ArticleDbConstants.TABLE_ARTICLES + ' WHERE reader_html <> \'\') AS total_bytes FROM ' +
+          ArticleDbConstants.TABLE_ARTICLES + ' WHERE id = ?', [id]);
+      try {
+        if (!rs.goToNextRow() || rs.getString(rs.getColumnIndex('reader_html')) !== expected) {
+          return false;
+        }
+        const oldBytes: number = rs.getLong(rs.getColumnIndex('old_bytes'));
+        const totalBytes: number = rs.getLong(rs.getColumnIndex('total_bytes'));
+        const nextBytes: number = new util.TextEncoder().encodeInto(next).length;
+        return totalBytes - oldBytes + nextBytes <= maxBytes;
+      } finally {
+        rs.close();
+      }
+    } catch (err) {
+      const error: BusinessError = err as BusinessError;
+      hilog.warn(DOMAIN, TAG, 'offline replacement budget failed: %{public}d', error.code);
+      return false;
+    }
+  }
+
+  /** 写入后复查，避免其他正文任务同时增大缓存导致总量越界。 */
+  isReaderCacheWithinBudget(maxBytes: number): boolean {
+    const store: relationalStore.RdbStore | undefined = this.store;
+    if (store === undefined) {
+      return false;
+    }
+    try {
+      const rs: relationalStore.ResultSet = store.querySqlSync(
+        'SELECT COALESCE(SUM(LENGTH(CAST(reader_html AS BLOB))), 0) AS bytes FROM ' +
+          ArticleDbConstants.TABLE_ARTICLES + ' WHERE reader_html <> \'\'');
+      try {
+        return rs.goToNextRow() && rs.getLong(rs.getColumnIndex('bytes')) <= maxBytes;
+      } finally {
+        rs.close();
+      }
+    } catch (err) {
+      const error: BusinessError = err as BusinessError;
+      hilog.warn(DOMAIN, TAG, 'offline cache budget check failed: %{public}d', error.code);
+      return false;
     }
   }
 

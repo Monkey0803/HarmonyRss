@@ -5,6 +5,8 @@ import { Article } from '../model/Feed';
 import { imageCache, InlineImagesResult } from './ImageCache';
 import { ReaderBudget } from './ReaderBudget';
 import { NetworkStatus } from './NetworkStatus';
+import { articleRepository } from './ArticleServices';
+import { OFFLINE_CACHE_MAX_BYTES } from './OfflineCacheBudget';
 
 const DOMAIN: number = 0x0000;
 const TAG: string = 'ArticleContentService';
@@ -22,13 +24,19 @@ export class ReaderInlineQueue {
   private persistResult: (article: Article, fragment: string, plain: string) => void;
   private markerFor: (remainingRemote: number, retryable: number, budgetRejected: boolean) => string;
   private textMarker: string;
+  private maxBytes: number;
+  private inlineImages: (fresh: string) => Promise<InlineImagesResult>;
 
   constructor(persistResult: (article: Article, fragment: string, plain: string) => void,
     markerFor: (remainingRemote: number, retryable: number, budgetRejected: boolean) => string,
-    textMarker: string) {
+    textMarker: string, maxBytes: number = OFFLINE_CACHE_MAX_BYTES,
+    inlineImages?: (fresh: string) => Promise<InlineImagesResult>) {
     this.persistResult = persistResult;
     this.markerFor = markerFor;
     this.textMarker = textMarker;
+    this.maxBytes = maxBytes;
+    this.inlineImages = inlineImages !== undefined ? inlineImages :
+      (fresh: string): Promise<InlineImagesResult> => imageCache.inlineImages(fresh);
   }
 
   /**
@@ -57,7 +65,7 @@ export class ReaderInlineQueue {
         return;
       }
       const start: number = Date.now();
-      const result: InlineImagesResult = await imageCache.inlineImages(fresh);
+      const result: InlineImagesResult = await this.inlineImages(fresh);
       if (article.readerHtml !== token) {
         return;
       }
@@ -70,9 +78,18 @@ export class ReaderInlineQueue {
         // 全部下载失败且仍可重试；保留文本标记，下一次联网打开再补。
         return;
       }
+      if (!articleRepository.canReplaceReaderHtmlWithinBudget(article.id, token, fragment,
+        this.maxBytes)) {
+        hilog.info(DOMAIN, TAG, 'inline skipped at offline cache limit');
+        return;
+      }
       hilog.info(DOMAIN, TAG, 'perf inline=%{public}dms inlined=%{public}d chars',
         Date.now() - start, fragment.length);
       this.persistResult(article, fragment, plain);
+      if (!articleRepository.isReaderCacheWithinBudget(this.maxBytes)) {
+        this.persistResult(article, token, plain);
+        hilog.warn(DOMAIN, TAG, 'inline rolled back at offline cache limit');
+      }
     } catch (err) {
       const error: BusinessError = err as BusinessError;
       hilog.warn(DOMAIN, TAG, 'inline images failed: %{public}d', error.code);

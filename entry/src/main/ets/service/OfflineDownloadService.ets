@@ -6,8 +6,8 @@ import { articleDatabase, articleRepository } from './ArticleServices';
 import { articleContentService } from './ArticleContentService';
 import { NetworkStatus } from './NetworkStatus';
 import { settingsStore } from './SettingsStore';
+import { OFFLINE_CACHE_MAX_BYTES } from './OfflineCacheBudget';
 
-const MAX_BYTES: number = 200 * 1024 * 1024;
 
 export function selectedForOffline(feed: FeedSource, feedIds: string[], groups: string[]): boolean {
   return feedIds.indexOf(feed.id) >= 0 || (feed.group.length > 0 && groups.indexOf(feed.group) >= 0);
@@ -43,7 +43,7 @@ export class OfflineDownloadService {
   private publishState: (id: string, state: string) => void = () => {};
   private maxBytes: number;
 
-  constructor(maxBytes: number = MAX_BYTES) {
+  constructor(maxBytes: number = OFFLINE_CACHE_MAX_BYTES) {
     this.maxBytes = maxBytes;
   }
 
