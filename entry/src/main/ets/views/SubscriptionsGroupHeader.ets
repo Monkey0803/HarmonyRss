@@ -39,8 +39,8 @@ export struct SubscriptionsGroupHeader {
   }
 
   @Builder
-  UnreadBadge(unread: number) {
-    Text(unread.toString())
+  UnreadBadge() {
+    Text(groupUnread(this.feeds, this.groupName).toString())
       .fontSize($r('app.float.font_size_caption'))
       .fontColor(themePalette.accent())
       .padding({
@@ -51,7 +51,7 @@ export struct SubscriptionsGroupHeader {
       })
       .backgroundColor(themePalette.tint())
       .borderRadius($r('app.float.radius_chip'))
-      .accessibilityText($r('app.string.home_unread_count', unread))
+      .accessibilityText($r('app.string.home_unread_count', groupUnread(this.feeds, this.groupName)))
       .flexShrink(0)
   }
 
@@ -80,7 +80,7 @@ export struct SubscriptionsGroupHeader {
           // 单订阅源展开时，行内已有未读角标，组头不再重复；折叠后组头是唯一入口，仍显示。
           if ((this.collapsed || groupCount(this.feeds, this.groupName) > 1) &&
             groupUnread(this.feeds, this.groupName) > 0) {
-            this.UnreadBadge(groupUnread(this.feeds, this.groupName))
+            this.UnreadBadge()
           }
           Text($r('app.string.home_feed_count', groupCount(this.feeds, this.groupName)))
             .fontSize($r('app.float.font_size_caption'))

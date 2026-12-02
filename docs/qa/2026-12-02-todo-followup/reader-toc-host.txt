@@ -1,0 +1,6 @@
+PASS collection scopes to Reader, skips empty headings and keeps original indices
+PASS double-encoded quotes, backslashes and Unicode survive parsing
+PASS navigation selects the original heading rather than the filtered-list position
+PASS original-webpage mode falls back to body
+PASS 2000-heading transport remains complete
+Passed 5 Reader TOC scenarios

@@ -19,3 +19,12 @@
 - [本机8组异步回归](share-session-host.txt)实际加载生产ShareViewModel，控制系统接口和模板边界，覆盖四类动作旧回执、重复点击、异常恢复、上下文和模板乱序。设置5秒看门狗及用例总数断言，未完成的Promise不能静默成功退出。
 - 用`node tools/tests/reading-acceptance-fixture.cjs`在本机18797提供两篇固定文章，模拟器订阅`http://10.0.2.2:18797/feed.xml`。A打开分享面板，Flomo未安装时面板关闭并提示“应用不可用，已复制链接”（[截图](share-flomo-fallback.jpeg)）；返回列表打开B，系统分享显示B标题（[截图](system-share-b.jpeg)），按返回后回到B正文且没有误报投递成功（[截图](share-cancel-b.jpeg)）。没有向外部账号发送内容。
 - 本机可控乱序证明竞态保护；上述截图证明正常系统交互，两者不互相替代。真实浏览器、外部目标实际投递及系统取消结果差异继续留待真机验收。
+
+## 第三批：分组未读数与目录回归
+
+- 新加两篇文章后总数43、组头仍41（[修复前](group-unread-before.jpeg)）。UnreadBadge直接读取V2来源状态，不再通过Builder值参数保留旧数字。新主包阅读A、B前总数/组头均44，阅读后均42（[修复后](group-unread-after.jpeg)）；中间公共源新增1篇，不能把43到42误计为只读1篇。无布局尺寸或颜色改动。
+- Reader目录使用真实ArkWeb提取本地40节长文，空标题被跳过，引号、反斜杠、中文表情正常显示（[目录](toc-top.jpeg)）；滚动目录并点第40节后面板关闭、正文落在末尾END-OF-QA-TODO-A（[跳转](toc-jump-40.jpeg)）。最末节受页面底部滚动上限约束，标题可能在视口上方。系统手势教学弹窗取消后重拍，没有修改应用行为。
+- [本机5组回归](reader-toc-host.txt)执行生产采集/跳转脚本，覆盖Reader根节点、空标题原始下标、双编码、特殊字符、网页body兜底及2000标题完整传输；2000标题仅为脚本边界验证。
+- [最终模拟器594项](final-device.txt)全部通过，含ReaderToc及FeedRowBuilder；[CodeLinter](final-lint.json)零错误，仅原有ResponsiveContent建议；[安装包SHA256](final-artifacts.txt)。主包与测试包构建、ArkTS编译通过，环境未提供独立arkts_check命令。测试后重装主包并启动成功。
+
+验收样本保留在专用模拟器，原有订阅/文章和四份旧恢复点未删除。结束时停止本次夹具与专用模拟器，再次复现可启动夹具和Codex_Rss_Optimization。无真机或双设备新增证据，维护拆分类TODO保持持续优化状态，原待设备项目不勾选。
