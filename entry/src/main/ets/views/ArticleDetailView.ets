@@ -66,7 +66,7 @@ import {
 } from '../service/ReaderFind';
 import { readerStyle } from '../service/ReaderStyle';
 import { ReaderNeedsJsError, ReaderPlaceholderError } from '../service/ReaderContentGuard';
-import { TocEntry, collectTocScript, gotoHeadingScript } from '../service/ReaderToc';
+import { TocEntry, collectTocScript, gotoHeadingScript, parseTocResult } from '../service/ReaderToc';
 import { imageAtPointScript } from '../service/ReaderImage';
 import { readerImageSave } from '../service/ReaderImageSave';
 import { ReaderImageViewer } from './ReaderImageViewer';
@@ -174,13 +174,6 @@ function decodeJsResultString(raw: string): string {
     }
   }
   return value;
-}
-
-/** 目录采集脚本回传的原始项（只读，逐字段校验后再转 TocEntry）。 */
-interface TocRaw {
-  level?: number;
-  text?: string;
-  index?: number;
 }
 
 /** 空文章占位：@Builder 内不能声明局部变量，用辅助方法返回兜底对象避免 undefined 判空。 */
@@ -2323,7 +2316,7 @@ export struct ArticleDetailView {
   private openToc(): void {
     this.bodyController().runJavaScript(collectTocScript())
       .then((raw: string) => {
-        this.toc = this.parseToc(raw);
+        this.toc = parseTocResult(raw);
         if (this.toc.length === 0) {
           Toast.show($r('app.string.toc_empty'));
           return;
@@ -2341,32 +2334,6 @@ export struct ArticleDetailView {
       hilog.warn(DOMAIN, TAG, 'goto heading failed: %{public}d', err.code);
     });
     this.closeSheet();
-  }
-
-  /** runJavaScript 回传可能再包一层引号；解析失败按「没有目录」处理。 */
-  private parseToc(raw: string): TocEntry[] {
-    let text: string = raw.trim();
-    if (text.length > 1 && text.startsWith('"') && text.endsWith('"')) {
-      text = text.substring(1, text.length - 1).replace(/\\"/g, '"').replace(/\\\\/g, '\\');
-    }
-    const result: TocEntry[] = [];
-    try {
-      const list: TocRaw[] = JSON.parse(text) as TocRaw[];
-      for (let i = 0; i < list.length; i += 1) {
-        const item: TocRaw = list[i];
-        const label: string = typeof item.text === 'string' ? item.text : '';
-        if (label.length === 0) {
-          continue;
-        }
-        const level: number = typeof item.level === 'number' ? item.level : 2;
-        const index: number = typeof item.index === 'number' ? item.index : i;
-        result.push(new TocEntry(level, label, index));
-      }
-    } catch (err) {
-      hilog.warn(DOMAIN, TAG, 'parse toc failed');
-      return [];
-    }
-    return result;
   }
 
   /** 标注面板：列出本文全部标注，点一条跳过去，右侧「改色 / 备注 / 删除」。 */

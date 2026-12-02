@@ -14,6 +14,7 @@ import readabilityTest from './Readability.test';
 import readerContentGuardTest from './ReaderContentGuard.test';
 import readerSpeechFollowTest from './ReaderSpeechFollow.test';
 import readerProgressTest from './ReaderProgress.test';
+import readerTocTest from './ReaderToc.test';
 import rssParserTest from './RssParser.test';
 import mimeSniffTest from './MimeSniff.test';
 import imageCacheTest from './ImageCache.test';
@@ -90,6 +91,7 @@ export default function testsuite() {
   readerContentGuardTest();
   readerSpeechFollowTest();
   readerProgressTest();
+  readerTocTest();
   rssParserTest();
   mimeSniffTest();
   imageCacheTest();
