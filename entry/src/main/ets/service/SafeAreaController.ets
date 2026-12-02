@@ -32,19 +32,40 @@ export class SafeAreaController {
   @Trace topInsetVp: number = 0;
   /** 底部系统导航条高度（vp）。 */
   @Trace bottomInsetVp: number = 0;
+  /** 当前键盘高度和窗口下边界（vp），供半模态计算真实可视视口。 */
+  @Trace keyboardInsetVp: number = 0;
+  @Trace keyboardTopVp: number = 0;
+  @Trace windowBottomVp: number = 0;
+  @Trace windowTopVp: number = 0;
   /** 可滚动内容顶部预留量（vp）= 系统状态栏 + HDS 紧凑标题栏高度。 */
   @Trace contentTopInsetVp: number = 0;
-  /** 可滚动内容底部预留量（vp）= 悬浮页签栏高度 + 间距 + 系统导航条高度。 */
-  @Trace contentBottomInsetVp: number = 0;
+  /** 页签栏实际高度（vp），由文字测量更新，默认56。 */
+  @Trace tabBarHeightVp: number = CommonConstants.TAB_BAR_HEIGHT_VP;
+
+  /** 可滚动内容底部预留量包含字体缩放后新增的栏高。 */
+  @Computed
+  get contentBottomInsetVp(): number {
+    return this.tabClearanceVp + this.bottomInsetVp +
+      Math.max(0, this.tabBarHeightVp - CommonConstants.TAB_BAR_HEIGHT_VP);
+  }
 
   private mainWindow: window.Window | undefined = undefined;
-  private tabClearanceVp: number = 0;
+  @Trace private tabClearanceVp: number = 0;
+  private keyboardHeightChanged: (height: number) => void = (height: number): void => {
+    const currentWindow: window.Window | undefined = this.mainWindow;
+    if (currentWindow === undefined) {
+      return;
+    }
+    this.keyboardInsetVp = currentWindow.getUIContext().px2vp(Math.max(0, height));
+    this.refresh();
+  };
 
   /** 绑定主窗口：读一次尺寸，并监听旋转 / 分屏 / 折叠带来的变化。 */
   attach(context: common.Context, mainWindow: window.Window): void {
     this.tabClearanceVp = this.readFloat(context, $r('app.float.tab_clearance'));
     this.mainWindow = mainWindow;
     this.refresh();
+    mainWindow.on('keyboardHeightChange', this.keyboardHeightChanged);
     try {
       mainWindow.on('avoidAreaChange', () => {
         this.refresh();
@@ -62,12 +83,17 @@ export class SafeAreaController {
       return;
     }
     try {
+      mainWindow.off('keyboardHeightChange', this.keyboardHeightChanged);
       mainWindow.off('avoidAreaChange');
     } catch (err) {
       const error: BusinessError = err as BusinessError;
       hilog.error(DOMAIN, TAG, 'avoidAreaChange off failed: %{public}d', error.code);
     }
     this.mainWindow = undefined;
+    this.keyboardInsetVp = 0;
+    this.keyboardTopVp = 0;
+    this.windowBottomVp = 0;
+    this.windowTopVp = 0;
   }
 
   /** 界面尺寸不硬编码在 .ets 里：从 resources 的 float 读取。 */
@@ -85,6 +111,23 @@ export class SafeAreaController {
     const mainWindow: window.Window | undefined = this.mainWindow;
     if (mainWindow === undefined) {
       return;
+    }
+    try {
+      const bounds: window.Rect = mainWindow.getWindowProperties().windowRect;
+      this.windowBottomVp = mainWindow.getUIContext().px2vp(bounds.height);
+      this.windowTopVp = mainWindow.getUIContext().px2vp(bounds.top);
+    } catch (err) {
+      this.windowBottomVp = 0;
+      this.windowTopVp = 0;
+    }
+    try {
+      const keyboard: window.AvoidArea = mainWindow.getWindowAvoidArea(window.AvoidAreaType.TYPE_KEYBOARD);
+      this.keyboardTopVp = keyboard.visible && keyboard.bottomRect.height > 0
+        ? mainWindow.getUIContext().px2vp(keyboard.bottomRect.top) : 0;
+      hilog.debug(DOMAIN, TAG, 'keyboard viewport: inset=%{public}s top=%{public}s bottom=%{public}s origin=%{public}s',
+        String(this.keyboardInsetVp), String(this.keyboardTopVp), String(this.windowBottomVp), String(this.windowTopVp));
+    } catch (err) {
+      this.keyboardTopVp = 0;
     }
     try {
       const statusBar: window.AvoidArea = mainWindow.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM);
@@ -109,7 +152,6 @@ export class SafeAreaController {
       this.bottomInsetVp = 0;
     }
     this.contentTopInsetVp = this.topInsetVp + CommonConstants.TITLE_BAR_HEIGHT_VP;
-    this.contentBottomInsetVp = this.tabClearanceVp + this.bottomInsetVp;
   }
 }
 

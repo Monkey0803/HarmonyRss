@@ -1,3 +1,4 @@
+import { uiMetrics } from '../model/UiMetrics';
 /*
  * ArticleDetailView.ets — 文章详情（NavDestination 内容，纯展示）。
  *
@@ -146,9 +147,6 @@ const OVERSCROLL_TRIGGER_VP: number = 24;
 const SHORT_BODY_HINT_CHARS: number = 500;
 /** 标题下方标签条的固定高度（vp）：正文整体下移同样高度，chips 才不会压住首行文字。 */
 const TAG_STRIP_VP: number = 44;
-/** 底部双行查找面板：40vp 输入行 + 40vp 操作行 + 4vp 行距 + 16vp 上下内边距。 */
-const FIND_BAR_HEIGHT_VP: number = 100;
-const FIND_CONTROL_HEIGHT_VP: number = 40;
 
 /** 网页原文渲染后抓快照的延迟（毫秒）：等首屏排版 / 懒加载图片稳定后再取 DOM。 */
 const WEB_SNAPSHOT_DELAY_MS: number = 1800;
@@ -490,7 +488,7 @@ export struct ArticleDetailView {
   private gotoFind(index: number): void {
     this.findIndex = index;
     this.bodyController()
-      .runJavaScript(gotoFindScript(index))
+      .runJavaScript(gotoFindScript(index, this.readerTopPad(), this.viewMode === MODE_WEB ? 0 : this.barStripHeight()))
       .catch((err: BusinessError) => {
         hilog.warn(DOMAIN, TAG, 'find goto failed: %{public}d', err.code);
       });
@@ -964,7 +962,7 @@ export struct ArticleDetailView {
   /** 正文末尾留白跟随当前底栏高度，查找时可滚到双行面板上方。 */
   private contentBottomInsetVp(): number {
     return safeArea.contentBottomInsetVp +
-      (this.findOpen ? FIND_BAR_HEIGHT_VP - CommonConstants.TAB_BAR_HEIGHT_VP : 0);
+      (this.findOpen ? (uiMetrics.controlHeight * 2 + 20) - CommonConstants.TAB_BAR_HEIGHT_VP : 0);
   }
 
   /** 切换查找模式时原地更新已加载正文的底部留白。 */
@@ -972,7 +970,7 @@ export struct ArticleDetailView {
     const topPad: number = this.readerTopPad();
     const bottomPad: number = this.contentBottomInsetVp();
     if (this.viewMode === MODE_WEB) {
-      readerStyle.apply(this.webController, topPad, bottomPad);
+      readerStyle.apply(this.webController, topPad, 0);
     } else if (this.readerHtml.length > 0) {
       try {
         this.readerController.runJavaScript(readerStyleScript(topPad, bottomPad)).catch((err: BusinessError) => {
@@ -1003,7 +1001,7 @@ export struct ArticleDetailView {
     }
     if (this.viewMode === MODE_WEB) {
       this.appliedTopPad = next;
-      readerStyle.apply(this.webController, next, this.contentBottomInsetVp());
+      readerStyle.apply(this.webController, next, 0);
       return;
     }
     if (this.readerHtml.length === 0) {
@@ -2464,6 +2462,7 @@ export struct ArticleDetailView {
         TextInput({ text: this.noteDraft, placeholder: $r('app.string.hl_note_hint') })
           .type(InputType.Normal)
           .fontSize($r('app.float.font_size_body'))
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
           .width('100%')
           .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_inset') })
           .onChange((value: string) => {
@@ -2577,13 +2576,13 @@ export struct ArticleDetailView {
     if (this.viewMode === MODE_WEB) {
       const webTopPad: number = this.readerTopPad();
       this.appliedTopPad = webTopPad;
-      readerStyle.apply(this.webController, webTopPad, this.contentBottomInsetVp());
+      readerStyle.apply(this.webController, webTopPad, 0);
     }
   }
 
-  /** 当前底栏高度：普通模式是 HdsTabs，查找模式是双行面板。 */
+  /** 当前底栏高度：普通模式为文章操作栏，查找模式为双行面板。 */
   private barStripHeight(): number {
-    return safeArea.bottomInsetVp + (this.findOpen ? FIND_BAR_HEIGHT_VP : CommonConstants.TAB_BAR_HEIGHT_VP);
+    return safeArea.bottomInsetVp + (this.findOpen ? (uiMetrics.controlHeight * 2 + 20) : CommonConstants.TAB_BAR_HEIGHT_VP);
   }
 
   @Builder
@@ -2665,7 +2664,7 @@ export struct ArticleDetailView {
       (article.progress > 0 || article.progressRatio > 0) ? Date.now() + 5200 : 0;
     const topPad: number = this.readerTopPad();
     this.appliedTopPad = topPad;
-    readerStyle.apply(this.webController, topPad, this.contentBottomInsetVp());
+    readerStyle.apply(this.webController, topPad, 0);
     this.startProgressPolling(this.webController);
     // 网页原文：同样注入滚动上报（站点自定义滚动容器也能拿到 window 滚动事件）。
     this.webController.runJavaScript(progressObserverScript()).catch(() => {
@@ -2880,8 +2879,9 @@ export struct ArticleDetailView {
         TextInput({ text: this.findQuery, placeholder: $r('app.string.find_hint') })
           .id('articleFindInput')
           .type(InputType.Normal)
-          .fontSize($r('app.float.font_size_caption'))
-          .height(FIND_CONTROL_HEIGHT_VP)
+          .fontSize($r('app.float.font_size_body'))
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
+          .height(uiMetrics.controlHeight)
           .layoutWeight(1)
           .focusable(this.findInputActivated)
           .onClick(() => {
@@ -2902,15 +2902,15 @@ export struct ArticleDetailView {
         SymbolGlyph($r('sys.symbol.xmark'))
           .fontSize($r('app.float.icon_size_small'))
           .fontColor([themePalette.accent()])
-          .width(FIND_CONTROL_HEIGHT_VP)
-          .height(FIND_CONTROL_HEIGHT_VP)
+          .width(uiMetrics.controlHeight)
+          .height(uiMetrics.controlHeight)
           .accessibilityText($r('app.string.a11y_find_close'))
           .onClick(() => {
             this.closeFind();
           })
       }
       .width('100%')
-      .height(FIND_CONTROL_HEIGHT_VP)
+      .height(uiMetrics.controlHeight)
 
       Row() {
         Text(this.findQuery.length === 0 ? '' : (this.findCount > 0
@@ -2924,8 +2924,8 @@ export struct ArticleDetailView {
         SymbolGlyph($r('sys.symbol.chevron_up'))
           .fontSize($r('app.float.icon_size_small'))
           .fontColor([this.findCount > 0 ? themePalette.accent() : $r('app.color.hm_text_secondary')])
-          .width(FIND_CONTROL_HEIGHT_VP)
-          .height(FIND_CONTROL_HEIGHT_VP)
+          .width(uiMetrics.controlHeight)
+          .height(uiMetrics.controlHeight)
           .accessibilityText($r('app.string.a11y_find_prev'))
           .enabled(this.findCount > 0)
           .onClick(() => {
@@ -2935,8 +2935,8 @@ export struct ArticleDetailView {
         SymbolGlyph($r('sys.symbol.chevron_down'))
           .fontSize($r('app.float.icon_size_small'))
           .fontColor([this.findCount > 0 ? themePalette.accent() : $r('app.color.hm_text_secondary')])
-          .width(FIND_CONTROL_HEIGHT_VP)
-          .height(FIND_CONTROL_HEIGHT_VP)
+          .width(uiMetrics.controlHeight)
+          .height(uiMetrics.controlHeight)
           .accessibilityText($r('app.string.a11y_find_next'))
           .enabled(this.findCount > 0)
           .onClick(() => {
@@ -2944,10 +2944,10 @@ export struct ArticleDetailView {
           })
       }
       .width('100%')
-      .height(FIND_CONTROL_HEIGHT_VP)
+      .height(uiMetrics.controlHeight)
       }
       .width('100%')
-      .height(FIND_BAR_HEIGHT_VP)
+      .height(uiMetrics.controlHeight * 2 + 20)
       .padding({ left: $r('app.float.space_l'), right: $r('app.float.space_l'),
         top: $r('app.float.space_s'), bottom: $r('app.float.space_s') })
       .backgroundColor($r('app.color.hm_card_background'))
@@ -3262,65 +3262,49 @@ export struct ArticleDetailView {
     }
   }
 
-  /** 选段浮条：选中正文后出现，提供复制 / 分享选段。 */
+  /** 选段动作可换行，大字体以两列排布，保持完整动作名称。 */
+  @Builder
+  SelectionAction(label: ResourceStr, action: () => void) {
+    Button() {
+      Text(label)
+        .fontSize($r('app.float.font_size_action'))
+        .fontColor(themePalette.accent())
+        .textAlign(TextAlign.Center)
+    }
+    .buttonStyle(ButtonStyleMode.TEXTUAL)
+    .width(uiMetrics.largeFont ? '48%' : undefined)
+    .constraintSize({ minHeight: uiMetrics.controlHeight })
+    .padding($r('app.float.space_s'))
+    .onClick(action)
+  }
+
+  /** 选段浮条：宽度包含页面留白，避免width100%再叠margin造成右侧溢出。 */
   @Builder
   SelectionBar() {
     if (this.selectedText.length > 0) {
-      Row({ space: $r('app.float.space_s') }) {
-        Text(this.selectionPreview())
-          .fontSize($r('app.float.font_size_caption'))
-          .fontColor($r('app.color.hm_text_secondary'))
-          .maxLines(1)
-          .textOverflow({ overflow: TextOverflow.Ellipsis })
-          .layoutWeight(1)
-
-        Button($r('app.string.action_highlight'))
-          .buttonStyle(ButtonStyleMode.TEXTUAL)
-          .fontSize($r('app.float.font_size_caption'))
-          .fontColor(themePalette.accent())
-          .onClick(() => {
-            this.addHighlight();
-          })
-
-        Button($r('app.string.translate_action_selection'))
-          .buttonStyle(ButtonStyleMode.TEXTUAL)
-          .fontSize($r('app.float.font_size_caption'))
-          .fontColor(themePalette.accent())
-          .onClick(() => {
-            this.translateSelected();
-          })
-
-        Button($r('app.string.action_copy'))
-          .buttonStyle(ButtonStyleMode.TEXTUAL)
-          .fontSize($r('app.float.font_size_caption'))
-          .fontColor(themePalette.accent())
-          .onClick(() => {
-            this.copySelection();
-          })
-
-        Button($r('app.string.action_share_selection'))
-          .buttonStyle(ButtonStyleMode.TEXTUAL)
-          .fontSize($r('app.float.font_size_caption'))
-          .fontColor(themePalette.accent())
-          .onClick(() => {
-            this.shareSelection();
-          })
+      Column() {
+        Column({ space: $r('app.float.space_s') }) {
+          Text(this.selectionPreview())
+            .fontSize($r('app.float.font_size_caption'))
+            .fontColor($r('app.color.hm_text_secondary'))
+            .maxLines(1)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+            .width('100%')
+          Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.SpaceBetween }) {
+            this.SelectionAction($r('app.string.action_highlight'), () => { this.addHighlight(); })
+            this.SelectionAction($r('app.string.translate_action_selection'), () => { this.translateSelected(); })
+            this.SelectionAction($r('app.string.action_copy'), () => { this.copySelection(); })
+            this.SelectionAction($r('app.string.action_share_selection'), () => { this.shareSelection(); })
+          }
+          .width('100%')
+        }
+        .width('100%')
+        .padding($r('app.float.space_m'))
+        .backgroundColor($r('app.color.hm_card_background'))
+        .borderRadius($r('app.float.radius_card'))
       }
       .width('100%')
-      .padding({
-        left: $r('app.float.space_l'),
-        right: $r('app.float.space_m'),
-        top: $r('app.float.space_s'),
-        bottom: $r('app.float.space_s')
-      })
-      .margin({
-        left: $r('app.float.space_l'),
-        right: $r('app.float.space_l'),
-        bottom: $r('app.float.space_s')
-      })
-      .backgroundColor($r('app.color.hm_card_background'))
-      .borderRadius($r('app.float.radius_card'))
-      .alignItems(VerticalAlign.Center)
+      .padding({ left: $r('app.float.space_l'), right: $r('app.float.space_l'), bottom: $r('app.float.space_s') })
     }
   }
 
@@ -3509,7 +3493,8 @@ export struct ArticleDetailView {
       }
       .width('100%')
       .height('100%')
-      .padding({ top: this.bodyTopPadding() })
+      // 原文站点常有fixed底栏；收窄真实Web视口，让站点控件位于原生操作栏上方。
+      .padding({ top: this.bodyTopPadding(), bottom: this.viewMode === MODE_WEB ? this.barStripHeight() : 0 })
       .backgroundColor($r('app.color.hm_web_surface'))
       .translate({ x: this.bodyShift })
       .opacity(this.bodyAlpha)

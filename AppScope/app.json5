@@ -11,6 +11,7 @@
       { "name": "mono", "icon": "$media:layered_image_mono" }
     ],
     "label": "$string:app_name",
+    "configuration": "$profile:configuration",
     // 端云文件协同：系统按此开关为应用准备 el2/cloud，「云空间备份」才能读写；
     // 缺省为 false，漏配时 context.cloudFileDir 目录不存在，页面会误报「设备不可用」。
     "cloudFileSyncEnabled": true,

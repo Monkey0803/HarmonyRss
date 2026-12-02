@@ -1,3 +1,4 @@
+import { uiMetrics } from '../model/UiMetrics';
 /*
  * FilterCapsule.ets — 通用筛选胶囊（「全部 / 未读 / 收藏 / 稍后读 / 归档」这种分段筛选）。
  *
@@ -56,11 +57,11 @@ export struct FilterCapsule {
         : $r('app.color.hm_text_primary'))
       .maxLines(1)
       // stretch 模式：每项等分轨道宽度（不按文案宽度排布），文案居中。
-      .flexGrow(this.stretch ? 1 : 0)
-      .textAlign(this.stretch ? TextAlign.Center : TextAlign.Start)
+      .flexGrow(this.stretch && !uiMetrics.largeFont ? 1 : 0)
+      .textAlign(this.stretch && !uiMetrics.largeFont ? TextAlign.Center : TextAlign.Start)
       .height('100%')
       .padding({ left: $r('app.float.space_l'), right: $r('app.float.space_l') })
-      .borderRadius($r('app.float.radius_chip'))
+      .borderRadius(uiMetrics.chipHeight / 2)
       .backgroundColor(this.active === value
         ? $r('app.color.hm_card_background')
         : $r('app.color.hm_page_transparent'))
@@ -121,7 +122,7 @@ export struct FilterCapsule {
   /** 轨道内容：项数少时等分宽度，多段筛选时按文案宽度排布（可横向滑动）。 */
   @Builder
   Track() {
-    if (this.stretch) {
+    if (this.stretch && !uiMetrics.largeFont) {
       this.ChipsStretch()
     } else {
       this.Chips()
@@ -135,8 +136,8 @@ export struct FilterCapsule {
       this.Track()
     }
     .width('100%')
-    .height($r('app.float.filter_track_height'))
-    .borderRadius($r('app.float.radius_filter_track'))
+    .height(uiMetrics.filterHeight)
+    .borderRadius(uiMetrics.filterHeight / 2)
     .clip(true)
     .systemMaterial(MaterialController.titleMaterial(appSettings.immersiveOn))
     .alignItems(VerticalAlign.Center)
@@ -149,8 +150,8 @@ export struct FilterCapsule {
       this.Track()
     }
     .width('100%')
-    .height($r('app.float.filter_track_height'))
-    .borderRadius($r('app.float.radius_filter_track'))
+    .height(uiMetrics.filterHeight)
+    .borderRadius(uiMetrics.filterHeight / 2)
     .clip(true)
     .backgroundColor($r('app.color.hm_glass_scrim'))
     .backgroundBlurStyle(BlurStyle.COMPONENT_THICK)
@@ -164,8 +165,8 @@ export struct FilterCapsule {
       this.Track()
     }
     .width('100%')
-    .height($r('app.float.filter_track_height'))
-    .borderRadius($r('app.float.radius_filter_track'))
+    .height(uiMetrics.filterHeight)
+    .borderRadius(uiMetrics.filterHeight / 2)
     .clip(true)
     .backgroundColor($r('app.color.hm_value_chip_background'))
     .alignItems(VerticalAlign.Center)

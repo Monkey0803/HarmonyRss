@@ -1,3 +1,4 @@
+import { uiMetrics } from '../model/UiMetrics';
 /*
  * SmartFoldersView.ets — 智能文件夹管理页（NavDestination 内容，纯展示 + 事件上报）。
  *
@@ -160,6 +161,7 @@ export struct SmartFoldersView {
         TextInput({ text: this.nameDraft, placeholder: $r('app.string.smart_folder_name_hint') })
           .type(InputType.Normal)
           .fontSize($r('app.float.font_size_body'))
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
           .width('100%')
           .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_inset') })
           .onChange((value: string) => {
@@ -180,6 +182,7 @@ export struct SmartFoldersView {
         TextInput({ text: this.queryDraft, placeholder: $r('app.string.smart_folder_query_hint') })
           .type(InputType.Normal)
           .fontSize($r('app.float.font_size_body'))
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
           .width('100%')
           .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_inset') })
           .onChange((value: string) => {

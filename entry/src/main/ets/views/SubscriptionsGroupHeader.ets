@@ -1,3 +1,5 @@
+import { uiMetrics } from '../model/UiMetrics';
+import { LengthMetrics } from '@kit.ArkUI';
 /*
  * SubscriptionsGroupHeader.ets — 订阅源管理页的分组头（纯展示 + 事件上报，状态管理 V2）。
  *
@@ -60,8 +62,11 @@ export struct SubscriptionsGroupHeader {
         .width('100%')
         .height($r('app.float.subs_group_gap'))
 
-      Row({ space: $r('app.float.space_s') }) {
-        Row({ space: $r('app.float.space_s') }) {
+      Flex({ direction: uiMetrics.largeFont ? FlexDirection.Column : FlexDirection.Row,
+        alignItems: uiMetrics.largeFont ? ItemAlign.Start : ItemAlign.Center,
+        space: { main: LengthMetrics.vp(8), cross: LengthMetrics.vp(8) } }) {
+        Flex({ wrap: FlexWrap.Wrap, alignItems: ItemAlign.Center,
+          space: { main: LengthMetrics.vp(8), cross: LengthMetrics.vp(8) } }) {
           SymbolGlyph(this.groupName.length > 0 ? $r('sys.symbol.folder_fill') : $r('sys.symbol.folder'))
             .fontSize($r('app.float.icon_size_small'))
             .fontColor([themePalette.accent()])
@@ -69,9 +74,9 @@ export struct SubscriptionsGroupHeader {
             .fontSize($r('app.float.font_size_section'))
             .fontColor($r('app.color.hm_text_primary'))
             .fontWeight(FontWeight.Medium)
-            .maxLines(1)
+            .maxLines(uiMetrics.largeFont ? 4 : 1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
-            .constraintSize({ maxWidth: '55%' })
+            .constraintSize({ maxWidth: uiMetrics.largeFont ? '100%' : '55%' })
           // 单订阅源展开时，行内已有未读角标，组头不再重复；折叠后组头是唯一入口，仍显示。
           if ((this.collapsed || groupCount(this.feeds, this.groupName) > 1) &&
             groupUnread(this.feeds, this.groupName) > 0) {
@@ -83,7 +88,9 @@ export struct SubscriptionsGroupHeader {
             .maxLines(1)
             .flexShrink(0)
         }
-        .layoutWeight(1)
+        .flexGrow(uiMetrics.largeFont ? 0 : 1)
+        .flexShrink(1)
+        .width(uiMetrics.largeFont ? '100%' : 'auto')
         .onClick(() => {
           if (!this.selecting) {
             this.onToggleCollapse();
@@ -113,8 +120,8 @@ export struct SubscriptionsGroupHeader {
               .fontColor([themePalette.accent()])
               .rotate({ angle: this.collapsed ? 0 : 90 })
           }
-          .width(40)
-          .height(40)
+          .width($r('app.float.icon_button_hit_size'))
+          .height($r('app.float.icon_button_hit_size'))
           .justifyContent(FlexAlign.Center)
           .accessibilityText(this.collapsed
             ? $r('app.string.subs_group_expand')
@@ -125,7 +132,7 @@ export struct SubscriptionsGroupHeader {
         }
       }
       .width('100%')
-      .height($r('app.float.subs_group_row_height'))
+      .constraintSize({ minHeight: $r('app.float.subs_group_row_height') })
       .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_xs') })
       .backgroundColor($r('app.color.hm_card_background'))
       .borderRadius(this.corners())

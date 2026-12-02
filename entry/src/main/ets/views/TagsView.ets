@@ -1,3 +1,5 @@
+import { LengthMetrics } from '@kit.ArkUI';
+import { uiMetrics } from '../model/UiMetrics';
 /*
  * TagsView.ets — 标签管理页（NavDestination 内容，纯展示 + 事件上报）。
  *
@@ -140,6 +142,7 @@ export struct TagsView {
           TextInput({ text: this.renameDraft, placeholder: $r('app.string.tag_rename_hint') })
             .type(InputType.Normal)
             .fontSize($r('app.float.font_size_body'))
+            .constraintSize({ minHeight: uiMetrics.controlHeight })
             .width('100%')
             .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_inset') })
             .onChange((value: string) => {
@@ -209,11 +212,14 @@ export struct TagsView {
       // 透明标题栏占位
       Row().width('100%').height(safeArea.contentTopInsetVp)
 
-      Row({ space: $r('app.float.space_s') }) {
+      Flex({ direction: uiMetrics.largeFont ? FlexDirection.Column : FlexDirection.Row,
+        space: { main: LengthMetrics.vp(8), cross: LengthMetrics.vp(8) } }) {
         Stack({ alignContent: Alignment.End }) {
           TextInput({ text: this.draftName, placeholder: $r('app.string.tag_new_hint') })
             .type(InputType.Normal)
+            .enabled(!this.busy)
             .fontSize($r('app.float.font_size_body'))
+            .constraintSize({ minHeight: uiMetrics.controlHeight })
             .width('100%')
             .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_inset') })
             .onChange((value: string) => {
@@ -224,15 +230,18 @@ export struct TagsView {
             })
           ClearInputButton({
             visible: this.draftName.length > 0,
+            interactive: !this.busy,
             onClear: () => {
               this.draftName = '';
             }
           })
         }
-        .layoutWeight(1)
+        .flexGrow(uiMetrics.largeFont ? 0 : 1)
+        .width(uiMetrics.largeFont ? '100%' : 'auto')
         Button($r('app.string.tag_new'))
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
           .buttonStyle(ButtonStyleMode.NORMAL)
-          .fontSize($r('app.float.font_size_caption'))
+          .fontSize($r('app.float.font_size_body'))
           .fontColor($r('app.color.hm_on_brand'))
           .backgroundColor(themePalette.fill())
           .enabled(!this.busy)

@@ -32,8 +32,8 @@ export struct ResponsiveContent {
       }
     }) {
       GridCol({
-        span: { xs: 12, sm: 12, md: 10, lg: 8 },
-        offset: { xs: 0, sm: 0, md: 1, lg: 2 }
+        span: { xs: 12, sm: 10, md: 8, lg: 8 },
+        offset: { xs: 0, sm: 1, md: 2, lg: 2 }
       }) {
         this.content()
       }

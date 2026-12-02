@@ -1,3 +1,4 @@
+import { uiMetrics } from '../model/UiMetrics';
 /*
  * SubscriptionsView.ets — 订阅源管理（订阅源页签内容，纯展示 + 事件上报）。
  *
@@ -55,6 +56,7 @@ export struct SubscriptionsView {
   /** 就地编辑订阅地址：正在编辑的订阅源 id 与草稿地址。 */
   @Local urlEditId: string = '';
   @Local draftUrl: string = '';
+  @Local savingUrl: boolean = false;
   /** 多选批量管理：是否处于选择态与选中的订阅源 id。 */
   @Local selecting: boolean = false;
   @Local selectedIds: string[] = [];
@@ -107,18 +109,18 @@ export struct SubscriptionsView {
   /** 订阅源小节标题：左侧数量 / 未读汇总，右侧「选择」入口。 */
   @Builder
   FeedsSectionHeader() {
-    Row({ space: $r('app.float.space_s') }) {
+    Flex({ direction: uiMetrics.largeFont ? FlexDirection.Column : FlexDirection.Row,
+      alignItems: uiMetrics.largeFont ? ItemAlign.Start : ItemAlign.Center }) {
       Text($r('app.string.tab_subs'))
         .fontSize($r('app.float.font_size_section'))
         .fontColor($r('app.color.hm_text_secondary'))
         .flexShrink(0)
 
       if (feedViewModel.feeds.length > 0) {
-        Row({ space: $r('app.float.space_xs') }) {
+        Flex({ wrap: FlexWrap.Wrap }) {
           Text($r('app.string.home_feed_count', feedViewModel.feeds.length))
             .fontSize($r('app.float.font_size_caption'))
             .fontColor($r('app.color.hm_text_secondary'))
-            .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
           if (feedViewModel.unreadTotal > 0) {
             Text('·')
@@ -128,20 +130,20 @@ export struct SubscriptionsView {
             Text($r('app.string.home_unread_count', feedViewModel.unreadTotal))
               .fontSize($r('app.float.font_size_caption'))
               .fontColor($r('app.color.hm_text_secondary'))
-              .maxLines(1)
-              .flexShrink(0)
+                .flexShrink(0)
           }
         }
-        .layoutWeight(1)
-        .clip(true)
+        .flexGrow(uiMetrics.largeFont ? 0 : 1)
+        .width(uiMetrics.largeFont ? '100%' : 'auto')
       } else {
         Blank()
       }
 
       if (feedViewModel.feeds.length > 0 && !this.selecting) {
         Button($r('app.string.subs_bulk_enter'))
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
           .buttonStyle(ButtonStyleMode.TEXTUAL)
-          .fontSize($r('app.float.font_size_caption'))
+          .fontSize($r('app.float.font_size_action'))
           .fontColor(themePalette.accent())
           .flexShrink(0)
           .onClick(() => {
@@ -269,7 +271,7 @@ export struct SubscriptionsView {
 
   /** 多选态动作条与页签栏之间的底边距。 */
   private selectBarBottom(): number {
-    return safeArea.bottomInsetVp + CommonConstants.TAB_BAR_HEIGHT_VP + CommonConstants.SELECT_BAR_GAP_VP;
+    return safeArea.bottomInsetVp + safeArea.tabBarHeightVp + CommonConstants.SELECT_BAR_GAP_VP;
   }
 
   /**
@@ -328,10 +330,22 @@ export struct SubscriptionsView {
 
   /** 保存编辑后的订阅地址：保留原标题与分组，失败时提示。 */
   private async saveUrl(feedId: string): Promise<void> {
-    const ok: boolean = await feedViewModel.replaceFeedUrl(feedId, this.draftUrl);
-    this.urlEditId = '';
-    if (!ok) {
-      Toast.show(FeedErrorText.of(feedViewModel.errorCode));
+    if (this.savingUrl) {
+      return;
+    }
+    this.savingUrl = true;
+    const url: string = this.draftUrl;
+    try {
+      const ok: boolean = await feedViewModel.replaceFeedUrl(feedId, url);
+      if (ok) {
+        this.urlEditId = '';
+      } else {
+        Toast.show(FeedErrorText.of(feedViewModel.errorCode));
+      }
+    } catch (_) {
+      Toast.show($r('app.string.err_fetch_failed'));
+    } finally {
+      this.savingUrl = false;
     }
   }
 
@@ -471,7 +485,8 @@ export struct SubscriptionsView {
         .color($r('app.color.hm_divider'))
         .margin({ left: $r('app.float.space_m'), right: $r('app.float.space_m') })
 
-      Row({ space: $r('app.float.space_s') }) {
+      Flex({ direction: uiMetrics.largeFont && this.isEditing(feed.id) ? FlexDirection.Column : FlexDirection.Row,
+        space: { main: LengthMetrics.resource($r('app.float.space_s')) }, alignItems: ItemAlign.Center }) {
         if (this.selecting) {
           // 只用 onClick 更新选中集合：onChange 会在「选中态被回写到 Checkbox」时再触发一次，
           // 和行点击互相抵消（点整行选不中，几秒后又被自己取消）。
@@ -489,12 +504,13 @@ export struct SubscriptionsView {
 
           Column({ space: $r('app.float.space_xxs') }) {
             if (this.groupEditId === feed.id) {
-              Row({ space: $r('app.float.space_s') }) {
+              Flex({ direction: uiMetrics.largeFont ? FlexDirection.Column : FlexDirection.Row }) {
                 Stack({ alignContent: Alignment.End }) {
                   TextInput({ text: this.draftGroup, placeholder: $r('app.string.group_hint') })
                     .type(InputType.Normal)
                     .fontSize($r('app.float.font_size_body'))
                     .width('100%')
+                    .constraintSize({ minHeight: uiMetrics.controlHeight })
                     .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_inset') })
                     .onChange((value: string) => {
                       this.draftGroup = value;
@@ -506,10 +522,14 @@ export struct SubscriptionsView {
                     }
                   })
                 }
-                .layoutWeight(1)
+                .layoutWeight(uiMetrics.largeFont ? 0 : 1)
+                .width(uiMetrics.largeFont ? '100%' : undefined)
+                .margin({ bottom: uiMetrics.largeFont ? $r('app.float.space_s') : 0 })
                 Button($r('app.string.dialog_save'))
+                  .width(uiMetrics.largeFont ? '100%' : undefined)
+                  .constraintSize({ minHeight: uiMetrics.controlHeight })
                   .buttonStyle(ButtonStyleMode.NORMAL)
-                  .fontSize($r('app.float.font_size_caption'))
+                  .fontSize($r('app.float.font_size_body'))
                   .fontColor($r('app.color.hm_on_brand'))
                   .backgroundColor(themePalette.fill())
                   .onClick(() => {
@@ -519,12 +539,13 @@ export struct SubscriptionsView {
               }
               .width('100%')
             } else if (this.editingId === feed.id) {
-              Row({ space: $r('app.float.space_s') }) {
+              Flex({ direction: uiMetrics.largeFont ? FlexDirection.Column : FlexDirection.Row }) {
                 Stack({ alignContent: Alignment.End }) {
                   TextInput({ text: this.draftTitle, placeholder: $r('app.string.subs_rename_hint') })
                     .type(InputType.Normal)
                     .fontSize($r('app.float.font_size_body'))
                     .width('100%')
+                    .constraintSize({ minHeight: uiMetrics.controlHeight })
                     .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_inset') })
                     .onChange((value: string) => {
                       this.draftTitle = value;
@@ -536,10 +557,14 @@ export struct SubscriptionsView {
                     }
                   })
                 }
-                .layoutWeight(1)
+                .layoutWeight(uiMetrics.largeFont ? 0 : 1)
+                .width(uiMetrics.largeFont ? '100%' : undefined)
+                .margin({ bottom: uiMetrics.largeFont ? $r('app.float.space_s') : 0 })
                 Button($r('app.string.dialog_save'))
+                  .width(uiMetrics.largeFont ? '100%' : undefined)
+                  .constraintSize({ minHeight: uiMetrics.controlHeight })
                   .buttonStyle(ButtonStyleMode.NORMAL)
-                  .fontSize($r('app.float.font_size_caption'))
+                  .fontSize($r('app.float.font_size_body'))
                   .fontColor($r('app.color.hm_on_brand'))
                   .backgroundColor(themePalette.fill())
                   .onClick(() => {
@@ -549,27 +574,37 @@ export struct SubscriptionsView {
               }
               .width('100%')
             } else if (this.urlEditId === feed.id) {
-              Row({ space: $r('app.float.space_s') }) {
+              Flex({ direction: uiMetrics.largeFont ? FlexDirection.Column : FlexDirection.Row }) {
                 Stack({ alignContent: Alignment.End }) {
                   TextInput({ text: this.draftUrl, placeholder: $r('app.string.subs_edit_url_hint') })
+                    .enabled(!this.savingUrl)
                     .type(InputType.Normal)
                     .fontSize($r('app.float.font_size_body'))
                     .width('100%')
+                    .constraintSize({ minHeight: uiMetrics.controlHeight })
                     .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_inset') })
                     .onChange((value: string) => {
                       this.draftUrl = value;
                     })
                   ClearInputButton({
                     visible: this.draftUrl.length > 0,
+                    interactive: !this.savingUrl,
                     onClear: () => {
-                      this.draftUrl = '';
+                      if (!this.savingUrl) {
+                        this.draftUrl = '';
+                      }
                     }
                   })
                 }
-                .layoutWeight(1)
+                .layoutWeight(uiMetrics.largeFont ? 0 : 1)
+                .width(uiMetrics.largeFont ? '100%' : undefined)
+                .margin({ bottom: uiMetrics.largeFont ? $r('app.float.space_s') : 0 })
                 Button($r('app.string.dialog_save'))
+                  .enabled(!this.savingUrl)
+                  .width(uiMetrics.largeFont ? '100%' : undefined)
+                  .constraintSize({ minHeight: uiMetrics.controlHeight })
                   .buttonStyle(ButtonStyleMode.NORMAL)
-                  .fontSize($r('app.float.font_size_caption'))
+                  .fontSize($r('app.float.font_size_body'))
                   .fontColor($r('app.color.hm_on_brand'))
                   .backgroundColor(themePalette.fill())
                   .onClick(() => {
@@ -596,7 +631,9 @@ export struct SubscriptionsView {
           .layoutWeight(1)
           .alignItems(HorizontalAlign.Start)
         }
-        .layoutWeight(1)
+        .layoutWeight(uiMetrics.largeFont && this.isEditing(feed.id) ? 0 : 1)
+        .width(uiMetrics.largeFont && this.isEditing(feed.id) ? '100%' : undefined)
+        .alignItems(uiMetrics.largeFont && this.isEditing(feed.id) ? VerticalAlign.Top : VerticalAlign.Center)
         .onClick(() => {
           // 选择态：点信息区即勾选 / 取消勾选，不进入单源视图。
           if (this.selecting) {
@@ -613,10 +650,16 @@ export struct SubscriptionsView {
           // 选择态由左侧勾选框承担交互，不再显示溢出菜单。
         } else if (this.isEditing(feed.id)) {
           Button($r('app.string.dialog_cancel'))
+            .width(uiMetrics.largeFont ? '100%' : undefined)
+            .enabled(!this.savingUrl)
+            .constraintSize({ minHeight: uiMetrics.controlHeight })
             .buttonStyle(ButtonStyleMode.TEXTUAL)
-            .fontSize($r('app.float.font_size_caption'))
+            .fontSize($r('app.float.font_size_action'))
             .fontColor($r('app.color.hm_text_secondary'))
             .onClick(() => {
+              if (this.savingUrl) {
+                return;
+              }
               this.editingId = '';
               this.groupEditId = '';
               this.urlEditId = '';
@@ -631,6 +674,7 @@ export struct SubscriptionsView {
           .height(40)
           .justifyContent(FlexAlign.Center)
           .accessibilityText($r('app.string.action_more'))
+          .enabled(!this.savingUrl)
           .bindMenu(this.FeedMenu(feed),
             MaterialController.menuOptions({
               placement: Placement.TopRight,
@@ -667,6 +711,7 @@ export struct SubscriptionsView {
         .fontColor($r('app.color.hm_text_secondary'))
         .textAlign(TextAlign.Center)
       Button($r('app.string.subs_discover_action'))
+        .constraintSize({ minHeight: uiMetrics.controlHeight })
         .buttonStyle(ButtonStyleMode.NORMAL)
         .fontSize($r('app.float.font_size_body'))
         .fontColor($r('app.color.hm_on_brand'))
@@ -758,7 +803,9 @@ export struct SubscriptionsView {
         .width('100%')
         .layoutWeight(1)
         // 列表延伸到悬浮栏后方；末尾为页签栏与多选操作条留出可滚动距离。
-        .contentEndOffset(safeArea.contentBottomInsetVp + (this.selecting
+        .contentEndOffset(safeArea.contentBottomInsetVp +
+          (safeArea.keyboardInsetVp > 0 && (this.editingId.length > 0 || this.groupEditId.length > 0 || this.urlEditId.length > 0)
+            ? uiMetrics.controlHeight : 0) + (this.selecting
           ? CommonConstants.SELECT_BAR_HEIGHT_VP + CommonConstants.SELECT_BAR_GAP_VP : 0))
         .padding({
           left: $r('app.float.space_l'),

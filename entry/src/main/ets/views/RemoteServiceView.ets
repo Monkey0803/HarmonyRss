@@ -1,3 +1,4 @@
+import { uiMetrics } from '../model/UiMetrics';
 /*
  * RemoteServiceView.ets — 「账号与服务」页（纯展示 + 事件上报）。
  *
@@ -128,7 +129,7 @@ export struct RemoteServiceView {
     Text(title)
       .fontSize($r('app.float.font_size_section'))
       .fontColor($r('app.color.hm_text_secondary'))
-      .margin({ top: $r('app.float.space_xl'), bottom: $r('app.float.space_s'), left: $r('app.float.space_xs') })
+      .margin({ top: $r('app.float.space_2xl'), bottom: $r('app.float.space_s'), left: $r('app.float.space_xs') })
   }
 
   /** 一行「标签 + 右侧取值」。 */
@@ -176,6 +177,7 @@ export struct RemoteServiceView {
       .backgroundColor($r('app.color.hm_page_transparent'))
       .borderRadius($r('app.float.radius_card'))
       .bindMenu(this.ServiceTypeMenu(), MaterialController.menuOptions({}, appSettings.immersiveOn))
+      .enabled(!remoteAccountViewModel.connecting)
 
       Text($r('app.string.remote_field_base_url'))
         .fontSize($r('app.float.font_size_caption'))
@@ -187,14 +189,17 @@ export struct RemoteServiceView {
             ? $r('app.string.remote_feedbin_base_hint')
             : $r('app.string.remote_field_base_url_hint') })
           .type(InputType.Normal)
+          .enabled(!remoteAccountViewModel.connecting)
           .fontSize($r('app.float.font_size_body'))
           .width('100%')
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
           .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_inset') })
           .onChange((value: string) => {
             remoteAccountViewModel.baseUrl = value;
           })
         ClearInputButton({
           visible: remoteAccountViewModel.baseUrl.length > 0,
+          interactive: !remoteAccountViewModel.connecting,
           onClear: () => {
             remoteAccountViewModel.baseUrl = '';
           }
@@ -211,14 +216,17 @@ export struct RemoteServiceView {
       Stack({ alignContent: Alignment.End }) {
         TextInput({ text: remoteAccountViewModel.username })
           .type(InputType.Normal)
+          .enabled(!remoteAccountViewModel.connecting)
           .fontSize($r('app.float.font_size_body'))
           .width('100%')
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
           .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_inset') })
           .onChange((value: string) => {
             remoteAccountViewModel.username = value;
           })
         ClearInputButton({
           visible: remoteAccountViewModel.username.length > 0,
+          interactive: !remoteAccountViewModel.connecting,
           onClear: () => {
             remoteAccountViewModel.username = '';
           }
@@ -233,14 +241,17 @@ export struct RemoteServiceView {
       Stack({ alignContent: Alignment.End }) {
         TextInput({ text: remoteAccountViewModel.password })
           .type(InputType.Password)
+          .enabled(!remoteAccountViewModel.connecting)
           .fontSize($r('app.float.font_size_body'))
           .width('100%')
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
           .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_password_inset') })
           .onChange((value: string) => {
             remoteAccountViewModel.password = value;
           })
         ClearInputButton({
           visible: remoteAccountViewModel.password.length > 0,
+          interactive: !remoteAccountViewModel.connecting,
           offsetRight: $r('app.float.input_clear_password_offset'),
           onClear: () => {
             remoteAccountViewModel.password = '';
@@ -257,7 +268,11 @@ export struct RemoteServiceView {
           Blank()
           Toggle({ type: ToggleType.Switch, isOn: remoteAccountViewModel.allowHttp })
             .selectedColor(themePalette.fill())
+            .enabled(!remoteAccountViewModel.connecting)
             .onChange((value: boolean) => {
+              if (remoteAccountViewModel.connecting) {
+                return;
+              }
               remoteAccountViewModel.allowHttp = value;
             })
         }
@@ -319,10 +334,16 @@ export struct RemoteServiceView {
   private serviceTypeMenuSpec(): MenuSpec {
     const greader: MenuItemSpec = new MenuItemSpec(RemoteSyncConstants.SERVICE_TYPE_GREADER,
       $r('app.string.remote_service_greader'), (): void => {
+        if (remoteAccountViewModel.connecting) {
+          return;
+        }
         remoteAccountViewModel.chooseService(RemoteSyncConstants.SERVICE_TYPE_GREADER);
       });
     const feedbin: MenuItemSpec = new MenuItemSpec(RemoteSyncConstants.SERVICE_TYPE_FEEDBIN,
       $r('app.string.remote_service_feedbin'), (): void => {
+        if (remoteAccountViewModel.connecting) {
+          return;
+        }
         remoteAccountViewModel.chooseService(RemoteSyncConstants.SERVICE_TYPE_FEEDBIN);
       });
     if (this.isFeedbin) {

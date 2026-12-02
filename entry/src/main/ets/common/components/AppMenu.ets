@@ -7,12 +7,12 @@
  * 共用一个平铺菜单导致两行同时高亮，这里一并收口。
  *
  * 为什么用全局 @Builder 而不是自定义组件：
- *   - 菜单内容纯展示、无生命周期需求（CodeLinter @performance/avoid-overusing-custom-component-check）；
+ *   - 菜单宿主纯展示、无生命周期需求（CodeLinter @performance/avoid-overusing-custom-component-check）；
  *   - Menu / MenuItem 本身只能作为 builder 内容挂在 bindMenu 上。
  *
  * 四个踩过的坑（别改回去）：
  *   1) @Builder 传两个及以上参数时不随状态刷新 —— 这里每个 builder 只收一个参数；
- *   2) MenuItem 内自定义内容的父高度不可用，行高必须给固定值（menu_item_height），
+ *   2) MenuItem 内自定义内容的父高度不可用，行高必须给明确值（AppMenuRow测量文字，最低menu_item_height），
  *      否则菜单会被撑成一条超出屏幕的长面板（只剩第一项可见）；
  *   3) MenuItem 上挂的 onClick 不触发，点击必须挂在行内容上；
  *   4) 菜单内容在打开时重建，所以 spec 要在调用方的 builder 里现算，不要缓存。
@@ -20,60 +20,15 @@
 
 import { LengthMetrics } from '@kit.ArkUI';
 import { MenuItemSpec, MenuSectionSpec, MenuSpec } from './MenuSpec';
-import { themePalette } from '../../model/ThemePalette';
+import { AppMenuRow } from './AppMenuRow';
 
 /** 分组分隔线左右缩进（与行内边距一致），LengthMetrics 不接受资源引用。 */
 const DIVIDER_INSET: LengthMetrics = LengthMetrics.vp(12);
 
-/** 菜单项文案色：选中 → 品牌色；危险动作 → 危险色；其余主文本色。 */
-function itemColor(item: MenuItemSpec): ResourceColor {
-  if (item.selected) {
-    return themePalette.accent();
-  }
-  return item.danger ? $r('app.color.hm_danger') : $r('app.color.hm_text_primary');
-}
-
-/** 前置图标色：普通动作跟随主题，危险动作保留警示色。 */
-function iconColor(item: MenuItemSpec): ResourceColor {
-  return item.danger ? $r('app.color.hm_danger') : themePalette.accent();
-}
-
-/** 一条菜单项的内容行（单参 @Builder）。 */
+/** 行内容由V2组件测量文字后提供明确高度，长文案允许完整换行。 */
 @Builder
 function MenuRow(item: MenuItemSpec) {
-  Stack() {
-    Row({ space: $r('app.float.space_s') }) {
-      if (item.icon !== undefined) {
-        SymbolGlyph(item.icon)
-          .fontSize($r('app.float.icon_size'))
-          .fontColor([iconColor(item)])
-      }
-      Text(item.label)
-        .fontSize($r('app.float.font_size_body'))
-        .fontWeight(item.selected ? FontWeight.Medium : FontWeight.Regular)
-        .fontColor(itemColor(item))
-        .maxLines(1)
-        .textOverflow({ overflow: TextOverflow.Ellipsis })
-        .layoutWeight(1)
-    }
-    .width('100%')
-    .height('100%')
-    .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_m') })
-    .alignItems(VerticalAlign.Center)
-    .backgroundColor(item.selected
-      ? themePalette.tint()
-      : $r('app.color.hm_page_transparent'))
-    // 高亮块铺满行宽、圆角略小于卡片（卡片 20 / 块 16）—— 不再叠 margin：
-    // 100% 宽度加外边距会在右侧溢出，左右留白不对称（旧 FeedSettingsView 注释记录过）。
-    .borderRadius($r('app.float.radius_card'))
-  }
-  .width('100%')
-  .height($r('app.float.menu_item_height'))
-  .onClick(() => {
-    if (item.enabled) {
-      item.action();
-    }
-  })
+  AppMenuRow({ item: item })
 }
 
 /** 分区内的一组菜单项。 */

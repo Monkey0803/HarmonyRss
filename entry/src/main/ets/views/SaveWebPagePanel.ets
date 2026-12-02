@@ -1,3 +1,5 @@
+import { LengthMetrics } from '@kit.ArkUI';
+import { uiMetrics } from '../model/UiMetrics';
 /* 独立网页稍后读：输入 / 分享地址 → 联网预览 → 用户确认保存。 */
 import { WebPagePreview } from '../model/WebPagePreview';
 import { webPageSaveService, normalizeWebPageUrl } from '../service/WebPageSaveService';
@@ -115,11 +117,11 @@ export struct SaveWebPagePanel {
   }
 
   build() {
-    Column({ space: $r('app.float.space_m') }) {
+    Column({ space: $r('app.float.space_l') }) {
       if (this.showTitle) {
         Row({ space: $r('app.float.space_s') }) {
           Text($r('app.string.save_web_title'))
-            .fontSize($r('app.float.font_size_section'))
+            .fontSize($r('app.float.font_size_title'))
             .fontWeight(FontWeight.Medium)
             .fontColor($r('app.color.hm_text_primary'))
             .maxLines(1)
@@ -129,7 +131,8 @@ export struct SaveWebPagePanel {
             SymbolGlyph($r('sys.symbol.xmark'))
               .fontSize($r('app.float.icon_size'))
               .fontColor([themePalette.accent()])
-              .padding($r('app.float.space_xs'))
+              .width($r('app.float.icon_button_hit_size'))
+              .height($r('app.float.icon_button_hit_size'))
               .accessibilityText($r('app.string.dialog_cancel'))
               .onClick(() => { this.onClose(); })
           }
@@ -141,9 +144,10 @@ export struct SaveWebPagePanel {
       Stack({ alignContent: Alignment.End }) {
         TextInput({ text: this.inputText, placeholder: $r('app.string.save_web_hint') })
           .type(InputType.URL)
+          .enabled(!this.loading)
           .fontSize($r('app.float.font_size_body'))
           .width('100%')
-          .height(44)
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
           .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_inset') })
           .onChange((value: string) => {
             this.inputText = value;
@@ -151,6 +155,7 @@ export struct SaveWebPagePanel {
           })
         ClearInputButton({
           visible: this.inputText.length > 0,
+          interactive: !this.loading,
           onClear: () => {
             this.inputText = '';
             this.clearPreview();
@@ -159,7 +164,8 @@ export struct SaveWebPagePanel {
       }
       .width('100%')
 
-      Row({ space: $r('app.float.space_s') }) {
+      Flex({ direction: uiMetrics.largeFont ? FlexDirection.Column : FlexDirection.Row,
+        space: { main: LengthMetrics.vp(8), cross: LengthMetrics.vp(8) } }) {
         PasteButton({ icon: PasteIconStyle.LINES, text: PasteDescription.PASTE,
           buttonType: ButtonType.Capsule })
           .fontColor($r('app.color.hm_on_brand'))
@@ -172,8 +178,12 @@ export struct SaveWebPagePanel {
               Toast.show($r('app.string.subs_paste_denied'));
             }
           })
-        Blank()
+        if (!uiMetrics.largeFont) {
+          Blank()
+        }
         Button(this.loading ? $r('app.string.save_web_loading') : $r('app.string.save_web_preview'))
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
+          .fontSize($r('app.float.font_size_body'))
           .fontColor($r('app.color.hm_on_brand'))
           .backgroundColor(themePalette.fill())
           .enabled(!this.loading)
@@ -204,7 +214,9 @@ export struct SaveWebPagePanel {
             .fontColor($r('app.color.hm_text_secondary'))
         }
         Button($r('app.string.save_web_confirm'))
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
           .width('100%')
+          .fontSize($r('app.float.font_size_body'))
           .fontColor($r('app.color.hm_on_brand'))
           .backgroundColor(themePalette.fill())
           .enabled(!this.loading)
@@ -212,7 +224,7 @@ export struct SaveWebPagePanel {
       }
     }
     .width('100%')
-    .padding($r('app.float.space_m'))
+    .padding($r('app.float.space_l'))
     .alignItems(HorizontalAlign.Start)
   }
 }

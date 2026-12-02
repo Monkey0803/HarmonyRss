@@ -1,3 +1,5 @@
+import { LengthMetrics } from '@kit.ArkUI';
+import { uiMetrics } from '../model/UiMetrics';
 /*
  * HomeTabView.ets — 阅读页签（纯展示 + 事件上报）。
  *
@@ -43,6 +45,7 @@ export struct HomeTabView {
   @Param scroller: Scroller = new Scroller();
   @Local refreshing: boolean = false;
   @Local refreshAngle: number = 0;
+  @Local toolbarWidthVp: number = 0;
   /**
    * 半模态内容类型：'' 关闭 / 'tags' 批量打标 / 'share' 统一分享面板。
    * 一个 AppSheet 宿主只能挂一个半模态，两种面板必须共用同一份显隐状态。
@@ -142,12 +145,13 @@ export struct HomeTabView {
     Column({ space: $r('app.float.space_m') }) {
       // 透明标题栏占位：首屏顶部预留「状态栏 + 标题栏 + 筛选条」高度，滚动时随内容上移，
       // 列表内容即可穿过透明标题栏下方（品牌行 + 筛选条挂在标题栏上，见 Index）。
-      Row().width('100%').height(safeArea.contentTopInsetVp + CommonConstants.FILTER_BAR_HEIGHT_VP)
+      Row().width('100%').height(safeArea.contentTopInsetVp + uiMetrics.filterBarHeight)
 
       if (feedViewModel.selecting) {
         this.SelectionBar()
       } else {
-      Row({ space: $r('app.float.space_m') }) {
+      Flex({ wrap: FlexWrap.Wrap, alignItems: ItemAlign.Center,
+        space: { main: LengthMetrics.vp(12), cross: LengthMetrics.vp(8) } }) {
         if (this.refreshing) {
           // 无限循环的节点在刷新结束时销毁，避免只改角度后动画仍继续运行。
           SymbolGlyph($r('sys.symbol.arrow_clockwise'))
@@ -155,7 +159,8 @@ export struct HomeTabView {
             .fontColor([$r('sys.color.font_tertiary')])
             .rotate({ angle: this.refreshAngle })
             .animation({ duration: 900, curve: Curve.Linear, iterations: -1 })
-            .padding($r('app.float.space_s'))
+            .width($r('app.float.icon_button_hit_size'))
+            .height($r('app.float.icon_button_hit_size'))
             .accessibilityText($r('app.string.home_refresh'))
             .onAppear(() => {
               this.refreshAngle = 360;
@@ -166,7 +171,8 @@ export struct HomeTabView {
             .fontColor([feedViewModel.loading
               ? $r('sys.color.font_tertiary')
               : themePalette.accent()])
-            .padding($r('app.float.space_s'))
+            .width($r('app.float.icon_button_hit_size'))
+            .height($r('app.float.icon_button_hit_size'))
             .enabled(!feedViewModel.loading)
             .accessibilityText($r('app.string.home_refresh'))
             .onClick(() => {
@@ -194,7 +200,9 @@ export struct HomeTabView {
         // 「全部已读」：紧贴未读计数（同一组语义），从标题栏筛选条移过来 —— 筛选条只留筛选。
         this.MarkAllReadButton()
 
-        Blank()
+        if (!uiMetrics.largeFont) {
+          Blank()
+        }
 
         // 排序 + 分组：点开菜单选择（图标按当前排序方向旋转）
         SymbolGlyph($r('sys.symbol.arrow_down_and_line_horizontal_and_arrow_up'))
@@ -202,7 +210,8 @@ export struct HomeTabView {
           .fontColor([feedViewModel.groupMode === GroupMode.NONE
             ? $r('app.color.hm_text_secondary')
             : themePalette.accent()])
-          .padding($r('app.float.space_xs'))
+          .width($r('app.float.icon_button_hit_size'))
+          .height($r('app.float.icon_button_hit_size'))
           .rotate({ angle: feedViewModel.newestFirst ? 0 : 180 })
           .accessibilityText($r('app.string.list_sort_toggle'))
           .bindMenu(this.SortMenu(),
@@ -212,13 +221,20 @@ export struct HomeTabView {
         SymbolGlyph($r('sys.symbol.magnifyingglass'))
           .fontSize($r('app.float.icon_size'))
           .fontColor([themePalette.accent()])
-          .padding($r('app.float.space_xs'))
+          .width($r('app.float.icon_button_hit_size'))
+          .height($r('app.float.icon_button_hit_size'))
           .accessibilityText($r('app.string.search_title'))
           .onClick(() => {
             this.navPathStack.pushPath(new NavPathInfo(RouterConstants.PAGE_SEARCH, ''));
           })
       }
       .width('100%')
+      .onAreaChange((_previous: Area, current: Area) => {
+        const nextWidth: number = Number(current.width);
+        if (nextWidth > 0 && Math.abs(this.toolbarWidthVp - nextWidth) > 0.5) {
+          this.toolbarWidthVp = nextWidth;
+        }
+      })
       }
 
       if (feedViewModel.scopeFeedId.length > 0) {
@@ -266,6 +282,24 @@ export struct HomeTabView {
    * 原先挂在标题栏筛选条右侧，与筛选项混在一行；筛选条只负责筛选，批量动作归到这里。
    * 没有未读时置灰（保留占位，避免右侧图标左右跳动）。
    */
+  private markAllReadHeight(): number {
+    if (!uiMetrics.largeFont || this.toolbarWidthVp <= 0) {
+      return uiMetrics.controlHeight;
+    }
+    const context = this.getUIContext();
+    const resources = context.getHostContext()?.resourceManager;
+    const icon: number = resources?.getNumber($r('app.float.icon_size_small').id) ?? 18;
+    const gap: number = resources?.getNumber($r('app.float.space_xs').id) ?? 4;
+    const left: number = resources?.getNumber($r('app.float.space_s').id) ?? 8;
+    const right: number = resources?.getNumber($r('app.float.space_m').id) ?? 12;
+    const measured: SizeOptions = context.getMeasureUtils().measureTextSize({
+      textContent: $r('app.string.home_mark_all_read'),
+      fontSize: $r('app.float.font_size_action'),
+      constraintWidth: Math.max(1, this.toolbarWidthVp - icon - gap - left - right)
+    });
+    return Math.max(uiMetrics.controlHeight, Math.ceil(context.px2vp(Number(measured.height))) + left * 2);
+  }
+
   @Builder
   MarkAllReadButton() {
     Button({ type: ButtonType.Capsule, stateEffect: true }) {
@@ -273,14 +307,18 @@ export struct HomeTabView {
         SymbolGlyph($r('sys.symbol.checkmark_circle'))
           .fontSize($r('app.float.icon_size_small'))
           .fontColor([themePalette.accent()])
+          .flexShrink(0)
         Text($r('app.string.home_mark_all_read'))
-          .fontSize($r('app.float.font_size_caption'))
+          .fontSize($r('app.float.font_size_action'))
           .fontColor(themePalette.accent())
-          .maxLines(1)
+          .maxLines(uiMetrics.largeFont ? 4 : 1)
+          .layoutWeight(uiMetrics.largeFont ? 1 : 0)
       }
+      .width(uiMetrics.largeFont ? '100%' : 'auto')
       .alignItems(VerticalAlign.Center)
     }
-    .height($r('app.float.value_chip_height'))
+    .width(uiMetrics.largeFont ? '100%' : 'auto')
+    .height(this.markAllReadHeight())
     .padding({ left: $r('app.float.space_s'), right: $r('app.float.space_m') })
     .backgroundColor($r('app.color.hm_card_background'))
     .flexShrink(0)

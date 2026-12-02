@@ -120,7 +120,7 @@ export struct FeedSettingsView {
     Text(title)
       .fontSize($r('app.float.font_size_section'))
       .fontColor($r('app.color.hm_text_secondary'))
-      .margin({ top: $r('app.float.space_xl'), bottom: $r('app.float.space_s'), left: $r('app.float.space_xs') })
+      .margin({ top: $r('app.float.space_2xl'), bottom: $r('app.float.space_s'), left: $r('app.float.space_xs') })
   }
 
   /** 启用抓取开关（停用后不抓取不通知，历史保留）。 */

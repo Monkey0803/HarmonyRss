@@ -1,0 +1,46 @@
+{
+  "method": "transpile actual ReaderFind.ets; execute generated injection in node vm with DOM/viewport stubs",
+  "results": [
+    {
+      "name": "care keyboard",
+      "height": 744,
+      "visual": 410,
+      "scale": 1,
+      "top": 95,
+      "bottom": 224,
+      "delta": 64.5,
+      "result": "pass; instant scrolling; invalid index does not scroll"
+    },
+    {
+      "name": "normal keyboard",
+      "height": 744,
+      "visual": 410,
+      "scale": 1,
+      "top": 95,
+      "bottom": 136,
+      "delta": 20.5,
+      "result": "pass; instant scrolling; invalid index does not scroll"
+    },
+    {
+      "name": "no keyboard",
+      "height": 744,
+      "visual": null,
+      "scale": 1,
+      "top": 95,
+      "bottom": 136,
+      "delta": -146.5,
+      "result": "pass; instant scrolling; invalid index does not scroll"
+    },
+    {
+      "name": "web zoom 2",
+      "height": 744,
+      "visual": 205,
+      "scale": 2,
+      "top": 95,
+      "bottom": 224,
+      "delta": 134.75,
+      "result": "pass; instant scrolling; invalid index does not scroll"
+    }
+  ],
+  "limitation": "logic check only; device screenshots establish actual visual result"
+}

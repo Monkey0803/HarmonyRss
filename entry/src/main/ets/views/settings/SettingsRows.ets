@@ -58,12 +58,10 @@ export struct SettingIconTitle {
       SymbolGlyph(this.icon)
         .fontSize($r('app.float.icon_size'))
         .fontColor([themePalette.accent()])
-      // 多语言长文案（德语尤其长）：标题让出空间并省略，避免把右侧取值 / 开关 / 箭头挤出屏幕。
+      // 长语言与大字体允许标题换行；行高随内容增长，右侧操作保持可达。
       Text(this.title)
         .fontSize($r('app.float.font_size_body'))
         .fontColor($r('app.color.hm_text_primary'))
-        .maxLines(1)
-        .textOverflow({ overflow: TextOverflow.Ellipsis })
         .layoutWeight(1)
     }
     .width('100%')
@@ -80,7 +78,7 @@ export struct SettingsSectionTitle {
       .fontSize($r('app.float.font_size_section'))
       .fontColor($r('app.color.hm_text_secondary'))
       .width('100%')
-      .margin({ top: $r('app.float.space_xl'), bottom: $r('app.float.space_s'), left: $r('app.float.space_xs') })
+      .margin({ top: $r('app.float.space_2xl'), bottom: $r('app.float.space_s'), left: $r('app.float.space_xs') })
   }
 }
 
@@ -152,8 +150,9 @@ export struct OptionSelectRow {
       ChoiceValueChip({ label: this.choice.labelOf(this.currentId()) })
     }
     .width('100%')
-    .height($r('app.float.row_height'))
-    .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_m') })
+    .constraintSize({ minHeight: $r('app.float.row_height') })
+    .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_m'),
+      top: $r('app.float.space_s'), bottom: $r('app.float.space_s') })
     // 贴着被点的这一行弹出：右下对齐，从右侧的当前值 / 箭头下方展开。
     .bindMenu(this.OptionMenu(),
       MaterialController.menuOptions({ placement: Placement.BottomRight }, appSettings.immersiveOn))
@@ -207,12 +206,11 @@ export struct SwitchSettingRow {
           })
       }
       .width('100%')
-      .height('100%')
       // 外层留 space_xs，这里补齐到 space_m，保证文字与选项行对齐。
       .padding({ left: $r('app.float.space_s'), right: $r('app.float.space_s') })
     }
     .width('100%')
-    .height($r('app.float.row_height'))
+    .constraintSize({ minHeight: $r('app.float.row_height') })
     .padding({
       left: $r('app.float.space_xs'),
       right: $r('app.float.space_xs'),
@@ -261,8 +259,9 @@ export struct NavSettingRow {
         .padding({ left: $r('app.float.space_xs') })
     }
     .width('100%')
-    .height($r('app.float.row_height'))
-    .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_m') })
+    .constraintSize({ minHeight: $r('app.float.row_height') })
+    .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_m'),
+      top: $r('app.float.space_s'), bottom: $r('app.float.space_s') })
     .onClick(() => {
       this.onOpen();
     })
@@ -297,8 +296,9 @@ export struct ActionSettingRow {
         .padding({ left: $r('app.float.space_xs') })
     }
     .width('100%')
-    .height($r('app.float.row_height'))
-    .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_m') })
+    .constraintSize({ minHeight: $r('app.float.row_height') })
+    .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_m'),
+      top: $r('app.float.space_s'), bottom: $r('app.float.space_s') })
     .onClick(() => {
       this.onAction();
     })

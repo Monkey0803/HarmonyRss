@@ -1,6 +1,6 @@
 import { AbilityConstant, Configuration, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { window } from '@kit.ArkUI';
+import { window, UIContext } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { systemShare } from '@kit.ShareKit';
 import { safeArea } from '../service/SafeAreaController';
@@ -10,6 +10,7 @@ import { shareHandoff } from '../service/ShareHandoff';
 import { diagnostics } from '../service/DiagnosticsService';
 import { readingContinuation } from '../service/ReadingContinuation';
 import { themePalette } from '../model/ThemePalette';
+import { uiMetrics } from '../model/UiMetrics';
 import { Toast } from '@monkey0803/toast-kit';
 import { Keyboard } from '@monkey0803/keyboard-kit';
 import { setupToast } from '../common/utils/ToastSetup';
@@ -21,6 +22,7 @@ const TAG: string = 'HdsEntry';
 const PREWARM_DELAY_MS: number = 500;
 
 export default class EntryAbility extends UIAbility {
+  private metricsContext: UIContext | undefined = undefined;
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     // 启动时刻 / 上次退出原因只读系统给的值：不注册全局异常观测器，不改变默认崩溃行为。
     diagnostics.markLaunch(launchParam.launchUTCTime ?? 0,
@@ -44,6 +46,10 @@ export default class EntryAbility extends UIAbility {
 
   /** 系统深浅色变化：同步运行时调色板（设置页显式浅/深色时不会被系统覆盖）。 */
   onConfigurationUpdate(newConfig: Configuration): void {
+    if (this.metricsContext !== undefined) {
+      uiMetrics.refresh(this.context, newConfig.fontSizeScale ?? this.context.config.fontSizeScale ?? 1,
+        this.metricsContext);
+    }
     if (newConfig.colorMode === ConfigurationConstant.ColorMode.COLOR_MODE_DARK) {
       themePalette.setDark(true);
     } else if (newConfig.colorMode === ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT) {
@@ -101,6 +107,8 @@ export default class EntryAbility extends UIAbility {
         return;
       }
       const mainWindow: window.Window = windowStage.getMainWindowSync();
+      this.metricsContext = mainWindow.getUIContext();
+      uiMetrics.refresh(this.context, this.context.config.fontSizeScale ?? 1, this.metricsContext);
       // 全局沉浸：内容延伸至系统栏区域。
       mainWindow.setWindowLayoutFullScreen(true).catch((e: BusinessError) => {
         hilog.error(DOMAIN, TAG, 'setWindowLayoutFullScreen failed: %{public}d', e.code);
@@ -131,6 +139,7 @@ export default class EntryAbility extends UIAbility {
   }
 
   onDestroy(): void {
+    this.metricsContext = undefined;
     Toast.release();
     Keyboard.release();
     safeArea.detach();

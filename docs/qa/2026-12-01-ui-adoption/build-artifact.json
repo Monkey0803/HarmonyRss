@@ -1,0 +1,8 @@
+{
+  "candidate": 28,
+  "baseline": "03a510e1ed7c06e78286ff19ad57c49e9f8ba412",
+  "sha256": "95021b482250cfa49a77526466a41e0575f20037dfa59fbb91c54785357d7f9b",
+  "artifact": "entry/build/default/outputs/default/entry-default-signed.hap",
+  "source_manifest": "source-sha256.json",
+  "status": "device acceptance executed; restored and cleaned; environment/restoration exceptions recorded in reports"
+}

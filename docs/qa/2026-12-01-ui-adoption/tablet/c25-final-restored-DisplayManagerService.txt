@@ -1,0 +1,122 @@
+
+-------------------------------[ability]-------------------------------
+
+
+----------------------------------DisplayManagerService----------------------------------
+-------------- DMS FREEZED PID LIST  --------------
+-------------- DMS KEY EVENTS LIST  --------------
+[11-13 11:48:03.137]: Dms construct.
+[11-13 11:48:03.188]: Dms OnScreenChange register success.
+[11-13 11:48:03.191]: Dms register rs events success.
+[11-13 11:48:03.191]: Dms subscribed to sensor successfully.
+[11-13 11:48:03.191]: Dms init end.
+[11-13 11:48:03.192]: Dms AddSystemAbilityListener finished.
+[11-13 11:48:03.192]: Dms onstart end.
+[11-13 11:48:03.288]: Default screen id : 0
+[11-13 11:48:03.293]: OnScreenChange triggered. screenId: 0  screenEvent: 0
+[11-13 11:48:03.363]: CreateScreenProperty by rsInterface success.
+[11-13 11:48:03.371]: create screen session success.
+[11-13 11:48:03.373]: Dms RefreshRateChange register success.
+[11-13 11:48:03.375]: screenRotation: 3 ret value: 0correctionRet:0
+[11-13 11:48:03.398]: GetScreenPower state:0 screenId:0
+[11-13 11:48:03.423]: GetScreenPower state:0
+[11-13 11:48:10.779]: set client userId: 100 newScbPid: 1455 clientName: com.ohos.sceneboard
+[11-13 11:48:10.875]:   oldUserId: 0  currentScbPId: -1  newUserId: 100  newScbPid: 1455  coldBoot: 1
+[11-13 11:48:13.140]: screenId: 0 rotation: 0 width: 2880 height: 1920 type: UNSPECIFIED
+-------------- DMS Multi User Info --------------
+[oldScbPid:]
+[userId:] 100
+[ScbPid:] 1455
+---------------- Screen ID: 0 ----------------
+PhysicalFoldStatus:           UNKNOWN
+FoldLockStatus:               UNLOCKED
+DisplayFoldStatus:            UNKNOWN
+TentMode:                     false
+[SCREEN SESSION]
+Name:                         UNKNOWN
+DisplayId:                    0
+RSScreenId:                   0
+isInternal:                   true
+isExtend:                     false
+NodeId:                       3917010173954
+activeModes<id, W, H, RS>:    0, 2880, 1920, 60
+SourceMode:                   0
+ScreenCombination:            5
+Rotation:                     0
+ScreenRequestedOrientation:   0
+isExtend:                     0
+[RS INFO]
+ScreenPowerState:             0
+GraphicPixelFormat:           12
+[CUTOUT INFO]
+WaterFall_L<X,Y,W,H>:         0, 0, 0, 0
+WaterFall_T<X,Y,W,H>:         0, 0, 0, 0
+WaterFall_R<X,Y,W,H>:         0, 0, 0, 0
+WaterFall_B<X,Y,W,H>:         0, 0, 0, 0
+BoundingRects<X,Y,W,H>:       [1308, 0, 264, 36]
+[SCREEN INFO]
+VirtualWidth:                 1440
+VirtualHeight:                960
+LastParentId:                 18446744073709551615
+ParentId:                     1
+IsScreenGroup:                0
+VirtualPixelRatio:            2
+Rotation:                     0
+Orientation:                  2
+SourceMode:                   0
+ScreenType:                   1
+[SCREEN PROPERTY]
+Rotation:                     0
+Density:                      2
+DensityInCurResolution:       2
+PhyWidth:                     237
+PhyHeight:                    148
+RefreshRate:                  60
+VirtualPixelRatio:            2
+ScreenRotation:               0
+Orientation:                  0
+DisplayOrientation:           1
+GetScreenType:                1
+ReqOrientation:               0
+DPI<X, Y>:                    308.658, 329.513
+Offset<X, Y>:                 0, 0
+StartPosition<X, Y>:          0, 0
+Bounds<L,T,W,H>:              0, 0, 2880, 1920,
+PhyBounds<L,T,W,H>:           0, 0, 2880, 1920,
+AvailableArea<X,Y,W,H>        0, 0, 2880, 1920,
+DefaultDeviceRotationOffset   0
+DisplayGroupId                0
+MainDisplayIdOfGroup          0
+---------------- Display ID: 0 ----------------
+[DISPLAY INFO]
+Width:                        2880
+Height:                       1920
+------------- Client Screen Infos -------------
+Name:                         UNKNOWN
+ScreenId:                     0
+RSScreenId:                   0
+DisplayNode:                  3917010173954
+ScreenCombination:            5
+isExtend:                     false
+Rotation:                     0
+Density:                      2
+DensityInCurResolution:       2
+PhyWidth:                     237
+PhyHeight:                    148
+RefreshRate:                  60
+VirtualPixelRatio:            2
+Orientation:                  0
+DisplayOrientation:           1
+ScreenType:                   1
+ReqOrientation:               0
+DPI<X, Y>:                    308.658, 329.513
+Offset<X, Y>:                 0, 0
+StartPosition<X, Y>:          0, 0
+Bounds<L,T,W,H>:              0, 0, 2880, 1920,
+PhyBounds<L,T,W,H>:           0, 0, 2880, 1920,
+AvailableArea<X,Y,W,H>:       0, 0, 2880, 1920,
+DefaultDeviceRotationOffset:  0
+DisplayGroupId:               0
+MainDisplayIdOfGroup:         0
+-----------------------------------------------
+dms.hidumper.supportdebug false

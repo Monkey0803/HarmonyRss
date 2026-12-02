@@ -1,3 +1,4 @@
+import { uiMetrics } from '../../model/UiMetrics';
 /**
  * ChoiceField.ets — 「当前值 + 实心倒三角」取值胶囊。
  *
@@ -23,17 +24,17 @@ export struct ChoiceValueChip {
       Text(this.label)
         .fontSize($r('app.float.font_size_body'))
         .fontColor($r('app.color.hm_text_primary'))
-        .maxLines(1)
+        .maxLines(uiMetrics.largeFont ? 3 : 1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
       SymbolGlyph($r('sys.symbol.arrowtriangle_down_fill'))
         .fontSize($r('app.float.icon_size_tiny'))
         .fontColor([themePalette.accent()])
         .flexShrink(0)
     }
-    .constraintSize({ maxWidth: '58%' })
+    .constraintSize({ maxWidth: '58%', minHeight: $r('app.float.value_chip_height') })
     .flexShrink(0)
-    .height($r('app.float.value_chip_height'))
-    .padding({ left: $r('app.float.space_l'), right: $r('app.float.space_l') })
+    .padding({ left: $r('app.float.space_l'), right: $r('app.float.space_l'),
+      top: $r('app.float.space_xs'), bottom: $r('app.float.space_xs') })
     .backgroundColor(themePalette.tint())
     .borderRadius($r('app.float.radius_chip'))
   }

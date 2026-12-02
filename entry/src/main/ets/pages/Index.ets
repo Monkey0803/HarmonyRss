@@ -1,3 +1,4 @@
+import { uiMetrics } from '../model/UiMetrics';
 /*
  * Index.ets — 应用外壳（组装 View 与 ViewModel）。
  *
@@ -86,6 +87,9 @@ struct Index {
   @Local navPathStack: NavPathStack = new NavPathStack();
   private continuationReady: boolean = false;
   private firstFrameSampler: FirstFrameSampler = new FirstFrameSampler();
+  @Local railWidthVp: number = 200;
+  private tabLabelHeights: number[] = [0, 0, 0, 0];
+
   private tabsController: HdsTabsController = new HdsTabsController();
   /** 每个页签独立的 Scroller：绑定给 HdsNavigation 做滚动联动，互不干扰。 */
   private homeScroller: Scroller = new Scroller();
@@ -399,7 +403,7 @@ struct Index {
         builder: (): void => {
           this.HomeFilterBar();
         },
-        height: CommonConstants.FILTER_BAR_HEIGHT_VP,
+        height: uiMetrics.filterBarHeight,
         showType: BottomBuilderShowType.DIRECTLY_SHOW
       };
     }
@@ -415,13 +419,26 @@ struct Index {
   /** 标题栏 stackBuilder：品牌行（logo + 源见 RSS）。 */
   @Builder
   HomeBrandBar() {
-    BrandTitle()
+    Row() {
+      BrandTitle()
+    }
+    .width(deviceService.rail ? this.railWidthVp : '100%')
   }
 
   /** 标题栏 bottomBuilder：阅读页签的筛选条（「全部已读」已移到内容区表头，见 HomeTabView）。 */
   @Builder
   HomeFilterBar() {
-    FilterSegmentBar()
+    Row() {
+      if (deviceService.rail) {
+        Blank().width(this.railWidthVp).flexShrink(0)
+      }
+      Row() {
+        FilterSegmentBar()
+      }
+      .layoutWeight(1)
+    }
+    .width('100%')
+    .height('100%')
   }
 
   /**
@@ -558,29 +575,30 @@ struct Index {
         this.homeContent()
       }
       .tabBar(this.barBuilder($r('sys.symbol.house'), $r('app.string.tab_home'),
-        this.currentTab === TabIndex.HOME))
+        this.currentTab === TabIndex.HOME, TabIndex.HOME))
 
       TabContent() {
         this.subsContent()
       }
       .tabBar(this.barBuilder($r('sys.symbol.folder'), $r('app.string.tab_subs'),
-        this.currentTab === TabIndex.SUBSCRIPTIONS))
+        this.currentTab === TabIndex.SUBSCRIPTIONS, TabIndex.SUBSCRIPTIONS))
 
       TabContent() {
         this.settingsContent()
       }
       .tabBar(this.barBuilder($r('sys.symbol.gearshape'), $r('app.string.tab_settings'),
-        this.currentTab === TabIndex.SETTINGS))
+        this.currentTab === TabIndex.SETTINGS, TabIndex.SETTINGS))
 
       if (IMAGE_DOMAIN) {
         TabContent() {
           this.imagesContent()
         }
         .tabBar(this.barBuilder($r('sys.symbol.picture'), $r('app.string.tab_images'),
-          this.currentTab === TabIndex.IMAGES))
+          this.currentTab === TabIndex.IMAGES, TabIndex.IMAGES))
       }
     }
     .barPosition(BarPosition.End)
+    .barHeight(safeArea.tabBarHeightVp)
     // barOverlap(true)：页签栏模糊悬浮并叠在内容之上（沉浸式外观，配合 barFloatingStyle + 材质）。
     .barOverlap(true)
     .vertical(false)
@@ -600,6 +618,67 @@ struct Index {
     .width('100%')
     .height('100%')
     .backgroundColor($r('app.color.hm_page_transparent'))
+  }
+
+  /** 大字体导航不使用随栏高放大的HDS miniBar，避免圆形添加入口覆盖页签。 */
+  @Builder
+  LargeFontTab(label: ResourceStr, icon: Resource, index: number) {
+    Row({ space: $r('app.float.space_s') }) {
+      SymbolGlyph(icon)
+        .fontSize($r('app.float.tab_icon_size'))
+        .fontColor([this.currentTab === index ? themePalette.accent() : $r('app.color.hm_text_secondary')])
+      Text(label)
+        .fontSize($r('app.float.tab_font_size'))
+        .fontColor(this.currentTab === index ? themePalette.accent() : $r('app.color.hm_text_primary'))
+        .maxLines(1)
+        .flexShrink(0)
+    }
+    .padding($r('app.float.space_s'))
+    .constraintSize({ minHeight: $r('app.float.icon_button_hit_size') })
+    .backgroundColor(this.currentTab === index ? themePalette.tint() : Color.Transparent)
+    .borderRadius($r('app.float.radius_card'))
+    .accessibilityGroup(true)
+    .accessibilitySelected(this.currentTab === index)
+    .onClick(() => this.selectTab(index))
+  }
+
+  @Builder
+  largeFontTabShell() {
+    Stack({ alignContent: Alignment.Bottom }) {
+      this.wideContent()
+      Row({ space: $r('app.float.space_s') }) {
+        Scroll() {
+          Row({ space: $r('app.float.space_s') }) {
+            this.LargeFontTab($r('app.string.tab_home'), $r('sys.symbol.house'), TabIndex.HOME)
+            this.LargeFontTab($r('app.string.tab_subs'), $r('sys.symbol.folder'), TabIndex.SUBSCRIPTIONS)
+            this.LargeFontTab($r('app.string.tab_settings'), $r('sys.symbol.gearshape'), TabIndex.SETTINGS)
+            if (IMAGE_DOMAIN) {
+              this.LargeFontTab($r('app.string.tab_images'), $r('sys.symbol.picture'), TabIndex.IMAGES)
+            }
+          }
+        }
+        .scrollable(ScrollDirection.Horizontal)
+        .scrollBar(BarState.Auto)
+        .layoutWeight(1)
+        SymbolGlyph($r('sys.symbol.plus'))
+          .fontSize($r('app.float.tab_icon_size'))
+          .fontColor([themePalette.accent()])
+          .width($r('app.float.icon_button_hit_size'))
+          .height($r('app.float.icon_button_hit_size'))
+          .accessibilityText($r('app.string.home_add_feed_title'))
+          .onClick(() => { this.showAddSheet = true; })
+      }
+      .height(uiMetrics.controlHeight)
+      .padding({ left: $r('app.float.space_s'), right: $r('app.float.space_s') })
+      .backgroundColor($r('app.color.hm_card_background'))
+      .borderRadius($r('app.float.radius_card'))
+      .margin({ left: $r('app.float.space_l'), right: $r('app.float.space_l'), bottom: safeArea.bottomInsetVp })
+      .onAreaChange((_previous: Area, current: Area) => {
+        safeArea.tabBarHeightVp = Number(current.height);
+      })
+    }
+    .width('100%')
+    .height('100%')
   }
 
   /** 侧边栏条目（每次 build 重建，避免共享可变实例）。 */
@@ -648,6 +727,12 @@ struct Index {
     .width('100%')
     .height('100%')
     .padding({ bottom: safeArea.bottomInsetVp })
+    .onAreaChange((_previous: Area, current: Area) => {
+      const actualWidth: number = Number(current.width);
+      if (actualWidth > 0 && Math.abs(actualWidth - this.railWidthVp) > 0.5) {
+        this.railWidthVp = actualWidth;
+      }
+    })
   }
 
   /** 宽屏内容面板：没有 TabContent 宿主，按当前 section 渲染。 */
@@ -730,9 +815,27 @@ struct Index {
     }
   }
 
+  /** 文案自然换行后同步扩大HDS背板与页面避让，不能让文字流到系统导航条。 */
+  private measureTabLabel(index: number, labelHeight: number): void {
+    if (!Number.isFinite(labelHeight) || labelHeight <= 0) {
+      return;
+    }
+    this.tabLabelHeights[index] = labelHeight;
+    const resources = this.getUIContext().getHostContext()?.resourceManager;
+    const iconHeight: number = resources?.getNumber($r('app.float.tab_icon_size').id) ?? 24;
+    const gap: number = resources?.getNumber($r('app.float.space_xxs').id) ?? 2;
+    const verticalPadding: number = resources?.getNumber($r('app.float.space_s').id) ?? 8;
+    // 图标 + 图文间距 + 文案实际高度 + 上下留白，全部沿用资源值。
+    const nextHeight: number = Math.max(CommonConstants.TAB_BAR_HEIGHT_VP,
+      Math.ceil(iconHeight + gap + Math.max(...this.tabLabelHeights) + verticalPadding));
+    if (safeArea.tabBarHeightVp !== nextHeight) {
+      safeArea.tabBarHeightVp = nextHeight;
+    }
+  }
+
   /** 页签栏的一个入口（自绘）。 */
   @Builder
-  barBuilder(icon: Resource, label: ResourceStr, active: boolean) {
+  barBuilder(icon: Resource, label: ResourceStr, active: boolean, tabIndex: number) {
     Column({ space: $r('app.float.space_xxs') }) {
       SymbolGlyph(icon)
         .fontSize($r('app.float.tab_icon_size'))
@@ -740,9 +843,16 @@ struct Index {
       Text(label)
         .fontSize($r('app.float.tab_font_size'))
         .fontColor(active ? themePalette.accent() : $r('app.color.hm_text_secondary'))
+        .width('100%')
+        .textAlign(TextAlign.Center)
+        .flexShrink(0)
+        .onAreaChange((_previous: Area, current: Area) => {
+          this.measureTabLabel(tabIndex, Number(current.height));
+        })
     }
     .width('100%')
-    .height($r('app.float.tab_item_height'))
+    .height(safeArea.tabBarHeightVp)
+    .padding({ top: $r('app.float.space_xs'), bottom: $r('app.float.space_xs') })
     .justifyContent(FlexAlign.Center)
   }
 
@@ -772,6 +882,8 @@ struct Index {
         // 两种外壳共享 homeContent / subsContent / settingsContent，行为（含 lastTabIndex）一致。
         if (deviceService.rail) {
           this.wideShell()
+        } else if (uiMetrics.largeFont) {
+          this.largeFontTabShell()
         } else {
           this.tabShell()
         }

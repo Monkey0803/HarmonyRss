@@ -1,3 +1,4 @@
+import { uiMetrics } from '../model/UiMetrics';
 /*
  * LibraryTiles.ets — 「资料库」快捷入口卡（发现 / 标签 / 智能文件夹 / 规则）。
  *
@@ -16,7 +17,15 @@ struct LibraryTile {
   @Param icon: Resource = $r('sys.symbol.rays');
   @Param label: ResourceStr = '';
   @Param count: number = 0;
+  @Param tileWidth: Length = '25%';
   @Event onOpen: () => void = () => {};
+
+  private accessibleLabel(): string {
+    if (typeof this.label === 'string') {
+      return this.label;
+    }
+    return this.getUIContext().getHostContext()?.resourceManager.getStringSync(this.label.id) ?? '';
+  }
 
   build() {
     Column({ space: 6 }) {
@@ -24,9 +33,10 @@ struct LibraryTile {
         SymbolGlyph(this.icon)
           .fontSize($r('app.float.subs_tile_icon_size'))
           .fontColor([themePalette.accent()])
-        if (this.count > 0) {
+        if (this.count > 0 && !uiMetrics.largeFont) {
           Text(this.count.toString())
             .fontSize($r('app.float.subs_tile_badge_size'))
+            .accessibilityLevel('no')
             .fontColor(themePalette.accent())
             .padding({ left: 4, right: 4, top: 1, bottom: 1 })
             .backgroundColor(themePalette.tint())
@@ -37,17 +47,29 @@ struct LibraryTile {
       .width(44)
       .height(28)
 
+      if (this.count > 0 && uiMetrics.largeFont) {
+        Text(this.count.toString())
+          .fontSize($r('app.float.subs_tile_badge_size'))
+          .fontColor(themePalette.accent())
+          .padding($r('app.float.space_xs'))
+          .backgroundColor(themePalette.tint())
+          .borderRadius($r('app.float.radius_chip'))
+          .accessibilityLevel('no')
+      }
+
       Text(this.label)
         .fontSize($r('app.float.subs_tile_label_size'))
         .fontColor($r('app.color.hm_text_primary'))
         .fontWeight(FontWeight.Medium)
-        .maxLines(2)
-        .lineHeight(15)
+        .maxLines(uiMetrics.largeFont ? 4 : 2)
         .textAlign(TextAlign.Center)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
     }
-    .layoutWeight(1)
-    .height('100%')
+    .width(this.tileWidth)
+    .constraintSize({ minHeight: $r('app.float.subs_tile_card_height') })
+    .accessibilityGroup(true)
+    .accessibilityText(this.accessibleLabel())
+    .accessibilityDescription(this.count.toString())
     .justifyContent(FlexAlign.Center)
     .padding({ left: 4, right: 4 })
     .onClick(() => {
@@ -75,8 +97,9 @@ export struct LibraryQuickAccess {
   }
 
   build() {
-    Row() {
+    Flex({ wrap: FlexWrap.Wrap, alignItems: ItemAlign.Stretch }) {
       LibraryTile({
+        tileWidth: uiMetrics.largeFont ? '50%' : '25%',
         icon: $r('sys.symbol.rays'),
         label: $r('app.string.discover_entry'),
         count: 0,
@@ -85,6 +108,7 @@ export struct LibraryQuickAccess {
         }
       })
       LibraryTile({
+        tileWidth: uiMetrics.largeFont ? '50%' : '25%',
         icon: $r('sys.symbol.label'),
         label: $r('app.string.tag_title'),
         count: this.countOf('tags'),
@@ -93,6 +117,7 @@ export struct LibraryQuickAccess {
         }
       })
       LibraryTile({
+        tileWidth: uiMetrics.largeFont ? '50%' : '25%',
         icon: $r('sys.symbol.folder_fill'),
         label: $r('app.string.smart_folder_title'),
         count: this.countOf('folders'),
@@ -101,6 +126,7 @@ export struct LibraryQuickAccess {
         }
       })
       LibraryTile({
+        tileWidth: uiMetrics.largeFont ? '50%' : '25%',
         icon: $r('sys.symbol.slider_horizontal_2'),
         label: $r('app.string.rule_title'),
         count: this.countOf('rules'),
@@ -110,7 +136,7 @@ export struct LibraryQuickAccess {
       })
     }
     .width('100%')
-    .height($r('app.float.subs_tile_card_height'))
+    .constraintSize({ minHeight: $r('app.float.subs_tile_card_height') })
     .backgroundColor($r('app.color.hm_card_background'))
     .borderRadius($r('app.float.radius_card'))
     .clip(true)

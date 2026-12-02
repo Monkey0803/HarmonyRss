@@ -20,6 +20,8 @@ export struct ClearInputButton {
   @Param visible: boolean = false;
   /** 相对输入框右边缘的额外偏移，密码框用来避让眼睛图标，其余场景保持 0。 */
   @Param offsetRight: Length = 0;
+  /** 与输入框同步锁定；禁用状态不执行清空事件。 */
+  @Param interactive: boolean = true;
   /** 点击清除：使用方回写空串，并复现 onChange('') 的联动逻辑。 */
   @Event onClear: () => void = () => {};
 
@@ -33,11 +35,14 @@ export struct ClearInputButton {
           .height($r('app.float.input_clear_hit_size'))
           .accessibilityText($r('app.string.discover_clear'))
           .onClick(() => {
-            this.onClear();
+            if (this.interactive) {
+              this.onClear();
+            }
           })
       }
       .padding({ right: $r('app.float.input_clear_edge_inset') })
       .margin({ right: this.offsetRight })
+      .enabled(this.interactive)
     }
   }
 }

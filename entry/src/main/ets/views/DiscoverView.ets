@@ -1,3 +1,4 @@
+import { uiMetrics } from '../model/UiMetrics';
 /*
  * DiscoverView.ets — 「发现与推荐」页（NavDestination 内容，纯状态管理 V2）。
  *
@@ -297,7 +298,7 @@ export struct DiscoverView {
       .fontColor(this.category === id
         ? themePalette.accent()
         : $r('app.color.hm_text_primary'))
-      .height($r('app.float.value_chip_height'))
+      .height(uiMetrics.chipHeight)
       .padding({
         left: $r('app.float.space_l'),
         right: $r('app.float.space_l')
@@ -344,9 +345,9 @@ export struct DiscoverView {
         .hitTestBehavior(HitTestMode.None)
     }
     .width('100%')
-    .height($r('app.float.filter_track_height'))
+    .height(uiMetrics.filterHeight)
     .backgroundColor($r('app.color.hm_value_chip_background'))
-    .borderRadius($r('app.float.radius_filter_track'))
+    .borderRadius(uiMetrics.filterHeight / 2)
     .clip(true)
     .margin({ top: $r('app.float.space_m') })
   }
@@ -435,7 +436,8 @@ export struct DiscoverView {
 
   @Builder
   FeedRow(feed: DiscoverFeed, index: number) {
-    Row({ space: $r('app.float.space_m') }) {
+    Flex({ direction: uiMetrics.largeFont ? FlexDirection.Column : FlexDirection.Row,
+      alignItems: uiMetrics.largeFont ? ItemAlign.Start : ItemAlign.Center }) {
       if (this.category === DiscoverCategory.HOT) {
         Text((index + 1).toString())
           .fontSize($r('app.float.font_size_caption'))
@@ -486,7 +488,9 @@ export struct DiscoverView {
         .width('100%')
         this.FeedHealth(feed.feedUrl)
       }
-      .layoutWeight(1)
+      .flexGrow(uiMetrics.largeFont ? 0 : 1)
+      .flexShrink(1)
+      .width(uiMetrics.largeFont ? '100%' : 'auto')
       .alignItems(HorizontalAlign.Start)
 
       if (this.isSubscribed(feed.feedUrl)) {
@@ -502,11 +506,10 @@ export struct DiscoverView {
       } else {
         Button($r('app.string.discover_subscribe'))
           .buttonStyle(ButtonStyleMode.NORMAL)
-          .fontSize($r('app.float.font_size_caption'))
+          .fontSize($r('app.float.font_size_action'))
           .fontColor(themePalette.accent())
           .backgroundColor(themePalette.tint())
-          .height($r('app.float.value_chip_height'))
-          .constraintSize({ minWidth: 64 })
+          .constraintSize({ minHeight: uiMetrics.controlHeight, minWidth: 64 })
           .padding({
             left: $r('app.float.space_m'),
             right: $r('app.float.space_m')
@@ -526,8 +529,8 @@ export struct DiscoverView {
           .accessibilityLevel('no')
       }
       .buttonStyle(ButtonStyleMode.TEXTUAL)
-      .width(40)
-      .height(40)
+      .width($r('app.float.icon_button_hit_size'))
+      .height($r('app.float.icon_button_hit_size'))
       .padding($r('app.float.space_xs'))
       .flexShrink(0)
       .enabled(!discoverCatalogService.removing)
@@ -541,7 +544,6 @@ export struct DiscoverView {
       top: $r('app.float.space_m'),
       bottom: $r('app.float.space_m')
     })
-    .alignItems(VerticalAlign.Center)
   }
 
   @Builder
@@ -603,7 +605,7 @@ export struct DiscoverView {
         .buttonStyle(ButtonStyleMode.TEXTUAL)
         .fontSize($r('app.float.font_size_body'))
         .fontColor(themePalette.accent())
-        .height($r('app.float.search_field_height'))
+        .height(uiMetrics.controlHeight)
         .flexShrink(0)
         .onClick(() => {
           Keyboard.dismiss();

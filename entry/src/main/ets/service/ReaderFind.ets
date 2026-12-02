@@ -66,12 +66,19 @@ export function findSupportScript(): string {
     'if(node.parentNode){node.parentNode.replaceChild(frag,node);}}' +
     'return count;},' +
     // 定位到第 n 个命中项（高亮当前项）
-    'goto:function(index){' +
+    'goto:function(index,topInset,bottomInset){' +
     'var marks=d.querySelectorAll("mark.hr-find");' +
     'for(var i=0;i<marks.length;i++){marks[i].className="hr-find";}' +
     'if(index<0||index>=marks.length){return 0;}' +
     'var cur=marks[index];cur.className="hr-find hr-find-current";' +
-    'try{cur.scrollIntoView({block:"center"});}catch(e){cur.scrollIntoView();}' +
+    'try{cur.scrollIntoView({block:"center",behavior:"instant"});}catch(e){cur.scrollIntoView();}' +
+    // Web视觉视口仍包含原生查找浮层；将命中项移到真正可阅读区域的中心。
+    'var viewport=window.visualViewport;' +
+    'var height=viewport?Math.min(window.innerHeight,viewport.height):window.innerHeight;' +
+    'var scale=viewport&&viewport.scale>0?viewport.scale:1;' +
+    'var top=Math.max(0,Number(topInset)||0)/scale,bottom=Math.max(0,Number(bottomInset)||0)/scale;' +
+    'var center=(viewport?viewport.offsetTop:0)+top+Math.max(0,height-top-bottom)/2;' +
+    'var rect=cur.getBoundingClientRect();window.scrollBy({left:0,top:rect.top+rect.height/2-center,behavior:"instant"});' +
     'return marks.length;}};' +
     '})()';
 }
@@ -82,9 +89,11 @@ export function runFindScript(query: string): string {
 }
 
 /** 跳到第 index 个命中项。 */
-export function gotoFindScript(index: number): string {
+export function gotoFindScript(index: number, topInset: number = 0, bottomInset: number = 0): string {
   const safe: number = Math.max(0, Math.round(index));
-  return 'window.__hrFind?window.__hrFind.goto(' + safe + '):0';
+  const top: number = Number.isFinite(topInset) ? Math.max(0, topInset) : 0;
+  const bottom: number = Number.isFinite(bottomInset) ? Math.max(0, bottomInset) : 0;
+  return 'window.__hrFind?window.__hrFind.goto(' + safe + ',' + top + ',' + bottom + '):0';
 }
 
 /** 清空高亮。 */

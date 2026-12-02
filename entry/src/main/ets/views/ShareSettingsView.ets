@@ -1,3 +1,4 @@
+import { uiMetrics } from '../model/UiMetrics';
 /*
  * ShareSettingsView.ets — 分享与模板管理页（NavDestination 内容，纯状态管理 V2）。
  *
@@ -230,6 +231,7 @@ export struct ShareSettingsView {
           .type(InputType.Normal)
           .maxLength(CommonConstants.SHARE_TEMPLATE_NAME_MAX)
           .fontSize($r('app.float.font_size_body'))
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
           .width('100%')
           .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_inset') })
           .onChange((value: string) => {

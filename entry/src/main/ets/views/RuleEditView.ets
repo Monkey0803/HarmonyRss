@@ -1,3 +1,4 @@
+import { uiMetrics } from '../model/UiMetrics';
 /*
  * RuleEditView.ets — 规则新建 / 编辑页（NavDestination 内容）。
  *
@@ -377,6 +378,7 @@ export struct RuleEditView {
             .type(InputType.Normal)
             .maxLength(RuleConstants.MAX_RULE_NAME)
             .fontSize($r('app.float.font_size_body'))
+            .constraintSize({ minHeight: uiMetrics.controlHeight })
             .width('100%')
             .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_inset') })
             .onChange((value: string) => {
@@ -414,6 +416,7 @@ export struct RuleEditView {
           TextInput({ text: this.keywordsText, placeholder: $r('app.string.rule_keywords_hint') })
             .type(InputType.Normal)
             .fontSize($r('app.float.font_size_body'))
+            .constraintSize({ minHeight: uiMetrics.controlHeight })
             .width('100%')
             .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_inset') })
             .onChange((value: string) => {

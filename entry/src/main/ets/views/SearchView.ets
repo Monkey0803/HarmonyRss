@@ -1,3 +1,4 @@
+import { uiMetrics } from '../model/UiMetrics';
 /*
  * SearchView.ets — 全局全文检索页（纯展示 + 事件上报）。
  *
@@ -102,73 +103,87 @@ export struct SearchView {
   /** 保存面板内容（宿主为统一 AppSheet）。 */
   @Builder
   SaveFolderSheet() {
-    Column({ space: $r('app.float.space_m') }) {
-      Text($r('app.string.smart_folder_save_current'))
-        .fontSize($r('app.float.font_size_section'))
-        .fontWeight(FontWeight.Medium)
-        .fontColor($r('app.color.hm_text_primary'))
-        .width('100%')
-
-      Text(searchViewModel.currentRaw())
-        .fontSize($r('app.float.font_size_caption'))
-        .fontColor($r('app.color.hm_text_secondary'))
-        .maxLines(3)
-        .textOverflow({ overflow: TextOverflow.Ellipsis })
-        .width('100%')
-        .padding($r('app.float.space_m'))
-        .backgroundColor($r('app.color.hm_value_chip_background'))
-        .borderRadius($r('app.float.radius_menu_item'))
-
-      Stack({ alignContent: Alignment.End }) {
-        TextInput({ text: this.folderName, placeholder: $r('app.string.smart_folder_name_hint') })
-          .type(InputType.Normal)
-          .fontSize($r('app.float.font_size_body'))
+    Scroll() {
+      Column({ space: $r('app.float.space_l') }) {
+        Text($r('app.string.smart_folder_save_current'))
+          .fontSize($r('app.float.font_size_title'))
+          .fontWeight(FontWeight.Medium)
+          .fontColor($r('app.color.hm_text_primary'))
           .width('100%')
-          .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_inset') })
-          .onChange((value: string) => {
-            this.folderName = value;
-            this.saveError = SmartFolderError.NONE;
-          })
-        ClearInputButton({
-          visible: this.folderName.length > 0,
-          onClear: () => {
-            this.folderName = '';
-            this.saveError = SmartFolderError.NONE;
-          }
-        })
-      }
-      .width('100%')
 
-      if (this.saveError !== SmartFolderError.NONE) {
-        Text(this.saveErrorText())
-          .fontSize($r('app.float.font_size_caption'))
-          .fontColor($r('app.color.hm_danger'))
-          .width('100%')
-      }
-
-      Row() {
-        Blank()
-        Button($r('app.string.dialog_cancel'))
-          .buttonStyle(ButtonStyleMode.TEXTUAL)
+        Text(searchViewModel.currentRaw())
           .fontSize($r('app.float.font_size_caption'))
           .fontColor($r('app.color.hm_text_secondary'))
-          .onClick(() => {
-            this.showSaveSheet = false;
+          .maxLines(3)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
+          .width('100%')
+          .padding($r('app.float.space_m'))
+          .backgroundColor($r('app.color.hm_value_chip_background'))
+          .borderRadius($r('app.float.radius_menu_item'))
+
+        Stack({ alignContent: Alignment.End }) {
+          TextInput({ text: this.folderName, placeholder: $r('app.string.smart_folder_name_hint') })
+            .type(InputType.Normal)
+            .fontSize($r('app.float.font_size_body'))
+            .width('100%')
+            .constraintSize({ minHeight: uiMetrics.controlHeight })
+            .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_inset') })
+            .onChange((value: string) => {
+              this.folderName = value;
+              this.saveError = SmartFolderError.NONE;
+            })
+          ClearInputButton({
+            visible: this.folderName.length > 0,
+            onClear: () => {
+              this.folderName = '';
+              this.saveError = SmartFolderError.NONE;
+            }
           })
-        Button($r('app.string.dialog_save'))
-          .buttonStyle(ButtonStyleMode.NORMAL)
-          .fontSize($r('app.float.font_size_caption'))
-          .fontColor($r('app.color.hm_on_brand'))
-          .backgroundColor(themePalette.fill())
-          .onClick(() => {
-            this.saveFolder();
-          })
+        }
+        .width('100%')
+
+        if (this.saveError !== SmartFolderError.NONE) {
+          Text(this.saveErrorText())
+            .fontSize($r('app.float.font_size_caption'))
+            .fontColor($r('app.color.hm_danger'))
+            .width('100%')
+        }
+
+        Flex({ direction: uiMetrics.largeFont ? FlexDirection.Column : FlexDirection.Row }) {
+          if (!uiMetrics.largeFont) {
+            Blank()
+          }
+          Button($r('app.string.dialog_cancel'))
+            .width(uiMetrics.largeFont ? '100%' : undefined)
+            .margin({ bottom: uiMetrics.largeFont ? $r('app.float.space_s') : 0 })
+            .constraintSize({ minHeight: uiMetrics.controlHeight })
+            .buttonStyle(ButtonStyleMode.TEXTUAL)
+            .fontSize($r('app.float.font_size_action'))
+            .fontColor($r('app.color.hm_text_secondary'))
+            .onClick(() => {
+              this.showSaveSheet = false;
+            })
+          Button($r('app.string.dialog_save'))
+            .width(uiMetrics.largeFont ? '100%' : undefined)
+            .constraintSize({ minHeight: uiMetrics.controlHeight })
+            .buttonStyle(ButtonStyleMode.NORMAL)
+            .fontSize($r('app.float.font_size_body'))
+            .fontColor($r('app.color.hm_on_brand'))
+            .backgroundColor(themePalette.fill())
+            .onClick(() => {
+              this.saveFolder();
+            })
+        }
+        .width('100%')
       }
       .width('100%')
+      .padding($r('app.float.space_l'))
+      .alignItems(HorizontalAlign.Start)
     }
     .width('100%')
-    .padding($r('app.float.space_l'))
-    .alignItems(HorizontalAlign.Start)
+    .height('100%')
+    .align(Alignment.TopStart)
+    .scrollBar(BarState.Off)
   }
 
   private submit(text: string): void {
@@ -218,6 +233,7 @@ export struct SearchView {
             .type(InputType.Normal)
             .fontSize($r('app.float.font_size_body'))
             .width('100%')
+            .constraintSize({ minHeight: uiMetrics.controlHeight })
             .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_inset') })
             .enterKeyType(EnterKeyType.Search)
             .onChange((value: string) => {
@@ -241,7 +257,9 @@ export struct SearchView {
         SymbolGlyph($r('sys.symbol.magnifyingglass'))
           .fontSize($r('app.float.icon_size'))
           .fontColor([themePalette.accent()])
-          .padding($r('app.float.space_s'))
+          .width($r('app.float.icon_button_hit_size'))
+          .height($r('app.float.icon_button_hit_size'))
+          .accessibilityText($r('app.string.search_hint'))
           .onClick(() => {
             this.submit(this.draft);
           })
@@ -267,7 +285,8 @@ export struct SearchView {
             .fontColor($r('app.color.hm_text_secondary'))
           Blank()
           Text($r('app.string.search_clear_history'))
-            .fontSize($r('app.float.font_size_caption'))
+            .constraintSize({ minHeight: uiMetrics.controlHeight })
+            .fontSize($r('app.float.font_size_action'))
             .fontColor(themePalette.accent())
             .onClick(() => {
               searchViewModel.clearHistory();
@@ -335,6 +354,7 @@ export struct SearchView {
             .fontColor(themePalette.accent())
         }
         .width('100%')
+        .constraintSize({ minHeight: uiMetrics.controlHeight })
         .padding({ top: $r('app.float.space_xs'), bottom: $r('app.float.space_xs') })
         .onClick(() => {
           this.openSaveSheet();

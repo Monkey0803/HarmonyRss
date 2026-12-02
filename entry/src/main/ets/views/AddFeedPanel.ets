@@ -1,3 +1,5 @@
+import { LengthMetrics } from '@kit.ArkUI';
+import { uiMetrics } from '../model/UiMetrics';
 /*
  * AddFeedPanel.ets — 「添加订阅源」可复用面板（纯状态管理 V2）。
  *
@@ -375,6 +377,7 @@ export struct AddFeedPanel {
             .type(InputType.Normal)
             .fontSize($r('app.float.font_size_body'))
             .width('100%')
+            .constraintSize({ minHeight: uiMetrics.controlHeight })
             .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_inset') })
             .onChange((value: string) => {
               this.draftNewGroup = value;
@@ -388,8 +391,9 @@ export struct AddFeedPanel {
         }
         .layoutWeight(1)
         Button($r('app.string.dialog_save'))
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
           .buttonStyle(ButtonStyleMode.NORMAL)
-          .fontSize($r('app.float.font_size_caption'))
+          .fontSize($r('app.float.font_size_body'))
           .fontColor($r('app.color.hm_on_brand'))
           .backgroundColor(themePalette.fill())
           .onClick(() => {
@@ -436,12 +440,13 @@ export struct AddFeedPanel {
         // 进入页面时输入框会被默认焦点命中，但不要因此直接弹起软键盘（仅点击时才弹）。
         .enableKeyboardOnFocus(false)
         .maxLines(4)
-        .height(88)
+        .height(uiMetrics.largeFont ? (uiMetrics.controlHeight * 4 - 48) : 88)
         .enabled(!this.submitting)
         .onChange((value: string) => {
           this.changeInput(value);
         })
-      Row({ space: $r('app.float.space_s') }) {
+      Flex({ direction: uiMetrics.largeFont ? FlexDirection.Column : FlexDirection.Row,
+        space: { main: LengthMetrics.vp(8), cross: LengthMetrics.vp(8) } }) {
         // 安全控件：用户点击后临时获得剪贴板读取授权（无需 READ_PASTEBOARD 权限）。
         // 注意：安全控件样式受系统校验约束，不要设置透明度 / 负 padding / 遮挡。
         PasteButton({ icon: PasteIconStyle.LINES, text: PasteDescription.PASTE,
@@ -459,13 +464,15 @@ export struct AddFeedPanel {
             }
             this.fillFromClipboard();
           })
-        Blank()
+        if (!uiMetrics.largeFont) {
+          Blank()
+        }
         Button(this.submitting ? $r('app.string.discover_checking') : $r('app.string.subs_find'))
           .buttonStyle(ButtonStyleMode.NORMAL)
           .fontSize($r('app.float.font_size_body'))
           .fontColor($r('app.color.hm_on_brand'))
           .backgroundColor(themePalette.fill())
-          .constraintSize({ minWidth: 88 })
+          .constraintSize({ minWidth: 88, minHeight: uiMetrics.controlHeight })
           .enabled(!this.submitting)
           .onClick(() => {
             this.submit();
@@ -473,7 +480,6 @@ export struct AddFeedPanel {
       }
       .width('100%')
       // 粘贴（安全控件，高度由系统决定）与添加按钮同一基线，避免一高一矮。
-      .alignItems(VerticalAlign.Center)
 
       this.AdvancedSettings()
 
@@ -544,6 +550,7 @@ export struct AddFeedPanel {
           .enabled(!this.submitting)
           .fontSize($r('app.float.font_size_body'))
           .width('100%')
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
           .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_inset') })
           .onChange((value: string) => {
             this.draftTitle = value;
@@ -578,8 +585,10 @@ export struct AddFeedPanel {
 
       FeedPreviewItems({ count: this.previewCount, items: this.previewItems })
 
-      Row({ space: $r('app.float.space_s') }) {
+      Flex({ direction: uiMetrics.largeFont ? FlexDirection.Column : FlexDirection.Row,
+        space: { main: LengthMetrics.vp(8), cross: LengthMetrics.vp(8) } }) {
         Button($r('app.string.dialog_cancel'))
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
           .buttonStyle(ButtonStyleMode.TEXTUAL)
           .fontSize($r('app.float.font_size_body'))
           .fontColor($r('app.color.hm_text_secondary'))
@@ -587,8 +596,11 @@ export struct AddFeedPanel {
           .onClick(() => {
             this.cancelPreview();
           })
-        Blank()
+        if (!uiMetrics.largeFont) {
+          Blank()
+        }
         Button(this.submitting ? $r('app.string.subs_adding') : $r('app.string.subs_confirm'))
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
           .buttonStyle(ButtonStyleMode.NORMAL)
           .fontSize($r('app.float.font_size_body'))
           .fontColor($r('app.color.hm_on_brand'))
@@ -607,8 +619,9 @@ export struct AddFeedPanel {
   @Builder
   AdvancedSettings() {
     Button($r('app.string.subs_advanced'))
+      .constraintSize({ minHeight: uiMetrics.controlHeight })
       .buttonStyle(ButtonStyleMode.TEXTUAL)
-      .fontSize($r('app.float.font_size_caption'))
+      .fontSize($r('app.float.font_size_action'))
       .fontColor(themePalette.accent())
       .enabled(!this.submitting)
       .onClick(() => {
@@ -623,6 +636,7 @@ export struct AddFeedPanel {
         .fontColor($r('app.color.hm_text_secondary'))
       TextInput({ text: this.rsshubBase, placeholder: DEFAULT_RSSHUB_BASE })
         .fontSize($r('app.float.font_size_body'))
+        .constraintSize({ minHeight: uiMetrics.controlHeight })
         .enabled(!this.submitting)
         .onChange((text: string) => { this.rsshubBase = text; this.suggestions = []; })
         .onBlur(() => { this.persistBase(); })
@@ -687,11 +701,13 @@ export struct AddFeedPanel {
     .enabled(!this.submitting)
     Row() {
       Button($r('app.string.dialog_cancel'))
+        .constraintSize({ minHeight: uiMetrics.controlHeight })
         .buttonStyle(ButtonStyleMode.TEXTUAL)
         .enabled(!this.submitting)
         .onClick(() => { this.cancelPreview(); })
       Blank()
       Button(this.submitting ? $r('app.string.subs_adding') : $r('app.string.subs_confirm'))
+        .constraintSize({ minHeight: uiMetrics.controlHeight })
         .fontColor($r('app.color.hm_on_brand'))
         .backgroundColor(themePalette.fill())
         .enabled(!this.submitting)
@@ -701,12 +717,12 @@ export struct AddFeedPanel {
   }
 
   build() {
-    Column({ space: $r('app.float.space_m') }) {
+    Column({ space: $r('app.float.space_l') }) {
       if (this.showTitle) {
         Row({ space: $r('app.float.space_s') }) {
           Text(this.panelTitle)
             .fontSize($r('app.float.font_size_title'))
-            .fontWeight(FontWeight.Bold)
+            .fontWeight(FontWeight.Medium)
             .fontColor($r('app.color.hm_text_primary'))
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -715,7 +731,8 @@ export struct AddFeedPanel {
             SymbolGlyph($r('sys.symbol.xmark'))
               .fontSize($r('app.float.icon_size'))
               .fontColor([themePalette.accent()])
-              .padding($r('app.float.space_xs'))
+              .width($r('app.float.icon_button_hit_size'))
+              .height($r('app.float.icon_button_hit_size'))
               .accessibilityText($r('app.string.dialog_cancel'))
               .onClick(() => {
                 this.cancelPreview();

@@ -1,3 +1,5 @@
+import { LengthMetrics } from '@kit.ArkUI';
+import { uiMetrics } from '../model/UiMetrics';
 /*
  * TranslateSettingsView.ets — 正文翻译设置页（NavDestination 内容，纯状态管理 V2）。
  *
@@ -108,7 +110,7 @@ export struct TranslateSettingsView {
 
   private async saveKey(): Promise<void> {
     const text: string = this.keyDraft.trim();
-    if (text.length === 0) {
+    if (this.savingKey || text.length === 0) {
       return;
     }
     this.savingKey = true;
@@ -127,9 +129,21 @@ export struct TranslateSettingsView {
   }
 
   private async clearKey(): Promise<void> {
-    await aiTranslateSecretStore.remove();
-    this.keySet = false;
-    this.keyDraft = '';
+    if (this.savingKey) {
+      return;
+    }
+    this.savingKey = true;
+    try {
+      await aiTranslateSecretStore.remove();
+      this.keySet = false;
+      this.keyDraft = '';
+    } catch (err) {
+      const error: BusinessError = err as BusinessError;
+      hilog.warn(DOMAIN, TAG, 'clear key failed: %{public}d', error.code);
+      Toast.show($r('app.string.translate_error_not_configured'));
+    } finally {
+      this.savingKey = false;
+    }
   }
 
   private async runTest(): Promise<void> {
@@ -187,7 +201,7 @@ export struct TranslateSettingsView {
       .fontSize($r('app.float.font_size_section'))
       .fontColor($r('app.color.hm_text_secondary'))
       .margin({
-        top: $r('app.float.space_xl'),
+        top: $r('app.float.space_2xl'),
         bottom: $r('app.float.space_s'),
         left: $r('app.float.space_xs')
       })
@@ -201,7 +215,8 @@ export struct TranslateSettingsView {
         .fontSize($r('app.float.font_size_body'))
         .fontColor($r('app.color.hm_text_primary'))
         .width('100%')
-      Row({ space: $r('app.float.space_s') }) {
+      Flex({ direction: uiMetrics.largeFont ? FlexDirection.Column : FlexDirection.Row,
+        space: { main: LengthMetrics.vp(8), cross: LengthMetrics.vp(8) } }) {
         Stack({ alignContent: Alignment.End }) {
           TextInput({
             text: this.endpointDraft,
@@ -210,6 +225,7 @@ export struct TranslateSettingsView {
             .type(InputType.Normal)
             .fontSize($r('app.float.font_size_body'))
             .width('100%')
+            .constraintSize({ minHeight: uiMetrics.controlHeight })
             .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_inset') })
             .onChange((value: string) => {
               this.endpointDraft = value;
@@ -224,10 +240,12 @@ export struct TranslateSettingsView {
             }
           })
         }
-        .layoutWeight(1)
+        .flexGrow(uiMetrics.largeFont ? 0 : 1)
+        .width(uiMetrics.largeFont ? '100%' : 'auto')
         Button($r('app.string.translate_endpoint_save'))
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
           .buttonStyle(ButtonStyleMode.NORMAL)
-          .fontSize($r('app.float.font_size_caption'))
+          .fontSize($r('app.float.font_size_body'))
           .fontColor($r('app.color.hm_on_brand'))
           .backgroundColor(themePalette.fill())
           .onClick(() => {
@@ -247,12 +265,14 @@ export struct TranslateSettingsView {
       Text($r('app.string.translate_ai_model'))
         .fontSize($r('app.float.font_size_body'))
         .fontColor($r('app.color.hm_text_primary'))
-      Row({ space: $r('app.float.space_s') }) {
+      Flex({ direction: uiMetrics.largeFont ? FlexDirection.Column : FlexDirection.Row,
+        space: { main: LengthMetrics.vp(8), cross: LengthMetrics.vp(8) } }) {
         Stack({ alignContent: Alignment.End }) {
           TextInput({ text: this.modelDraft, placeholder: $r('app.string.translate_ai_model_hint') })
             .type(InputType.Normal)
             .fontSize($r('app.float.font_size_body'))
             .width('100%')
+            .constraintSize({ minHeight: uiMetrics.controlHeight })
             .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_inset') })
             .onChange((value: string) => { this.modelDraft = value; })
             .onSubmit(() => { this.saveModel(); })
@@ -263,10 +283,12 @@ export struct TranslateSettingsView {
             }
           })
         }
-        .layoutWeight(1)
+        .flexGrow(uiMetrics.largeFont ? 0 : 1)
+        .width(uiMetrics.largeFont ? '100%' : 'auto')
         Button($r('app.string.translate_endpoint_save'))
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
           .buttonStyle(ButtonStyleMode.NORMAL)
-          .fontSize($r('app.float.font_size_caption'))
+          .fontSize($r('app.float.font_size_body'))
           .fontColor($r('app.color.hm_on_brand'))
           .backgroundColor(themePalette.fill())
           .onClick(() => { this.saveModel(); })
@@ -282,11 +304,13 @@ export struct TranslateSettingsView {
   @Builder
   KeyRow() {
     Column({ space: $r('app.float.space_s') }) {
-      Row() {
+      Flex({ direction: uiMetrics.largeFont ? FlexDirection.Column : FlexDirection.Row }) {
         Text($r('app.string.translate_api_key'))
           .fontSize($r('app.float.font_size_body'))
           .fontColor($r('app.color.hm_text_primary'))
-        Blank()
+        if (!uiMetrics.largeFont) {
+          Blank()
+        }
         Text(this.keySet ? $r('app.string.translate_api_key_set') : $r('app.string.translate_api_key_unset'))
           .fontSize($r('app.float.font_size_caption'))
           .fontColor(this.keySet ? themePalette.accent() : $r('app.color.hm_text_secondary'))
@@ -299,8 +323,10 @@ export struct TranslateSettingsView {
           placeholder: $r('app.string.translate_api_key_hint')
         })
           .type(InputType.Password)
+          .enabled(!this.savingKey)
           .fontSize($r('app.float.font_size_body'))
           .width('100%')
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
           .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_password_inset') })
           .onChange((value: string) => {
             this.keyDraft = value;
@@ -310,6 +336,7 @@ export struct TranslateSettingsView {
           })
         ClearInputButton({
           visible: this.keyDraft.length > 0,
+          interactive: !this.savingKey,
           offsetRight: $r('app.float.input_clear_password_offset'),
           onClear: () => {
             this.keyDraft = '';
@@ -318,10 +345,12 @@ export struct TranslateSettingsView {
       }
       .width('100%')
 
-      Row({ space: $r('app.float.space_s') }) {
+      Flex({ direction: uiMetrics.largeFont ? FlexDirection.Column : FlexDirection.Row,
+        space: { main: LengthMetrics.vp(8), cross: LengthMetrics.vp(8) } }) {
         Button($r('app.string.translate_api_key_save'))
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
           .buttonStyle(ButtonStyleMode.NORMAL)
-          .fontSize($r('app.float.font_size_caption'))
+          .fontSize($r('app.float.font_size_body'))
           .fontColor($r('app.color.hm_on_brand'))
           .backgroundColor(themePalette.fill())
           .enabled(!this.savingKey && this.keyDraft.trim().length > 0)
@@ -330,9 +359,11 @@ export struct TranslateSettingsView {
           })
         if (this.keySet) {
           Button($r('app.string.translate_api_key_clear'))
+            .constraintSize({ minHeight: uiMetrics.controlHeight })
             .buttonStyle(ButtonStyleMode.TEXTUAL)
-            .fontSize($r('app.float.font_size_caption'))
+            .fontSize($r('app.float.font_size_action'))
             .fontColor($r('app.color.hm_danger'))
+            .enabled(!this.savingKey)
             .onClick(() => {
               this.clearKey();
             })
@@ -359,7 +390,8 @@ export struct TranslateSettingsView {
 
           this.SectionTitle($r('app.string.translate_section_service'))
           Column() {
-            Row({ space: $r('app.float.space_s') }) {
+            Flex({ direction: uiMetrics.largeFont ? FlexDirection.Column : FlexDirection.Row,
+        space: { main: LengthMetrics.vp(8), cross: LengthMetrics.vp(8) } }) {
               Column({ space: $r('app.float.space_xxs') }) {
                 Text($r('app.string.translate_enable'))
                   .fontSize($r('app.float.font_size_body'))
@@ -390,15 +422,17 @@ export struct TranslateSettingsView {
             this.KeyRow()
 
             Divider().color($r('app.color.hm_divider'))
-            Row() {
+            Flex({ direction: uiMetrics.largeFont ? FlexDirection.Column : FlexDirection.Row }) {
               Text($r('app.string.translate_target_lang'))
                 .fontSize($r('app.float.font_size_body'))
                 .fontColor($r('app.color.hm_text_primary'))
-              Blank()
+              if (!uiMetrics.largeFont) {
+          Blank()
+        }
               ChoiceValueChip({ label: TRANSLATE_TARGET_OPTIONS.labelOf(appSettings.translateTargetLang) })
             }
             .width('100%')
-            .height($r('app.float.row_height'))
+            .constraintSize({ minHeight: $r('app.float.row_height') })
             .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_m') })
             .bindMenu(this.TargetMenu(),
               MaterialController.menuOptions({ placement: Placement.BottomRight }, appSettings.immersiveOn))
@@ -410,6 +444,7 @@ export struct TranslateSettingsView {
           this.SectionTitle($r('app.string.translate_section_test'))
           Column() {
             Button($r('app.string.translate_test'))
+              .constraintSize({ minHeight: uiMetrics.controlHeight })
               .width('100%')
               .height($r('app.float.row_height'))
               .buttonStyle(ButtonStyleMode.NORMAL)

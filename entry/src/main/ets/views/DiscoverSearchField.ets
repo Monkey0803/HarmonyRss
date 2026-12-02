@@ -1,3 +1,4 @@
+import { uiMetrics } from '../model/UiMetrics';
 /** 发现页搜索输入：草稿由父页持有，输入只通过 V2 事件上报。 */
 import { ClearInputButton } from '../common/components/ClearInputButton';
 
@@ -16,8 +17,9 @@ export struct DiscoverSearchField {
       TextInput({ text: this.keyword, placeholder: $r('app.string.discover_search_hint') })
         .type(InputType.Normal)
         .fontSize($r('app.float.font_size_body'))
+        .constraintSize({ minHeight: uiMetrics.controlHeight })
         .layoutWeight(1)
-        .height($r('app.float.search_field_height'))
+        .height(uiMetrics.controlHeight)
         .backgroundColor($r('app.color.hm_page_transparent'))
         .padding({ left: 0, right: 0 })
         .enterKeyType(EnterKeyType.Search)
@@ -37,9 +39,9 @@ export struct DiscoverSearchField {
       }
     }
     .width('100%')
-    .height($r('app.float.search_field_height'))
+    .height(uiMetrics.controlHeight)
     .backgroundColor($r('app.color.hm_value_chip_background'))
-    .borderRadius($r('app.float.radius_search'))
+    .borderRadius(uiMetrics.controlHeight / 2)
     .alignItems(VerticalAlign.Center)
   }
 }

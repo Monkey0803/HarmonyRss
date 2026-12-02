@@ -1,0 +1,17 @@
+{
+  "sourceFiles": 37,
+  "sourceDrift": [],
+  "candidate": 28,
+  "hapMatchesManifest": true,
+  "missingDocLinks": [],
+  "lintErrors": 0,
+  "lintWarnings": 1,
+  "cleanupLogUniqueNames": 100,
+  "cleanupLogExact001To100": true,
+  "zeroTagsTreeHasNoTestNames": true,
+  "staticChecks": {
+    "floatResourceMissing": [],
+    "v1Violations": [],
+    "scope": "all main ets V2 and float references"
+  }
+}

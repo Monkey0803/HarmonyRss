@@ -1,3 +1,4 @@
+import { uiMetrics } from '../model/UiMetrics';
 /*
  * NotifySettingsView.ets — 通知设置页（NavDestination 内容，纯状态管理 V2）。
  *
@@ -237,7 +238,7 @@ export struct NotifySettingsView {
       .fontSize($r('app.float.font_size_section'))
       .fontColor($r('app.color.hm_text_secondary'))
       .margin({
-        top: $r('app.float.space_xl'),
+        top: $r('app.float.space_2xl'),
         bottom: $r('app.float.space_s'),
         left: $r('app.float.space_xs')
       })
@@ -298,6 +299,7 @@ export struct NotifySettingsView {
               .type(InputType.Normal)
               .maxLength(KEYWORD_INPUT_MAX)
               .fontSize($r('app.float.font_size_body'))
+              .constraintSize({ minHeight: uiMetrics.controlHeight })
               .width('100%')
               .padding({ left: $r('app.float.input_clear_text_inset'), right: $r('app.float.input_clear_inset') })
               .onChange((value: string) => {

@@ -28,7 +28,8 @@ export class ReaderStyle {
    */
   buildCss(topPad: number = 0, bottomPad: number = safeArea.contentBottomInsetVp): string {
     const size: number = ReaderTypography.fontSizePx(appSettings.readerFontScale);
-    const line: number = size * ReaderTypography.lineHeightOf(appSettings.readerLineScale);
+    // 无单位行高随各级标题自己的字号计算，避免大标题继承正文固定px行高后重叠。
+    const line: number = ReaderTypography.lineHeightOf(appSettings.readerLineScale);
     // 网页原文模式只能覆盖文本容器：字号 / 行距 / 字体族 + 图片自适应 + 浮层让位内边距。
     // 栏宽 / 对齐 / 主题受站点布局限制，不在这里强行注入（面板里会说明）。
     const family: string = ReaderTypography.fontFamilyCss(appSettings.readerFontFamily);
@@ -41,7 +42,7 @@ export class ReaderStyle {
     // 只覆盖可识别的正文容器，避免把站点导航、按钮、卡片和媒体控件一起放大。
     const content: string = 'article,main,.entry-content,.post-content,.article-content,.post-body,.prose';
     return ':where(' + content + '){font-size:' + size + 'px !important;line-height:' + line +
-      'px !important;' + familyRule + '}' +
+      ' !important;' + familyRule + '}' +
       ':where(' + content + ') :where(p,li,blockquote){font-size:inherit !important;line-height:inherit !important;}' +
       ':where(' + content + ') :where(img,video,table){max-width:100% !important;height:auto !important;}' +
       'body{-webkit-text-size-adjust:100% !important;word-wrap:break-word !important;' +
