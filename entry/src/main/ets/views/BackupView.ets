@@ -531,7 +531,8 @@ export struct BackupView {
             }
           }
           .width('100%')
-        }, (item: SnapshotInfo) => item.fileName)
+        // 同名每日快照会被替换：元信息版本变化时重建行，避免继续显示旧时间与体积。
+        }, (item: SnapshotInfo) => item.fileName + ':' + item.createdAt + ':' + item.sizeBytes)
       }
     }
     .width('100%')

@@ -1,0 +1,2 @@
+8775a54a0669e4c3f5061ec380ecee28273bf928e90ad6acbdad516e58e31a01  entry/build/default/outputs/default/entry-default-signed.hap
+6748295b1e939c63e5355d4baa214f0964dc40849ce8c404abb656b80c239a1c  entry/build/default/outputs/ohosTest/entry-ohosTest-signed.hap

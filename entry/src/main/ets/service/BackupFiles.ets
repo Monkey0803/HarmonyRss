@@ -17,6 +17,7 @@ const DOMAIN: number = 0x0000;
 const TAG: string = 'BackupFiles';
 /** 备份文件后缀：快照与用户导出的文件一致，均为 JSON。 */
 const FILE_SUFFIX: string = '.json';
+const IO_CHUNK_BYTES: number = 64 * 1024;
 
 /**
  * 日志统一走 hiLog。
@@ -106,10 +107,21 @@ export function ensureDir(context: common.Context): string {
   }
 }
 
-/**
- * 写入一份快照，返回完整路径；失败返回空串。
- * 同名文件会被覆盖（同一天重复生成快照时天然去重）。
- */
+/** 按实际字节数推进，短写不等于完成；零进展立即失败，避免无限重试。 */
+async function writeComplete(fd: number, content: string): Promise<void> {
+  const bytes: Uint8Array = util.TextEncoder.create('utf-8').encodeInto(content);
+  let position: number = 0;
+  while (position < bytes.length) {
+    const chunk: Uint8Array = bytes.slice(position, Math.min(bytes.length, position + IO_CHUNK_BYTES));
+    const count: number = await fileIo.write(fd, chunk.buffer);
+    if (!Number.isInteger(count) || count <= 0 || count > chunk.length) {
+      throw new Error('snapshot write made invalid progress');
+    }
+    position += count;
+  }
+}
+
+/** 先完整写入同目录临时文件并刷盘，关闭后再替换；失败时保留已有恢复点。 */
 export async function writeSnapshot(context: common.Context, name: string,
   content: string): Promise<string> {
   const fileName: string = safeFileName(name);
@@ -121,18 +133,34 @@ export async function writeSnapshot(context: common.Context, name: string,
     return '';
   }
   const path: string = dir + '/' + fileName;
+  const temporary: string = path + '.tmp-' + util.generateRandomUUID();
+  let file: fileIo.File | undefined = undefined;
+  let created: boolean = false;
+  let published: boolean = false;
   try {
-    const file: fileIo.File = await fileIo.open(path,
-      fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE | fileIo.OpenMode.TRUNC);
-    try {
-      await fileIo.write(file.fd, content);
-      return path;
-    } finally {
-      await fileIo.close(file);
+    if (fileIo.accessSync(temporary)) {
+      throw new Error('temporary snapshot already exists');
     }
+    file = await fileIo.open(temporary,
+      fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE);
+    created = true;
+    await writeComplete(file.fd, content);
+    await fileIo.fsync(file.fd);
+    await fileIo.close(file);
+    file = undefined;
+    await fileIo.rename(temporary, path);
+    published = true;
+    return path;
   } catch (err) {
     logFailure('writeSnapshot', err as Object);
     return '';
+  } finally {
+    if (file !== undefined) {
+      closeQuietly(file);
+    }
+    if (created && !published) {
+      await deleteSnapshot(temporary);
+    }
   }
 }
 
@@ -201,12 +229,18 @@ async function readText(uriOrPath: string, action: string): Promise<string> {
     file = await fileIo.open(uriOrPath, fileIo.OpenMode.READ_ONLY);
     const size: number = (await fileIo.stat(file.fd)).size;
     if (size > 0) {
-      const buffer: ArrayBuffer = new ArrayBuffer(size);
-      const readLen: number = await fileIo.read(file.fd, buffer);
-      if (readLen > 0) {
-        const bytes: Uint8Array = new Uint8Array(buffer, 0, readLen);
-        return util.TextDecoder.create('utf-8').decodeToString(bytes);
+      const bytes: Uint8Array = new Uint8Array(size);
+      let position: number = 0;
+      while (position < size) {
+        const chunk: ArrayBuffer = new ArrayBuffer(Math.min(IO_CHUNK_BYTES, size - position));
+        const count: number = await fileIo.read(file.fd, chunk);
+        if (!Number.isInteger(count) || count <= 0 || count > chunk.byteLength) {
+          throw new Error('snapshot read ended before expected size');
+        }
+        bytes.set(new Uint8Array(chunk, 0, count), position);
+        position += count;
       }
+      return util.TextDecoder.create('utf-8').decodeToString(bytes);
     }
   } catch (err) {
     logFailure(action, err as Object);
@@ -234,7 +268,7 @@ async function writeText(uri: string, content: string): Promise<boolean> {
     const file: fileIo.File = await fileIo.open(uri,
       fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.TRUNC);
     try {
-      await fileIo.write(file.fd, content);
+      await writeComplete(file.fd, content);
       return true;
     } finally {
       await fileIo.close(file);
@@ -311,8 +345,14 @@ export async function deleteSnapshot(path: string): Promise<boolean> {
  * 顺序来自 listSnapshots（文件名倒序）；keep <= 0 时清空全部。
  */
 export async function prune(context: common.Context, keep: number): Promise<number> {
+  return await pruneSnapshots(await listSnapshots(context), keep);
+}
+
+/** 按显式快照集合清理；调用方可在独立集合验证生命周期，不触碰其他恢复点。 */
+export async function pruneSnapshots(entries: SnapshotInfo[], keep: number): Promise<number> {
   const limit: number = keep > 0 ? Math.floor(keep) : 0;
-  const snapshots: SnapshotInfo[] = await listSnapshots(context);
+  const snapshots: SnapshotInfo[] = entries.slice().sort((a: SnapshotInfo, b: SnapshotInfo): number =>
+    b.fileName.localeCompare(a.fileName));
   let removed: number = 0;
   for (let i = limit; i < snapshots.length; i += 1) {
     const deleted: boolean = await deleteSnapshot(snapshots[i].path);

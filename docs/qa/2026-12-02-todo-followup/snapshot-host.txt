@@ -1,0 +1,7 @@
+PASS partial UTF8 writes and reads are completed before publishing
+PASS failed replacement leaves previous restore point intact and removes temp file
+PASS zero progress, sync failure and rename failure never publish or truncate old file
+PASS daily overwrite publishes a complete new file
+PASS interrupted temporary file is not a visible restore point
+PASS retention sorts newest first and prunes only supplied entries
+Passed 6 snapshot IO scenarios
