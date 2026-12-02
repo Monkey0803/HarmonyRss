@@ -411,11 +411,24 @@ export struct DiscoverView {
   @Builder
   CatalogHeader() {
     Column({ space: $r('app.float.space_xs') }) {
-      Text(this.sectionTitle())
-        .fontSize($r('app.float.font_size_body'))
-        .fontWeight(FontWeight.Medium)
-        .fontColor($r('app.color.hm_text_primary'))
-        .width('100%')
+      Flex({ direction: uiMetrics.largeFont ? FlexDirection.Column : FlexDirection.Row,
+        alignItems: uiMetrics.largeFont ? ItemAlign.Start : ItemAlign.Center }) {
+        Text(this.sectionTitle())
+          .fontSize($r('app.float.font_size_body'))
+          .fontWeight(FontWeight.Medium)
+          .fontColor($r('app.color.hm_text_primary'))
+          .flexGrow(uiMetrics.largeFont ? 0 : 1)
+          .width(uiMetrics.largeFont ? '100%' : 'auto')
+        Button(discoverCatalogService.refreshing ? $r('app.string.discover_refreshing') :
+          $r('app.string.discover_refresh'))
+          .buttonStyle(ButtonStyleMode.TEXTUAL)
+          .fontSize($r('app.float.font_size_action'))
+          .fontColor(themePalette.accent())
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
+          .enabled(discoverCatalogService.ready && !discoverCatalogService.refreshing)
+          .onClick(() => { discoverCatalogService.refresh(true); })
+      }
+      .width('100%')
       if (discoverCatalogService.updatedAt > 0) {
         Text($r('app.string.discover_catalog_updated',
           DateUtil.format(discoverCatalogService.updatedAt)))
@@ -424,6 +437,12 @@ export struct DiscoverView {
           .width('100%')
           .maxLines(2)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
+      }
+      if (discoverCatalogService.refreshFailed) {
+        Text($r('app.string.discover_refresh_failed'))
+          .fontSize($r('app.float.font_size_caption'))
+          .fontColor($r('app.color.hm_text_secondary'))
+          .width('100%')
       }
     }
     .width('100%')

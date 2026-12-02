@@ -4696,6 +4696,9 @@
       "name": "discover_catalog_loading",
       "value": "Quellenkatalog wird geladen…"
     },
+    { "name": "discover_refresh", "value": "Katalog aktualisieren" },
+    { "name": "discover_refreshing", "value": "Wird aktualisiert…" },
+    { "name": "discover_refresh_failed", "value": "Aktualisierung fehlgeschlagen; gespeicherter Katalog wird angezeigt." },
     {
       "name": "discover_source_more",
       "value": "Weitere Aktionen für %1$s"

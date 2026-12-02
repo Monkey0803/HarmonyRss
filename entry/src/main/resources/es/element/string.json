@@ -4696,6 +4696,9 @@
       "name": "discover_catalog_loading",
       "value": "Cargando catálogo de fuentes…"
     },
+    { "name": "discover_refresh", "value": "Actualizar catálogo" },
+    { "name": "discover_refreshing", "value": "Actualizando…" },
+    { "name": "discover_refresh_failed", "value": "Error al actualizar; se muestra el catálogo guardado." },
     {
       "name": "discover_source_more",
       "value": "Más acciones para %1$s"

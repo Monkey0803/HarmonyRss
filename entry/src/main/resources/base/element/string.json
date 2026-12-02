@@ -4696,6 +4696,9 @@
       "name": "discover_catalog_loading",
       "value": "Loading source catalog…"
     },
+    { "name": "discover_refresh", "value": "Refresh catalog" },
+    { "name": "discover_refreshing", "value": "Refreshing…" },
+    { "name": "discover_refresh_failed", "value": "Refresh failed; showing the saved catalog." },
     {
       "name": "discover_source_more",
       "value": "More actions for %1$s"

@@ -4696,6 +4696,9 @@
       "name": "discover_catalog_loading",
       "value": "正在加载源目录…"
     },
+    { "name": "discover_refresh", "value": "刷新目录" },
+    { "name": "discover_refreshing", "value": "刷新中…" },
+    { "name": "discover_refresh_failed", "value": "刷新失败，继续显示已有目录。" },
     {
       "name": "discover_source_more",
       "value": "%1$s，更多操作"

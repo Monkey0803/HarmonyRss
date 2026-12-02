@@ -4696,6 +4696,9 @@
       "name": "discover_catalog_loading",
       "value": "ソース一覧を読み込み中…"
     },
+    { "name": "discover_refresh", "value": "一覧を更新" },
+    { "name": "discover_refreshing", "value": "更新中…" },
+    { "name": "discover_refresh_failed", "value": "更新に失敗しました。保存済みの一覧を表示します。" },
     {
       "name": "discover_source_more",
       "value": "%1$s のその他の操作"

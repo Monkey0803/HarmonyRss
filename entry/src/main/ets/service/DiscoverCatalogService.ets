@@ -68,10 +68,11 @@ export class DiscoverCatalogService {
   @Trace ready: boolean = false;
   @Trace loadFailed: boolean = false;
   @Trace removing: boolean = false;
+  @Trace refreshing: boolean = false;
+  @Trace refreshFailed: boolean = false;
   @Trace updatedAt: number = 0;
   @Trace revision: number = 0;
   private store: preferences.Preferences | undefined = undefined;
-  private refreshing: boolean = false;
   private opening: boolean = false;
   private deletedStorage: DiscoverDeletedStorage | undefined = undefined;
   private deletedKeys: string[] = [];
@@ -159,15 +160,18 @@ export class DiscoverCatalogService {
       return;
     }
     this.refreshing = true;
+    this.refreshFailed = false;
     try {
       const options: HttpOptions = new HttpOptions();
       options.readTimeoutMs = 8000;
       const response = await httpClient.getText(CATALOG_URL, options);
       if (response.status !== 200) {
+        this.refreshFailed = true;
         return;
       }
       const feeds: DiscoverFeed[] = decodeCatalog(response.text);
       if (feeds.length === 0) {
+        this.refreshFailed = true;
         return;
       }
       DiscoverService.setCatalog(feeds);
@@ -180,6 +184,7 @@ export class DiscoverCatalogService {
       }
     } catch (err) {
       // 保留上次缓存或内置目录。
+      this.refreshFailed = true;
     } finally {
       this.refreshing = false;
     }
