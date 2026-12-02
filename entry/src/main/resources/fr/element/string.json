@@ -1121,6 +1121,10 @@
       "value": "Mode lecture"
     },
     {
+      "name": "article_summary_restore_hint",
+      "value": "Seul le résumé sauvegardé est disponible. Réessayez une fois connecté pour télécharger l’article complet."
+    },
+    {
       "name": "article_web_load_failed",
       "value": "Impossible de charger la page."
     },

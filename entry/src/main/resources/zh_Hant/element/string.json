@@ -1121,6 +1121,10 @@
       "value": "閱讀模式"
     },
     {
+      "name": "article_summary_restore_hint",
+      "value": "目前只有備份中的摘要。連網後重試即可重新下載完整內文。"
+    },
+    {
       "name": "article_web_load_failed",
       "value": "網頁載入失敗"
     },

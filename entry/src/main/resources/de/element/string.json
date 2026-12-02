@@ -1121,6 +1121,10 @@
       "value": "Lesemodus"
     },
     {
+      "name": "article_summary_restore_hint",
+      "value": "Nur die gesicherte Zusammenfassung ist verfügbar. Lade den vollständigen Artikel nach der Verbindung erneut herunter."
+    },
+    {
       "name": "article_web_load_failed",
       "value": "Die Seite konnte nicht geladen werden."
     },

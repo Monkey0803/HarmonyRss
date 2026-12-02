@@ -1121,6 +1121,10 @@
       "value": "Reading mode"
     },
     {
+      "name": "article_summary_restore_hint",
+      "value": "Only the saved summary is available. Download the full article again when connected."
+    },
+    {
       "name": "article_web_load_failed",
       "value": "Couldn't load this page."
     },

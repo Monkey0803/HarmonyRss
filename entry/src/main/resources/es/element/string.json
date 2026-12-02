@@ -1121,6 +1121,10 @@
       "value": "Modo lectura"
     },
     {
+      "name": "article_summary_restore_hint",
+      "value": "Solo está disponible el resumen guardado. Vuelve a intentarlo cuando tengas conexión para descargar el artículo completo."
+    },
+    {
       "name": "article_web_load_failed",
       "value": "No se pudo cargar la página."
     },

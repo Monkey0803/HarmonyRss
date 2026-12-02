@@ -1121,6 +1121,10 @@
       "value": "リーダーモード"
     },
     {
+      "name": "article_summary_restore_hint",
+      "value": "バックアップの概要のみ利用できます。接続後に再試行すると全文を再取得できます。"
+    },
+    {
       "name": "article_web_load_failed",
       "value": "ページを読み込めませんでした。"
     },

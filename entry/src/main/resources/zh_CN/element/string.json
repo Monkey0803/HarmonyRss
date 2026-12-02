@@ -1121,6 +1121,10 @@
       "value": "阅读模式"
     },
     {
+      "name": "article_summary_restore_hint",
+      "value": "目前仅有备份中的摘要。联网后重试即可重新下载完整正文。"
+    },
+    {
       "name": "article_web_load_failed",
       "value": "网页加载失败"
     },

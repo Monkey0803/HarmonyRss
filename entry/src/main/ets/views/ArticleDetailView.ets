@@ -192,6 +192,8 @@ export struct ArticleDetailView {
   @Local loading: boolean = true;
   /** 网页原文主文档加载失败；子资源失败不遮住可读正文。 */
   @Local webFailed: boolean = false;
+  /** 网页原文不可用时展示元数据摘要，不把摘要误记为已下载正文。 */
+  @Local summaryFallback: boolean = false;
   /** 提取失败：可退网页原文 / 纯文本。 */
   @Local readerFailed: boolean = false;
   @Local offlineBusy: boolean = false;
@@ -855,6 +857,7 @@ export struct ArticleDetailView {
       return;
     }
     this.readerFailed = false;
+    this.summaryFallback = false;
     this.loading = true;
     this.finished = false;
     const webMounted: boolean = this.readerHtml.length > 0;
@@ -1387,6 +1390,7 @@ export struct ArticleDetailView {
       this.persistReaderProgress();
     }
     readerSpeech.stop();
+    this.summaryFallback = false;
     this.speechFollow = true;
     this.speechSegmentId = -1;
     if (this.viewMode === MODE_READER) {
@@ -1493,6 +1497,7 @@ export struct ArticleDetailView {
     this.findIndex = 0;
     this.readerFailed = false;
     this.webFailed = false;
+    this.summaryFallback = false;
     this.shortBodyHintClosed = false;
     this.webProgressRestored = false;
     this.readerProgressRestored = false;
@@ -1694,6 +1699,19 @@ export struct ArticleDetailView {
   /** 只将顶层页面的加载错误显示为错误页。 */
   private failWeb(): void {
     this.stopProgressPolling();
+    const article: Article | undefined = feedViewModel.currentArticle();
+    if (article !== undefined && (article.content.length > 0 || article.summary.length > 0)) {
+      this.summaryFallback = true;
+      this.readerHtml = '';
+      this.viewMode = MODE_READER;
+      this.loading = false;
+      setTimeout(() => {
+        if (this.summaryFallback) {
+          this.scroller.scrollTo({ xOffset: 0, yOffset: 0 });
+        }
+      }, 100);
+      return;
+    }
     this.webFailed = true;
     this.loading = false;
   }
@@ -1968,6 +1986,11 @@ export struct ArticleDetailView {
 
   /** 提取正文：进入页面时恢复到上次读到的位置（ArkUI Scroll 的 offset，vp）。 */
   private restoreTextProgress(): void {
+    if (this.summaryFallback) {
+      // 恢复的摘要比原正文短；沿用正文进度会把唯一可读内容滚出屏幕。
+      this.scroller.scrollTo({ xOffset: 0, yOffset: 0 });
+      return;
+    }
     const article: Article | undefined = feedViewModel.currentArticle();
     if (article === undefined || article.progress <= 0) {
       return;
@@ -2804,12 +2827,38 @@ export struct ArticleDetailView {
     if (this.hasArticle()) {
       Scroll(this.scroller) {
         Column({ space: $r('app.float.space_m') }) {
-          Text(this.cur().content.length > 0 ? this.cur().content : $r('app.string.article_no_content'))
-            .fontSize(ReaderTypography.fontSizePx(appSettings.readerFontScale))
-            .lineHeight(ReaderTypography.fontSizePx(appSettings.readerFontScale)
-              * ReaderTypography.lineHeightOf(appSettings.readerLineScale))
-            .fontColor($r('app.color.hm_text_primary'))
-            .width('100%')
+          if (this.summaryFallback) {
+            Text($r('app.string.article_summary_restore_hint'))
+              .fontSize($r('app.float.font_size_caption'))
+              .fontColor($r('app.color.hm_text_secondary'))
+              .width('100%')
+            Text(this.cur().summary.length > 0 ? this.cur().summary : this.cur().content)
+              .fontSize(ReaderTypography.fontSizePx(appSettings.readerFontScale))
+              .lineHeight(ReaderTypography.fontSizePx(appSettings.readerFontScale)
+                * ReaderTypography.lineHeightOf(appSettings.readerLineScale))
+              .fontColor($r('app.color.hm_text_primary'))
+              .width('100%')
+            Row({ space: $r('app.float.space_s') }) {
+              Button($r('app.string.action_retry'))
+                .constraintSize({ minHeight: uiMetrics.controlHeight })
+                .onClick(() => { this.startReader(); })
+              Button($r('app.string.article_mode_web'))
+                .constraintSize({ minHeight: uiMetrics.controlHeight })
+                .onClick(() => {
+                  this.summaryFallback = false;
+                  this.webFailed = false;
+                  this.loading = true;
+                  this.viewMode = MODE_WEB;
+                })
+            }
+          } else {
+            Text(this.cur().content.length > 0 ? this.cur().content : $r('app.string.article_no_content'))
+              .fontSize(ReaderTypography.fontSizePx(appSettings.readerFontScale))
+              .lineHeight(ReaderTypography.fontSizePx(appSettings.readerFontScale)
+                * ReaderTypography.lineHeightOf(appSettings.readerLineScale))
+              .fontColor($r('app.color.hm_text_primary'))
+              .width('100%')
+          }
 
           if (this.cur().link.length > 0) {
             Column({ space: $r('app.float.space_xs') }) {
@@ -2832,6 +2881,7 @@ export struct ArticleDetailView {
         .padding({
           left: $r('app.float.space_l'),
           right: $r('app.float.space_l'),
+          top: this.readerTopPad(),
           // 底部预留：让文末文字能滚到悬浮底栏之上（含系统导航条避让）。
           bottom: this.contentBottomInsetVp()
         })
@@ -2846,6 +2896,9 @@ export struct ArticleDetailView {
         this.restoreTextProgress();
       })
       .onScrollStop(() => {
+        if (this.summaryFallback) {
+          return;
+        }
         const current: Article | undefined = feedViewModel.currentArticle();
         if (current !== undefined) {
           feedViewModel.saveProgress(current.id, this.scroller.currentOffset().yOffset);
