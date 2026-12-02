@@ -41,6 +41,11 @@ export class OfflineDownloadService {
   @Trace atLimit: boolean = false;
   @Trace bytes: number = 0;
   private publishState: (id: string, state: string) => void = () => {};
+  private maxBytes: number;
+
+  constructor(maxBytes: number = MAX_BYTES) {
+    this.maxBytes = maxBytes;
+  }
 
   bindStatePublisher(callback: (id: string, state: string) => void): void {
     this.publishState = callback;
@@ -92,7 +97,8 @@ export class OfflineDownloadService {
       return previous;
     }
     this.bytes = await articleRepository.offlineCacheBytes();
-    if (this.bytes >= MAX_BYTES) {
+    this.atLimit = false;
+    if (this.bytes >= this.maxBytes) {
       this.atLimit = true;
       return previous;
     }
@@ -108,6 +114,16 @@ export class OfflineDownloadService {
     }
     try {
       await articleContentService.ensureReaderHtml(article, fullTextMode);
+      this.bytes = await articleRepository.offlineCacheBytes();
+      if (this.bytes > this.maxBytes) {
+        article.readerHtml = oldHtml;
+        article.plainText = oldText;
+        articleRepository.setReaderHtml(id, oldHtml, oldText);
+        this.bytes = await articleRepository.offlineCacheBytes();
+        this.atLimit = true;
+        this.publishState(id, previous);
+        return previous;
+      }
       const state: string = await articleRepository.offlineState(id);
       if (state !== 'none') {
         this.publishState(id, state);
@@ -167,7 +183,7 @@ export class OfflineDownloadService {
           break;
         }
         this.bytes = await articleRepository.offlineCacheBytes();
-        if (this.bytes >= MAX_BYTES) {
+        if (this.bytes >= this.maxBytes) {
           this.atLimit = true;
           break;
         }
@@ -177,7 +193,20 @@ export class OfflineDownloadService {
           continue;
         }
         try {
+          const oldState: string = await articleRepository.offlineState(article.id);
+          const oldHtml: string = article.readerHtml;
+          const oldText: string = article.plainText;
           await articleContentService.ensureReaderHtml(article, modes.get(article.feedId) || FullTextMode.AUTO);
+          this.bytes = await articleRepository.offlineCacheBytes();
+          if (this.bytes > this.maxBytes) {
+            article.readerHtml = oldHtml;
+            article.plainText = oldText;
+            articleRepository.setReaderHtml(article.id, oldHtml, oldText);
+            this.bytes = await articleRepository.offlineCacheBytes();
+            this.atLimit = true;
+            this.publishState(article.id, oldState);
+            break;
+          }
           const state: string = await articleRepository.offlineState(article.id);
           if (state === 'none') {
             this.failed++;
