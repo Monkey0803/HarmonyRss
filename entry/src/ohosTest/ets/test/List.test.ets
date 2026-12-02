@@ -54,6 +54,7 @@ import enclosureTest from './Enclosure.test';
 import discoverTest from './Discover.test';
 import discoverHealthTest from './DiscoverHealth.test';
 import discoverDeletionTest from './DiscoverDeletion.test';
+import discoverCatalogFallbackTest from './DiscoverCatalogFallback.test';
 import diagnosticsTest from './Diagnostics.test';
 import feedbinModelsTest from './FeedbinModels.test';
 import syncMergeTest from './SyncMerge.test';
@@ -129,6 +130,7 @@ export default function testsuite() {
   discoverTest();
   discoverHealthTest();
   discoverDeletionTest();
+  discoverCatalogFallbackTest();
   diagnosticsTest();
   feedbinModelsTest();
   syncMergeTest();

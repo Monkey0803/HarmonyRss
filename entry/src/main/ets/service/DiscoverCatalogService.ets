@@ -3,7 +3,7 @@ import { preferences } from '@kit.ArkData';
 import { common } from '@kit.AbilityKit';
 import { DiscoverCategory, DiscoverFeed } from '../model/Discover';
 import { PreferencesConstants } from '../common/constants/PreferencesConstants';
-import { HttpOptions, httpClient } from './HttpClient';
+import { HttpClient, HttpOptions, httpClient } from './HttpClient';
 import { DiscoverService, normalizeFeedKey } from './DiscoverService';
 import { DiscoverDeletedStorage, DiscoverDeletedPreferences } from './DiscoverDeletedStorage';
 
@@ -77,6 +77,13 @@ export class DiscoverCatalogService {
   private opening: boolean = false;
   private deletedStorage: DiscoverDeletedStorage | undefined = undefined;
   private deletedKeys: string[] = [];
+  private client: HttpClient;
+  private storeName: string;
+
+  constructor(client: HttpClient = httpClient, storeName: string = PreferencesConstants.STORE_NAME) {
+    this.client = client;
+    this.storeName = storeName;
+  }
 
   /** 先读取独立删除记录，再允许显示目录；测试可注入隔离存储。 */
   async loadDeletedSources(storage: DiscoverDeletedStorage): Promise<boolean> {
@@ -160,7 +167,7 @@ export class DiscoverCatalogService {
     this.opening = true;
     this.loadFailed = false;
     try {
-      this.store = await preferences.getPreferences(context, PreferencesConstants.STORE_NAME);
+      this.store = await preferences.getPreferences(context, this.storeName);
       if (!await this.loadDeletedSources(new DiscoverDeletedPreferences(this.store))) {
         return;
       }
@@ -191,7 +198,7 @@ export class DiscoverCatalogService {
     try {
       const options: HttpOptions = new HttpOptions();
       options.readTimeoutMs = 8000;
-      const response = await httpClient.getText(CATALOG_URL, options);
+      const response = await this.client.getText(CATALOG_URL, options);
       if (response.status !== 200) {
         this.refreshFailed = true;
         return;
