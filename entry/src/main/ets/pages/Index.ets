@@ -551,7 +551,14 @@ struct Index {
   @Builder
   subsContent() {
     ResponsiveContent() {
-      SubscriptionsView({ navPathStack: this.navPathStack, scroller: this.subsScroller })
+      SubscriptionsView({
+        navPathStack: this.navPathStack,
+        scroller: this.subsScroller,
+        onSaveWebRequest: (): void => {
+          this.addSheetMode = 'web';
+          this.showAddSheet = true;
+        }
+      })
     }
   }
 

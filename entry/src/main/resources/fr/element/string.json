@@ -1040,7 +1040,7 @@
     },
     {
       "name": "subs_empty_hint",
-      "value": "Saisissez une URL ci-dessus ou choisissez-en une dans « Découvrir »."
+      "value": "Commencez par Découvrir, importez un OPML ou enregistrez une page web."
     },
     {
       "name": "subs_discover_action",

@@ -1040,7 +1040,7 @@
     },
     {
       "name": "subs_empty_hint",
-      "value": "上にフィードの URL を入力するか、「発見」から選んでください。"
+      "value": "「発見」から始めるか、OPML を読み込むか、ウェブページを保存してください。"
     },
     {
       "name": "subs_discover_action",

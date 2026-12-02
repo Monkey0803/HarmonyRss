@@ -49,6 +49,7 @@ const HEADER_ROWS: number = 1;
 export struct SubscriptionsView {
   @Param navPathStack: NavPathStack = new NavPathStack();
   @Param scroller: Scroller = new Scroller();
+  @Event onSaveWebRequest: () => void = () => {};
   /** 就地重命名：正在编辑的订阅源 id 与草稿名。 */
   @Local editingId: string = '';
   @Local draftTitle: string = '';
@@ -759,6 +760,20 @@ export struct SubscriptionsView {
         .onClick(() => {
           this.navPathStack.pushPath(new NavPathInfo(RouterConstants.PAGE_DISCOVER, ''));
         })
+      Button($r('app.string.subs_import_opml'))
+        .constraintSize({ minHeight: uiMetrics.controlHeight })
+        .buttonStyle(ButtonStyleMode.TEXTUAL)
+        .fontSize($r('app.float.font_size_action'))
+        .fontColor(themePalette.accent())
+        .onClick(() => {
+          this.navPathStack.pushPath(new NavPathInfo(RouterConstants.PAGE_SETTINGS_FEED, ''));
+        })
+      Button($r('app.string.save_web_title'))
+        .constraintSize({ minHeight: uiMetrics.controlHeight })
+        .buttonStyle(ButtonStyleMode.TEXTUAL)
+        .fontSize($r('app.float.font_size_action'))
+        .fontColor(themePalette.accent())
+        .onClick(() => { this.onSaveWebRequest(); })
     }
     .width('100%')
     .padding({

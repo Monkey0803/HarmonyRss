@@ -1040,7 +1040,7 @@
     },
     {
       "name": "subs_empty_hint",
-      "value": "Gib oben eine Feed-URL ein oder wähle eine unter „Entdecken“."
+      "value": "Starte mit Entdecken, importiere OPML oder speichere eine Webseite."
     },
     {
       "name": "subs_discover_action",
