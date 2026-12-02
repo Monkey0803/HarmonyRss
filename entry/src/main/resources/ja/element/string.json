@@ -1024,6 +1024,12 @@
       "name": "subs_remove_confirm_message",
       "value": "「%s」とそのすべての記事を削除しますか？"
     },
+    { "name": "subs_unsubscribe", "value": "購読を解除" },
+    { "name": "subs_unsubscribe_message", "value": "「%s」の購読を解除しますか？ダウンロード済みの記事はライブラリに残ります。" },
+    { "name": "subs_remove_snapshot_message", "value": "「%s」とローカル記事を削除しますか？先に復元可能なスナップショットを作成します。" },
+    { "name": "subs_bulk_remove_snapshot_message", "value": "選択した %d 件のソースとローカル記事を削除しますか？先に復元可能なスナップショットを作成します。" },
+    { "name": "subs_snapshot_failed", "value": "復元用スナップショットを作成できませんでした。データは削除されていません。" },
+    { "name": "subs_deleted_with_snapshot", "value": "削除しました。設定のバックアップと復元から元に戻せます。" },
     {
       "name": "dialog_cancel",
       "value": "キャンセル"

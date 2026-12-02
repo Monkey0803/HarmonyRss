@@ -1024,6 +1024,12 @@
       "name": "subs_remove_confirm_message",
       "value": "¿Eliminar «%s» y todos sus artículos?"
     },
+    { "name": "subs_unsubscribe", "value": "Cancelar suscripción" },
+    { "name": "subs_unsubscribe_message", "value": "¿Cancelar la suscripción a «%s»? Los artículos descargados permanecerán en la biblioteca." },
+    { "name": "subs_remove_snapshot_message", "value": "¿Eliminar «%s» y sus artículos locales? Primero se creará una copia recuperable." },
+    { "name": "subs_bulk_remove_snapshot_message", "value": "¿Eliminar %d fuentes seleccionadas y sus artículos locales? Primero se creará una copia recuperable." },
+    { "name": "subs_snapshot_failed", "value": "No se pudo crear una copia de recuperación. No se eliminó nada." },
+    { "name": "subs_deleted_with_snapshot", "value": "Eliminado. Puedes restaurarlo en Ajustes → Copia y restauración." },
     {
       "name": "dialog_cancel",
       "value": "Cancelar"

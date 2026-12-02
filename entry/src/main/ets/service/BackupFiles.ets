@@ -64,6 +64,14 @@ export function backupFileName(date: Date): string {
   return RssConstants.BACKUP_FILE_PREFIX + stamp + FILE_SUFFIX;
 }
 
+/** 删除前保护快照使用完整时间戳，避免覆盖同一天的每日快照或上一次恢复点。 */
+export function recoveryBackupFileName(date: Date): string {
+  const daily: string = backupFileName(date);
+  const time: string = pad2(date.getHours()) + pad2(date.getMinutes()) + pad2(date.getSeconds()) +
+    date.getMilliseconds().toString().padStart(3, '0');
+  return daily.substring(0, daily.length - FILE_SUFFIX.length) + time + FILE_SUFFIX;
+}
+
 /**
  * 只保留文件名本身：防止调用方传入路径分隔符 / `..` 把快照写出目录。
  * 返回空串表示名称非法（调用方按失败处理）。

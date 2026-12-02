@@ -2,10 +2,17 @@ import { describe, it, expect } from '@ohos/hypium';
 import { abilityDelegatorRegistry } from '@kit.TestKit';
 import { common } from '@kit.AbilityKit';
 import { TestContext } from './TestContext';
-import { deleteSnapshot, readSnapshot, writeSnapshot } from '../../../main/ets/service/BackupFiles';
+import { backupFileName, deleteSnapshot, readSnapshot, recoveryBackupFileName, writeSnapshot } from '../../../main/ets/service/BackupFiles';
 
 export default function backupFilesTest() {
   describe('BackupFiles', () => {
+    it('recovery_snapshot_keeps_daily_and_prior_recovery_files', 0, () => {
+      const first: Date = new Date(2026, 11, 2, 11, 42, 5, 12);
+      const second: Date = new Date(2026, 11, 2, 11, 44, 7, 34);
+      expect(backupFileName(first)).assertEqual('harmonyrss-backup-20261202.json');
+      expect(recoveryBackupFileName(first)).assertEqual('harmonyrss-backup-20261202114205012.json');
+      expect(recoveryBackupFileName(second)).assertEqual('harmonyrss-backup-20261202114407034.json');
+    });
     it('async_snapshot_roundtrip_preserves_unicode', 0, async () => {
       const injected: common.UIAbilityContext | undefined = TestContext.value;
       const context: common.Context = injected !== undefined

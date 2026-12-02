@@ -1024,6 +1024,12 @@
       "name": "subs_remove_confirm_message",
       "value": "確定刪除「%s」及其全部文章嗎？"
     },
+    { "name": "subs_unsubscribe", "value": "取消訂閱" },
+    { "name": "subs_unsubscribe_message", "value": "取消訂閱「%s」？已下載的本機文章會保留在資料庫。" },
+    { "name": "subs_remove_snapshot_message", "value": "刪除「%s」及其本機文章？刪除前會建立可還原的快照。" },
+    { "name": "subs_bulk_remove_snapshot_message", "value": "刪除選取的 %d 個來源及其本機文章？刪除前會建立可還原的快照。" },
+    { "name": "subs_snapshot_failed", "value": "無法建立還原快照，未刪除任何資料。" },
+    { "name": "subs_deleted_with_snapshot", "value": "已刪除；如需找回，請到設定中的備份與還原。" },
     {
       "name": "dialog_cancel",
       "value": "取消"

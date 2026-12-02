@@ -1024,6 +1024,12 @@
       "name": "subs_remove_confirm_message",
       "value": "Supprimer « %s » et tous ses articles ?"
     },
+    { "name": "subs_unsubscribe", "value": "Se désabonner" },
+    { "name": "subs_unsubscribe_message", "value": "Se désabonner de « %s » ? Les articles téléchargés resteront dans la bibliothèque." },
+    { "name": "subs_remove_snapshot_message", "value": "Supprimer « %s » et ses articles locaux ? Un instantané récupérable sera créé d’abord." },
+    { "name": "subs_bulk_remove_snapshot_message", "value": "Supprimer %d sources sélectionnées et leurs articles locaux ? Un instantané sera créé d’abord." },
+    { "name": "subs_snapshot_failed", "value": "Impossible de créer l’instantané de récupération. Aucune donnée supprimée." },
+    { "name": "subs_deleted_with_snapshot", "value": "Supprimé. Restauration possible dans Réglages → Sauvegarde et restauration." },
     {
       "name": "dialog_cancel",
       "value": "Annuler"

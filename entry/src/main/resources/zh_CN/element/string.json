@@ -1024,6 +1024,12 @@
       "name": "subs_remove_confirm_message",
       "value": "确定删除「%s」及其全部文章吗？"
     },
+    { "name": "subs_unsubscribe", "value": "取消订阅" },
+    { "name": "subs_unsubscribe_message", "value": "取消订阅「%s」？已下载的本地文章会保留在资料库。" },
+    { "name": "subs_remove_snapshot_message", "value": "删除「%s」及其本地文章？删除前会创建一份可恢复的快照。" },
+    { "name": "subs_bulk_remove_snapshot_message", "value": "删除选中的 %d 个订阅源及其本地文章？删除前会创建可恢复的快照。" },
+    { "name": "subs_snapshot_failed", "value": "无法创建恢复快照，未删除任何数据。" },
+    { "name": "subs_deleted_with_snapshot", "value": "已删除；如需找回，请到设置中的备份与恢复。" },
     {
       "name": "dialog_cancel",
       "value": "取消"

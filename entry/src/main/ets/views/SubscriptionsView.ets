@@ -35,6 +35,8 @@ import { ClearInputButton } from '../common/components/ClearInputButton';
 import { LibraryQuickAccess } from './LibraryTiles';
 import { SubscriptionsGroupHeader } from './SubscriptionsGroupHeader';
 import { FeedIcon } from './FeedIcon';
+import { backupService } from '../service/BackupService';
+import { common } from '@kit.AbilityKit';
 import { SubscriptionCountBadge, SubscriptionFeedStatus } from './SubscriptionFeedStatus';
 
 /**
@@ -57,6 +59,7 @@ export struct SubscriptionsView {
   @Local urlEditId: string = '';
   @Local draftUrl: string = '';
   @Local savingUrl: boolean = false;
+  @Local deletingWithSnapshot: boolean = false;
   /** 多选批量管理：是否处于选择态与选中的订阅源 id。 */
   @Local selecting: boolean = false;
   @Local selectedIds: string[] = [];
@@ -206,14 +209,11 @@ export struct SubscriptionsView {
     const removeButton: AlertDialogButtonBaseOptions = {
       value: $r('app.string.subs_remove'),
       fontColor: $r('app.color.hm_danger'),
-      action: () => {
-        feedViewModel.removeFeeds(this.selectedIds);
-        this.exitSelect();
-      }
+      action: () => { this.removeWithSnapshot(this.selectedIds.slice()); }
     };
     const params: AlertDialogParamWithButtons = {
       title: $r('app.string.subs_remove_confirm_title'),
-      message: $r('app.string.subs_bulk_remove_message', count),
+      message: $r('app.string.subs_bulk_remove_snapshot_message', count),
       autoCancel: true,
       primaryButton: cancelButton,
       secondaryButton: removeButton
@@ -359,18 +359,54 @@ export struct SubscriptionsView {
     const removeButton: AlertDialogButtonBaseOptions = {
       value: $r('app.string.subs_remove'),
       fontColor: $r('app.color.hm_danger'),
-      action: () => {
-        feedViewModel.removeFeed(feed.id);
-      }
+      action: () => { this.removeWithSnapshot([feed.id]); }
     };
     const params: AlertDialogParamWithButtons = {
       title: $r('app.string.subs_remove_confirm_title'),
-      message: $r('app.string.subs_remove_confirm_message', feed.title),
+      message: $r('app.string.subs_remove_snapshot_message', feed.title),
       autoCancel: true,
       primaryButton: cancelButton,
       secondaryButton: removeButton
     };
     this.getUIContext().showAlertDialog(MaterialController.dialogParams(params, appSettings.immersiveOn));
+  }
+
+  private confirmUnsubscribe(feed: FeedSource): void {
+    const params: AlertDialogParamWithButtons = {
+      title: $r('app.string.subs_unsubscribe'),
+      message: $r('app.string.subs_unsubscribe_message', feed.title),
+      autoCancel: true,
+      primaryButton: { value: $r('app.string.dialog_cancel'), action: () => {} },
+      secondaryButton: {
+        value: $r('app.string.subs_unsubscribe'),
+        action: () => { feedViewModel.unsubscribeFeed(feed.id); }
+      }
+    };
+    this.getUIContext().showAlertDialog(MaterialController.dialogParams(params, appSettings.immersiveOn));
+  }
+
+  /** 删除前生成可从「设置 → 备份与恢复」恢复的快照；失败时保留数据。 */
+  private async removeWithSnapshot(ids: string[]): Promise<void> {
+    if (this.deletingWithSnapshot || ids.length === 0) {
+      return;
+    }
+    const context: common.Context | undefined = this.getUIContext().getHostContext();
+    if (context === undefined) {
+      Toast.show($r('app.string.subs_snapshot_failed'));
+      return;
+    }
+    this.deletingWithSnapshot = true;
+    try {
+      if (await backupService.snapshotNow(context, true) === undefined) {
+        Toast.show($r('app.string.subs_snapshot_failed'));
+        return;
+      }
+      feedViewModel.removeFeeds(ids);
+      this.exitSelect();
+      Toast.show($r('app.string.subs_deleted_with_snapshot'));
+    } finally {
+      this.deletingWithSnapshot = false;
+    }
   }
 
   /** 行标题文案（分组头用分组名，订阅源行用源标题）。 */
@@ -459,9 +495,12 @@ export struct SubscriptionsView {
     items.push(new MenuItemSpec('bulk_select', $r('app.string.subs_bulk_enter'), (): void => {
       this.enterSelect(feed.id);
     }));
+    items.push(new MenuItemSpec('unsubscribe', $r('app.string.subs_unsubscribe'), (): void => {
+      this.confirmUnsubscribe(feed);
+    }));
     items.push(new MenuItemSpec('remove', $r('app.string.subs_remove'), (): void => {
       this.confirmRemove(feed);
-    }).markDanger());
+    }).markDanger().withEnabled(!this.deletingWithSnapshot));
     return MenuSpec.fromItems(items);
   }
 

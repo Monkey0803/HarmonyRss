@@ -1468,28 +1468,40 @@ export class FeedViewModel {
     return resolveFeedAddress(url);
   }
 
-  /** 删除订阅源及其文章（含本地缓存）。 */
-  removeFeed(feedId: string, pruneOffline: boolean = true): void {
+  /** 从订阅列表移除源，按需保留已下载的本地文章。 */
+  private detachFeed(feedId: string, deleteArticles: boolean, pruneOffline: boolean): void {
     const nextFeeds: FeedSource[] = [];
     for (let i = 0; i < this.feeds.length; i += 1) {
       if (this.feeds[i].id !== feedId) {
         nextFeeds.push(this.feeds[i]);
       }
     }
-    const nextAll: Article[] = [];
-    for (let i = 0; i < this.all.length; i += 1) {
-      if (this.all[i].feedId !== feedId) {
-        nextAll.push(this.all[i]);
+    if (deleteArticles) {
+      const nextAll: Article[] = [];
+      for (let i = 0; i < this.all.length; i += 1) {
+        if (this.all[i].feedId !== feedId) {
+          nextAll.push(this.all[i]);
+        }
       }
+      this.all = nextAll;
+      articleRepository.deleteByFeed(feedId);
     }
     this.feeds = nextFeeds;
-    this.all = nextAll;
     if (pruneOffline) {
       offlineDownloadService.pruneSelection(this.feeds);
     }
-    articleRepository.deleteByFeed(feedId);
     this.publish();
     feedStore.save(this.feeds);
+  }
+
+  /** 取消订阅但保留已下载的本地文章。 */
+  unsubscribeFeed(feedId: string): void {
+    this.detachFeed(feedId, false, true);
+  }
+
+  /** 删除订阅源及其文章（含本地缓存）。 */
+  removeFeed(feedId: string, pruneOffline: boolean = true): void {
+    this.detachFeed(feedId, true, pruneOffline);
   }
 
   /**

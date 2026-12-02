@@ -31,6 +31,7 @@ import { ShareTemplate } from '../model/Share';
 import { parse, sanitizeFeed, serialize } from './BackupCodec';
 import {
   backupFileName,
+  recoveryBackupFileName,
   CloudBackupInfo,
   cloudBackupInfo,
   deleteSnapshot as deleteSnapshotFile,
@@ -297,8 +298,8 @@ export class BackupService {
 
   // ---- 自动快照 ----
 
-  /** 立即生成一份当日快照；失败 / 锁被占用返回 undefined。 */
-  async snapshotNow(context: common.Context): Promise<SnapshotInfo | undefined> {
+  /** 立即生成快照；删除保护模式使用完整时间戳，失败 / 锁被占用返回 undefined。 */
+  async snapshotNow(context: common.Context, recovery: boolean = false): Promise<SnapshotInfo | undefined> {
     if (this.busy) {
       return undefined;
     }
@@ -309,7 +310,8 @@ export class BackupService {
       if (text.length === 0) {
         return undefined;
       }
-      const fileName: string = backupFileName(new Date());
+      const now: Date = new Date();
+      const fileName: string = recovery ? recoveryBackupFileName(now) : backupFileName(now);
       const path: string = await writeSnapshot(context, fileName, text);
       if (path.length === 0) {
         return undefined;
