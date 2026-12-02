@@ -28,8 +28,6 @@ import { tagViewModel } from '../viewmodel/TagViewModel';
 import { Toast } from '@monkey0803/toast-kit';
 import { common } from '@kit.AbilityKit';
 import { ShareSheet } from './ShareSheet';
-import { ShareContext } from '../model/Share';
-import { shareService } from '../service/ShareService';
 import { shareViewModel } from '../viewmodel/ShareViewModel';
 import { frameRateSampler } from '../service/FrameRateSampler';
 import { KeyCode } from '@kit.InputKit';
@@ -41,6 +39,7 @@ import { themePalette } from '../model/ThemePalette';
 
 @ComponentV2
 export struct HomeTabView {
+  private shareRequest: number = 0;
   @Param navPathStack: NavPathStack = new NavPathStack();
   @Param scroller: Scroller = new Scroller();
   @Local refreshing: boolean = false;
@@ -73,6 +72,7 @@ export struct HomeTabView {
   }
 
   aboutToDisappear(): void {
+    this.shareRequest += 1;
     feedViewModel.unsubscribeArticles(this.syncArticles);
     frameRateSampler.stop();
   }
@@ -115,11 +115,15 @@ export struct HomeTabView {
 
   /** 打开半模态并指定内容类型（'' 之外都走这里，保证显隐与内容同步）。 */
   private openSheet(mode: string): void {
+    if (mode !== 'share') {
+      this.shareRequest += 1;
+    }
     this.sheetMode = mode;
     this.showSheet = true;
   }
 
   private closeSheet(): void {
+    this.shareRequest += 1;
     this.showSheet = false;
     this.sheetMode = '';
   }
@@ -129,9 +133,13 @@ export struct HomeTabView {
    * 先把 Article 转成 ShareContext 写入 ShareViewModel，再翻起面板。
    */
   private async openShare(article: Article): Promise<void> {
-    const ctx: ShareContext = await shareService.articleContext(article);
-    await shareViewModel.open(this.hostContext(), ctx);
-    this.openSheet('share');
+    const request: number = ++this.shareRequest;
+    const opened: boolean = await shareViewModel.openArticle(this.hostContext(), article);
+    if (opened && request === this.shareRequest) {
+      this.openSheet('share');
+    } else if (opened) {
+      shareViewModel.close();
+    }
   }
 
 

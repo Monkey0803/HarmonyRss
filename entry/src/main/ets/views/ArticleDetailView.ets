@@ -112,8 +112,6 @@ import { TagWithCount } from '../model/Tag';
 import { tagViewModel } from '../viewmodel/TagViewModel';
 import { TagPickerSheet } from './TagPickerSheet';
 import { ShareSheet } from './ShareSheet';
-import { ShareContext } from '../model/Share';
-import { shareService } from '../service/ShareService';
 import { shareViewModel } from '../viewmodel/ShareViewModel';
 import { translationViewModel } from '../viewmodel/TranslationViewModel';
 import { TranslateSheet } from './TranslateSheet';
@@ -181,6 +179,7 @@ const EMPTY_ARTICLE: Article = new Article('', '', '', '', '', '', '', 0);
 
 @ComponentV2
 export struct ArticleDetailView {
+  private shareRequest: number = 0;
   /** 当前阅读模式。 */
   @Local viewMode: string = appSettings.readerViewMode;
   @Local loading: boolean = true;
@@ -839,9 +838,13 @@ export struct ArticleDetailView {
       Toast.show($r('app.string.toast_action_failed'));
       return;
     }
-    const ctx: ShareContext = await shareService.articleContext(article);
-    await shareViewModel.open(this.hostContext(), ctx);
-    this.openSheet('share');
+    const request: number = ++this.shareRequest;
+    const opened: boolean = await shareViewModel.openArticle(this.hostContext(), article);
+    if (opened && request === this.shareRequest && this.cur().id === article.id) {
+      this.openSheet('share');
+    } else if (opened) {
+      shareViewModel.close();
+    }
   }
 
   /** 开始（或重试）提取正文。失败时退到网页原文。 */
@@ -1957,6 +1960,7 @@ export struct ArticleDetailView {
 
   /** 离开详情页：恢复系统息屏策略，并按当前模式取一次滚动位置写回。 */
   aboutToDisappear(): void {
+    this.shareRequest += 1;
     readingContinuation.setDetailVisible(false);
     if (this.insetUpdateTimer >= 0) {
       clearTimeout(this.insetUpdateTimer);
@@ -2252,12 +2256,16 @@ export struct ArticleDetailView {
 
   /** 打开半模态并指定内容类型（'' 之外都要走这里，保证显隐与内容同步）。 */
   private openSheet(mode: string): void {
+    if (mode !== 'share') {
+      this.shareRequest += 1;
+    }
     this.sheetMode = mode;
     this.showSheet = true;
   }
 
   /** 关闭半模态（面板内的动作触发的关闭）。 */
   private closeSheet(): void {
+    this.shareRequest += 1;
     this.showSheet = false;
     this.sheetMode = '';
   }

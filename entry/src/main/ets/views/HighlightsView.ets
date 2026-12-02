@@ -27,6 +27,7 @@ const TAG: string = 'HighlightsView';
 
 @ComponentV2
 export struct HighlightsView {
+  private shareRequest: number = 0;
   @Param navPathStack: NavPathStack = new NavPathStack();
   @Param scroller: Scroller = new Scroller();
   @Local items: HighlightLibraryItem[] = [];
@@ -36,6 +37,10 @@ export struct HighlightsView {
 
   aboutToAppear(): void {
     this.reload();
+  }
+
+  aboutToDisappear(): void {
+    this.shareRequest += 1;
   }
 
   private async reload(): Promise<void> {
@@ -74,8 +79,13 @@ export struct HighlightsView {
    */
   private async openShare(entry: HighlightLibraryItem): Promise<void> {
     const ctx: ShareContext = shareService.highlightContext(entry);
-    await shareViewModel.open(this.hostContext(), ctx);
-    this.showShare = true;
+    const request: number = ++this.shareRequest;
+    const opened: boolean = await shareViewModel.open(this.hostContext(), ctx);
+    if (opened && request === this.shareRequest) {
+      this.showShare = true;
+    } else if (opened) {
+      shareViewModel.close();
+    }
   }
 
   /** 打开该标注所属文章，并让详情页定位到这条标注。 */

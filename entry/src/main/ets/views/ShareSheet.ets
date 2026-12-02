@@ -192,6 +192,9 @@ export struct ShareSheet {
 
   /** 统一反馈：提示 + 关闭面板（busy 提示不关闭，用户可继续点）。 */
   private report(result: ShareResult): void {
+    if (result.superseded) {
+      return;
+    }
     if (result.messageKey.length > 0) {
       Toast.show(this.messageOf(result.messageKey));
     }
@@ -219,6 +222,9 @@ export struct ShareSheet {
     }
     const wasSaved: boolean = this.savedAlready;
     const result: ShareResult = await shareViewModel.runTarget(ShareTargetId.SAVED, this.ability);
+    if (result.superseded) {
+      return;
+    }
     if (result.messageKey === 'share_toast_busy') {
       Toast.show(this.messageOf(result.messageKey));
       return;

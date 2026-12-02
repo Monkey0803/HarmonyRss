@@ -9,6 +9,7 @@
  * （ShareViewModel 不依赖 FeedViewModel，避免编排层循环依赖）。
  */
 
+import { Article } from '../model/Feed';
 import { common } from '@kit.AbilityKit';
 import { ShareContext, ShareResult, ShareTarget, ShareTemplate } from '../model/Share';
 import { ShareTargetId, targets as listTargets } from '../service/ShareTargets';
@@ -27,28 +28,51 @@ export class ShareViewModel {
   /** 最近一次动作结果（宿主据此 Toast）。 */
   @Trace lastResult: ShareResult = new ShareResult(false);
 
-  /**
-   * 初始化模板库（管理页进入时调用）：只打开偏好库并刷新模板，不改动分享上下文。
-   * 面板路径用 open(ability, ctx)，它内部也走这里同一套打开 + 刷新逻辑。
-   */
+  private generation: number = 0;
+  private templateGeneration: number = 0;
+
+  /** 管理页刷新不改变当前上下文，晚到的旧初始化不能覆盖新会话。 */
   async init(ability: common.UIAbilityContext): Promise<void> {
+    const generation: number = this.generation;
     await shareTemplates.open(ability);
-    await this.reloadTemplates();
+    if (generation === this.generation) {
+      await this.reloadTemplates();
+    }
   }
 
-  /** 打开面板：记录上下文，并确保模板库已打开 + 刷新模板。 */
-  async open(ability: common.UIAbilityContext, ctx: ShareContext): Promise<void> {
-    this.context = ctx;
-    this.busy = false;
-    this.lastResult = new ShareResult(false);
-    await shareTemplates.open(ability);
-    await this.reloadTemplates();
+  /** 文章标签读取也属于本次打开：从请求开始即参与代次判断。 */
+  async openArticle(ability: common.UIAbilityContext, article: Article): Promise<boolean> {
+    return await this.prepareOpen(ability, shareService.articleContext(article));
   }
 
-  /** 关闭面板：清空上下文，避免下次打开闪出旧内容。 */
-  close(): void {
+  async open(ability: common.UIAbilityContext, ctx: ShareContext): Promise<boolean> {
+    return await this.prepareOpen(ability, Promise.resolve(ctx));
+  }
+
+  private async prepareOpen(ability: common.UIAbilityContext, pending: Promise<ShareContext>): Promise<boolean> {
+    const generation: number = ++this.generation;
     this.context = ShareContext.empty();
     this.busy = false;
+    this.lastResult = new ShareResult(false);
+    const ctx: ShareContext = await pending;
+    if (generation !== this.generation) {
+      return false;
+    }
+    this.context = ctx;
+    await shareTemplates.open(ability);
+    if (generation !== this.generation) {
+      return false;
+    }
+    await this.reloadTemplates();
+    return generation === this.generation;
+  }
+
+  close(): void {
+    this.generation += 1;
+    this.templateGeneration += 1;
+    this.context = ShareContext.empty();
+    this.busy = false;
+    this.lastResult = new ShareResult(false);
   }
 
   /** 固定顺序的目标列表。 */
@@ -66,93 +90,77 @@ export class ShareViewModel {
     return this.targetEnabled(target) ? '' : 'share_disabled_no_url';
   }
 
-  /** 执行目标；busy 时直接返回提示结果，避免重复拉起 / 重复复制。 */
+  /** 所有投递路径共用 busy 与会话保护；旧请求不能解锁新请求或驱动新面板反馈。 */
+  private async perform(id: string, operation: () => Promise<ShareResult>): Promise<ShareResult> {
+    if (this.busy) {
+      return new ShareResult(false, id, false, 'share_toast_busy');
+    }
+    const generation: number = this.generation;
+    this.busy = true;
+    let result: ShareResult;
+    try {
+      result = await operation();
+    } catch (err) {
+      result = new ShareResult(false, id, false, 'toast_action_failed');
+    } finally {
+      if (generation === this.generation) {
+        this.busy = false;
+      }
+    }
+    if (generation !== this.generation) {
+      return new ShareResult(false, id, false, '', true);
+    }
+    this.lastResult = result;
+    return result;
+  }
+
   async runTarget(id: string, ability: common.UIAbilityContext): Promise<ShareResult> {
-    if (this.busy) {
-      return new ShareResult(false, id, false, 'share_toast_busy');
-    }
-    this.busy = true;
-    try {
-      const result: ShareResult = await shareService.execute(id, this.context, ability);
-      // 稍后读由调用方真正执行；这里只负责给出可用的提示。
-      this.lastResult = id === ShareTargetId.SAVED
-        ? new ShareResult(result.ok, id, result.fallbackCopied, 'share_toast_saved')
-        : result;
-      return this.lastResult;
-    } finally {
-      this.busy = false;
-    }
+    const ctx: ShareContext = this.context;
+    return await this.perform(id, async (): Promise<ShareResult> => {
+      const result: ShareResult = await shareService.execute(id, ctx, ability);
+      return id === ShareTargetId.SAVED
+        ? new ShareResult(result.ok, id, result.fallbackCopied, 'share_toast_saved') : result;
+    });
   }
 
-  /** 使用模板：copy = true 复制到剪贴板，否则交给系统分享。 */
   async runTemplate(id: string, copy: boolean, ability: common.UIAbilityContext): Promise<ShareResult> {
-    if (this.busy) {
-      return new ShareResult(false, id, false, 'share_toast_busy');
-    }
-    let template: ShareTemplate | undefined = undefined;
-    for (let i = 0; i < this.templates.length; i += 1) {
-      if (this.templates[i].id === id) {
-        template = this.templates[i];
-        break;
+    const ctx: ShareContext = this.context;
+    return await this.perform(id, async (): Promise<ShareResult> => {
+      const template: ShareTemplate | undefined = this.templates.find((item: ShareTemplate): boolean => item.id === id);
+      if (template === undefined) {
+        return new ShareResult(false, id, false, 'share_toast_nothing_to_share');
       }
-    }
-    if (template === undefined) {
-      return new ShareResult(false, id, false, 'share_toast_nothing_to_share');
-    }
-    const text: string = renderTemplate(template, this.context);
-    if (text.trim().length === 0) {
-      return new ShareResult(false, id, false, 'share_toast_nothing_to_share');
-    }
-    this.busy = true;
-    try {
-      let ok: boolean = false;
-      if (copy) {
-        ok = await articleActions.copyText(text);
-      } else {
-        ok = await articleActions.shareText(ability, this.context.title, text);
+      const text: string = renderTemplate(template, ctx);
+      if (text.trim().length === 0) {
+        return new ShareResult(false, id, false, 'share_toast_nothing_to_share');
       }
-      const messageKey: string = ok
+      const ok: boolean = copy ? await articleActions.copyText(text) :
+        await articleActions.shareText(ability, ctx.title, text);
+      return new ShareResult(ok, id, false, ok
         ? (copy ? 'share_toast_copied' : 'share_toast_shared')
-        : (copy ? 'share_toast_copy_failed' : 'share_toast_share_failed');
-      this.lastResult = new ShareResult(ok, id, false, messageKey);
-      return this.lastResult;
-    } finally {
-      this.busy = false;
-    }
+        : (copy ? 'share_toast_copy_failed' : 'share_toast_share_failed'));
+    });
   }
 
-  /** 导出本篇高亮（Markdown → 系统分享）。 */
   async exportThisArticle(ability: common.UIAbilityContext): Promise<ShareResult> {
-    if (this.busy) {
-      return new ShareResult(false, 'exportArticle', false, 'share_toast_busy');
-    }
-    this.busy = true;
-    try {
-      this.lastResult = await shareService.exportArticleHighlights(this.context.articleId,
-        this.context.title, this.context.url, this.context.feedTitle, ability);
-      return this.lastResult;
-    } finally {
-      this.busy = false;
-    }
+    const ctx: ShareContext = this.context;
+    return await this.perform('exportArticle', async (): Promise<ShareResult> =>
+      await shareService.exportArticleHighlights(ctx.articleId, ctx.title, ctx.url, ctx.feedTitle, ability));
   }
 
-  /** 导出全部高亮（Markdown → 系统分享）。 */
   async exportAll(ability: common.UIAbilityContext): Promise<ShareResult> {
-    if (this.busy) {
-      return new ShareResult(false, 'exportAll', false, 'share_toast_busy');
-    }
-    this.busy = true;
-    try {
-      this.lastResult = await shareService.exportAllHighlights(ability);
-      return this.lastResult;
-    } finally {
-      this.busy = false;
-    }
+    return await this.perform('exportAll', async (): Promise<ShareResult> =>
+      await shareService.exportAllHighlights(ability));
   }
 
   /** 重新读取模板（设置页增删改后调用）。 */
   async reloadTemplates(): Promise<void> {
-    this.templates = await shareTemplates.list();
+    const request: number = ++this.templateGeneration;
+    const generation: number = this.generation;
+    const templates: ShareTemplate[] = await shareTemplates.list();
+    if (request === this.templateGeneration && generation === this.generation) {
+      this.templates = templates;
+    }
   }
 }
 

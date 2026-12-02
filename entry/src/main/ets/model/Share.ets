@@ -122,12 +122,15 @@ export class ShareResult {
   /** 目标拉起失败后是否已自动复制链接兜底。 */
   readonly fallbackCopied: boolean;
   readonly messageKey: string;
+  /** 操作所属面板已经关闭或被下一次分享替换，宿主必须忽略其反馈与副作用。 */
+  readonly superseded: boolean;
 
   constructor(ok: boolean, targetId: string = '', fallbackCopied: boolean = false,
-    messageKey: string = '') {
+    messageKey: string = '', superseded: boolean = false) {
     this.ok = ok;
     this.targetId = targetId;
     this.fallbackCopied = fallbackCopied;
     this.messageKey = messageKey;
+    this.superseded = superseded;
   }
 }

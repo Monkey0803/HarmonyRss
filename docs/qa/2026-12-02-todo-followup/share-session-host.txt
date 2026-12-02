@@ -1,0 +1,9 @@
+PASS target completion from a closed session cannot overwrite or unlock the new session
+PASS template completion from a closed session cannot overwrite or unlock the new session
+PASS articleExport completion from a closed session cannot overwrite or unlock the new session
+PASS allExport completion from a closed session cannot overwrite or unlock the new session
+PASS duplicate taps remain blocked; rejected OS action produces failure and releases busy
+PASS late article-context lookup cannot open the earlier article
+PASS close during template initialization does not reopen a panel
+PASS out-of-order template reload keeps the latest list
+Passed 8 share session scenarios
