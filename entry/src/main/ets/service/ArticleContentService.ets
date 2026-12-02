@@ -150,9 +150,14 @@ export class ArticleContentService {
   private inFlight: Map<string, Promise<string>> = new Map<string, Promise<string>>();
   /** 已核实不是旧版简介缓存的正文与 feed 正文；文章或任一内容改变时重新核实。 */
   private validatedReaderCache: WeakMap<Article, string[]> = new WeakMap<Article, string[]>();
+  private publishCacheState: (id: string, state: string) => void = () => {};
   private inline: ReaderInlineQueue = new ReaderInlineQueue(
     (article: Article, fragment: string, plain: string): void => this.persist(article, fragment, plain),
     readerImageCacheMarker, READER_MARKER_TEXT);
+
+  bindCacheStatePublisher(callback: (id: string, state: string) => void): void {
+    this.publishCacheState = callback;
+  }
 
   /**
    * 抓取正文页 HTML，带条件请求：带上 ETag / Last-Modified 时，页面没变服务端回 304，
@@ -435,6 +440,9 @@ export class ArticleContentService {
     article.plainText = text;
     try {
       articleRepository.setReaderHtml(article.id, fragment, text);
+      const state: string = fragment.startsWith(READER_MARKER) || fragment.startsWith(LEGACY_READER_MARKER)
+        ? 'full' : (fragment.startsWith(READER_MARKER_PARTIAL) ? 'partial' : 'text');
+      this.publishCacheState(article.id, state);
     } catch (err) {
       const error: BusinessError = err as BusinessError;
       hilog.warn(DOMAIN, TAG, 'persist reader html failed: %{public}d', error.code);

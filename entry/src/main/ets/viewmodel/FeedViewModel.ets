@@ -250,14 +250,16 @@ export class FeedViewModel {
           console.warn('remote reload failed: ' + err.message);
         });
       });
-    offlineDownloadService.bindStatePublisher((id: string, state: string) => {
+    const publishOfflineState = (id: string, state: string): void => {
       for (let i = 0; i < this.all.length; i += 1) {
         if (this.all[i].id === id) {
           this.all[i].offlineState = state;
           break;
         }
       }
-    });
+    };
+    offlineDownloadService.bindStatePublisher(publishOfflineState);
+    articleContentService.bindCacheStatePublisher(publishOfflineState);
     this.all = await articleRepository.loadForList();
     this.observedDataVersion = articleRepository.dataVersion();
     retentionService.configure(context, this.feeds);
