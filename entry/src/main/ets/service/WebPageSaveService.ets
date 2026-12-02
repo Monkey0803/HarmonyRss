@@ -44,7 +44,8 @@ export function webPageTitle(html: string): string {
       }
     }
     if (node.tag === 'title' && documentTitle.length === 0) {
-      documentTitle = decodeEntities(textContent(node)).trim();
+      // HtmlDom 将 title 作为 raw-text 存在 node.text，不生成文本子节点。
+      documentTitle = decodeEntities(node.text.length > 0 ? node.text : textContent(node)).trim();
     }
     for (let i = node.children.length - 1; i >= 0; i -= 1) {
       stack.push(node.children[i]);

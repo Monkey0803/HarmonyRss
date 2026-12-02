@@ -39,6 +39,13 @@ export default function webPageSaveTest() {
       expect(preview.readerHtml.indexOf('<script')).assertEqual(-1);
     });
 
+    it('uses_document_title_without_open_graph_metadata', 0, () => {
+      const html: string = '<!doctype html><html><head><title>Stand-alone &amp; readable</title></head>' +
+        '<body>' + BODY + '</body></html>';
+      expect(webPageTitle(html)).assertEqual('Stand-alone & readable');
+      expect(parseWebPagePreview('https://example.com/story', html).title).assertEqual('Stand-alone & readable');
+    });
+
     it('reuses_existing_article_and_preserves_saved_body', 0, async () => {
       const injected: common.UIAbilityContext | undefined = TestContext.value;
       const context: common.Context = injected !== undefined
