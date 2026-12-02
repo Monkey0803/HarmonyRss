@@ -6,7 +6,10 @@ import { describe, it, expect } from '@ohos/hypium';
 import { FeedGroup, FeedListItem, FeedSource } from '../../../main/ets/model/Feed';
 import {
   buildFeedRows,
+  feedGroupNames,
+  flattenFeedGroups,
   groupCount,
+  groupFeedSources,
   groupUnread,
   isLastFeedInGroup
 } from '../../../main/ets/viewmodel/FeedRowBuilder';
@@ -35,6 +38,36 @@ export default function feedRowBuilderTest() {
       expect(rows[3].isGroup).assertTrue();
       expect(rows[3].groupName).assertEqual('');
       expect(rows[4].feed.id).assertEqual('c');
+    });
+
+    it('groups_interleaved_feeds_without_replacing_objects', 0, () => {
+      const d: FeedSource = makeFeed('d', 'News', 0);
+      const e: FeedSource = makeFeed('e', 'Tech', 0);
+      const input: FeedSource[] = [c, a, d, b, e];
+      const names: string[] = feedGroupNames(input);
+      expect(names.length).assertEqual(2);
+      expect(names[0]).assertEqual('Tech');
+      expect(names[1]).assertEqual('News');
+
+      const grouped: FeedGroup[] = groupFeedSources(input);
+      expect(grouped.length).assertEqual(3);
+      expect(grouped[0].name).assertEqual('Tech');
+      expect(grouped[1].name).assertEqual('News');
+      expect(grouped[2].name).assertEqual('');
+      const ordered: FeedSource[] = flattenFeedGroups(grouped);
+      expect(ordered.length).assertEqual(input.length);
+      expect(ordered[0] === a).assertTrue();
+      expect(ordered[1] === b).assertTrue();
+      expect(ordered[2] === e).assertTrue();
+      expect(ordered[3] === d).assertTrue();
+      expect(ordered[4] === c).assertTrue();
+    });
+
+    it('keeps_empty_library_ungrouped_bucket', 0, () => {
+      const grouped: FeedGroup[] = groupFeedSources([]);
+      expect(grouped.length).assertEqual(1);
+      expect(grouped[0].name).assertEqual('');
+      expect(grouped[0].feeds.length).assertEqual(0);
     });
 
     it('collapses_group_to_header_only', 0, () => {

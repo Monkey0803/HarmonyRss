@@ -12,6 +12,56 @@ import { FeedGroup, FeedListItem, FeedSource } from '../model/Feed';
 /** 组头行用的占位订阅源（永不渲染）。 */
 const PLACEHOLDER_FEED: FeedSource = new FeedSource('', '', '', '');
 
+/** 已有分组名按首次出现顺序去重，不含未分组。 */
+export function feedGroupNames(feeds: FeedSource[]): string[] {
+  const names: string[] = [];
+  for (let i = 0; i < feeds.length; i += 1) {
+    const name: string = feeds[i].group;
+    if (name.length === 0 || names.indexOf(name) >= 0) {
+      continue;
+    }
+    names.push(name);
+  }
+  return names;
+}
+
+/** 有名分组按首次出现顺序排列，未分组始终垫底。 */
+export function groupFeedSources(feeds: FeedSource[]): FeedGroup[] {
+  const result: FeedGroup[] = [];
+  const names: string[] = feedGroupNames(feeds);
+  for (let i = 0; i < names.length; i += 1) {
+    const bucket: FeedSource[] = [];
+    for (let j = 0; j < feeds.length; j += 1) {
+      if (feeds[j].group === names[i]) {
+        bucket.push(feeds[j]);
+      }
+    }
+    result.push(new FeedGroup(names[i], bucket));
+  }
+  const rest: FeedSource[] = [];
+  for (let j = 0; j < feeds.length; j += 1) {
+    if (feeds[j].group.length === 0) {
+      rest.push(feeds[j]);
+    }
+  }
+  if (rest.length > 0 || result.length === 0) {
+    result.push(new FeedGroup('', rest));
+  }
+  return result;
+}
+
+/** 将连续分组展平，保留订阅源对象身份和组内相对顺序。 */
+export function flattenFeedGroups(groups: FeedGroup[]): FeedSource[] {
+  const ordered: FeedSource[] = [];
+  for (let i = 0; i < groups.length; i += 1) {
+    const bucket: FeedSource[] = groups[i].feeds;
+    for (let j = 0; j < bucket.length; j += 1) {
+      ordered.push(bucket[j]);
+    }
+  }
+  return ordered;
+}
+
 /** 把分组展平成列表行：每个分组先推组头，未折叠时再推组内订阅行。 */
 export function buildFeedRows(groups: FeedGroup[], collapsedGroups: string[]): FeedListItem[] {
   const rows: FeedListItem[] = [];

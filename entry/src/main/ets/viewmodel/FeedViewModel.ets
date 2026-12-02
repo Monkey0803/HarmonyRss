@@ -28,7 +28,7 @@ import { ArticleGroup } from './ArticleDataSource';
 import { buildArticleGroups } from './FeedGroupProjection';
 import { ArticleListState, updateArticleMembership } from './FeedListUpdate';
 import { passesArticleFilter, isArchivedArticle } from './FeedArticleFilter';
-import { buildFeedRows } from './FeedRowBuilder';
+import { buildFeedRows, feedGroupNames, flattenFeedGroups, groupFeedSources } from './FeedRowBuilder';
 import { articleContentService } from '../service/ArticleContentService';
 import { ParsedArticle, ParsedFeed } from '../service/RssParser';
 import { buildOpml, OpmlEntry } from '../service/OpmlCodec';
@@ -979,15 +979,7 @@ export class FeedViewModel {
    * 顺序即展示顺序，也是「整组拖动」的前提：一组必须是一段连续的区间。
    */
   private normalizeOrder(): void {
-    const groups: FeedGroup[] = this.grouped();
-    const ordered: FeedSource[] = [];
-    for (let i = 0; i < groups.length; i += 1) {
-      const bucket: FeedSource[] = groups[i].feeds;
-      for (let j = 0; j < bucket.length; j += 1) {
-        ordered.push(bucket[j]);
-      }
-    }
-    this.feeds = ordered;
+    this.feeds = flattenFeedGroups(this.grouped());
   }
 
   /** 当前分组顺序（含「未分组」）。 */
@@ -1096,40 +1088,12 @@ export class FeedViewModel {
 
   /** 已有分组名（按首次出现顺序去重，不含「未分组」）。 */
   groupNames(): string[] {
-    const names: string[] = [];
-    for (let i = 0; i < this.feeds.length; i += 1) {
-      const name: string = this.feeds[i].group;
-      if (name.length === 0 || names.indexOf(name) >= 0) {
-        continue;
-      }
-      names.push(name);
-    }
-    return names;
+    return feedGroupNames(this.feeds);
   }
 
   /** 按分组组织订阅源：有分组的按首次出现顺序在前，「未分组」始终垫底。 */
   grouped(): FeedGroup[] {
-    const result: FeedGroup[] = [];
-    const names: string[] = this.groupNames();
-    for (let i = 0; i < names.length; i += 1) {
-      const bucket: FeedSource[] = [];
-      for (let j = 0; j < this.feeds.length; j += 1) {
-        if (this.feeds[j].group === names[i]) {
-          bucket.push(this.feeds[j]);
-        }
-      }
-      result.push(new FeedGroup(names[i], bucket));
-    }
-    const rest: FeedSource[] = [];
-    for (let j = 0; j < this.feeds.length; j += 1) {
-      if (this.feeds[j].group.length === 0) {
-        rest.push(this.feeds[j]);
-      }
-    }
-    if (rest.length > 0 || result.length === 0) {
-      result.push(new FeedGroup('', rest));
-    }
-    return result;
+    return groupFeedSources(this.feeds);
   }
 
   /** 展平成列表行（分组头 + 该组订阅源），顺序即拖拽/展示顺序；折叠分组只保留组头。 */
