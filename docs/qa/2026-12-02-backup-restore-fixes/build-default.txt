@@ -1,0 +1,1002 @@
+> hvigor Finished :entry:clean... after 1 ms
+> hvigor Finished :entry:default@PreBuild... after 105 ms
+> hvigor Finished :entry:default@CreateModuleInfo... after 1 ms
+> hvigor Finished :entry:default@GenerateMetadata... after 3 ms
+> hvigor Finished :entry:default@ConfigureCmake... after 1 ms
+> hvigor Finished :entry:default@MergeProfile... after 26 ms
+> hvigor Finished :entry:default@CreateBuildProfile... after 1 ms
+> hvigor Finished :entry:default@PreCheckSyscap... after 1 ms
+> hvigor Finished :entry:default@GeneratePkgContextInfo... after 9 ms
+> hvigor Finished :entry:default@GeneratePkgSdkInfo... after 1 ms
+> hvigor Finished :entry:default@ProcessIntegratedHsp... after 1 ms
+> hvigor Finished :entry:default@BuildNativeWithCmake... after 1 ms
+> hvigor Finished :entry:default@MakePackInfo... after 2 ms
+> hvigor Finished :entry:default@SyscapTransform... after 1 ms
+> hvigor Finished :entry:default@ProcessProfile... after 75 ms
+> hvigor Finished :entry:default@ProcessRouterMap... after 1 ms
+> hvigor Finished :entry:default@ProcessShareConfig... after 1 ms
+> hvigor Finished :entry:default@ProcessStartupConfig... after 1 ms
+> hvigor Finished :entry:default@BuildNativeWithNinja... after 1 ms
+> hvigor Finished :entry:default@ProcessResource... after 2 ms
+> hvigor Finished :entry:default@GenerateLoaderJson... after 5 ms
+> hvigor Finished :entry:default@ProcessLibs... after 2 ms
+> hvigor Finished :entry:default@CompileResource... after 293 ms
+> hvigor Finished :entry:default@DoNativeStrip... after 1 ms
+> hvigor Finished :entry:default@BuildJS... after 1 ms
+> hvigor Finished :entry:default@CacheNativeLibs... after 5 ms
+> hvigor WARN: WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/oh_modules/@monkey0803/toast-kit/src/main/ets/ToastTypes.d.ets:2:1
+ Switching off type checks with in-place comments is not allowed (arkts-strict-typing-required)
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/oh_modules/@monkey0803/toast-kit/src/main/ets/Toast.d.ets:2:1
+ Switching off type checks with in-place comments is not allowed (arkts-strict-typing-required)
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/oh_modules/@monkey0803/toast-kit/src/main/ets/ToastController.d.ets:2:1
+ Switching off type checks with in-place comments is not allowed (arkts-strict-typing-required)
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/oh_modules/@monkey0803/toast-kit/Index.d.ets:2:1
+ Switching off type checks with in-place comments is not allowed (arkts-strict-typing-required)
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/oh_modules/@monkey0803/keyboard-kit/src/main/ets/Keyboard.d.ets:2:1
+ Switching off type checks with in-place comments is not allowed (arkts-strict-typing-required)
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/oh_modules/@monkey0803/keyboard-kit/Index.d.ets:2:1
+ Switching off type checks with in-place comments is not allowed (arkts-strict-typing-required)
+
+WARN: ArkTS:WARN: For details about ArkTS syntax errors, see FAQs
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleDatabase.ets:201:11
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:521:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:521:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:522:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:522:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:523:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:523:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:524:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:524:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:525:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:525:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:526:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:526:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:528:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:528:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:529:27
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:529:40
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:530:25
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:530:38
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:531:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:531:34
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:532:26
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:532:37
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:533:24
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:533:35
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:534:27
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:534:40
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:535:32
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:535:45
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:536:30
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TagStore.ets:536:41
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/DedupeService.ets:253:55
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/DedupeService.ets:256:15
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/DedupeService.ets:259:36
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/DedupeService.ets:259:49
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/DedupeService.ets:262:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleBackupRepository.ets:122:49
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleBackupRepository.ets:124:15
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleBackupRepository.ets:128:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleBackupRepository.ets:129:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleBackupRepository.ets:130:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleBackupRepository.ets:131:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleBackupRepository.ets:132:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleBackupRepository.ets:133:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleBackupRepository.ets:134:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleBackupRepository.ets:136:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleDedupeStore.ets:119:49
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleDedupeStore.ets:122:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleDedupeStore.ets:122:36
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleDedupeStore.ets:122:49
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleDedupeStore.ets:124:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleDedupeStore.ets:129:49
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleDedupeStore.ets:132:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleDedupeStore.ets:134:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleDedupeStore.ets:202:57
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleDedupeStore.ets:207:20
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleDedupeStore.ets:209:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleDedupeStore.ets:209:34
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleDedupeStore.ets:212:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:275:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:276:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:277:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:278:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:279:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:280:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:282:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:284:27
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:285:25
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:286:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:287:26
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:288:24
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:289:25
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:291:27
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:292:32
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:293:30
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:296:31
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:298:30
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:299:37
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:300:46
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:301:32
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:803:51
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:805:19
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:806:33
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:806:46
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:812:16
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:812:29
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:813:16
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:813:29
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:814:16
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:814:29
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:815:16
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:815:29
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:816:16
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:816:27
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ArticleRepository.ets:819:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/skills/xiaohuihu-rss-reader/scripts/RssReaderSkill.ets:10:11
+ The 'scriptManager' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/skills/xiaohuihu-rss-reader/scripts/RssReaderSkill.ets:10:25
+ The 'completeArkTSScriptInApp' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/skills/xiaohuihu-rss-reader/scripts/RssReaderSkill.ets:10:25
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/skills/xiaohuihu-rss-reader/scripts/RssReaderSkill.ets:10:55
+ The 'context' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/skills/xiaohuihu-rss-reader/scripts/RssReaderSkill.ets:10:69
+ The 'requestCode' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/SettingsStore.ets:595:46
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:145:14
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:145:25
+ The 'Material' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:145:34
+ The 'empty' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:184:44
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:184:55
+ The 'MaterialLevel' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:184:69
+ The 'SMOOTH' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:195:19
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:195:30
+ The 'MaterialLevel' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:195:44
+ The 'EXQUISITE' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:198:19
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:198:30
+ The 'MaterialLevel' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:198:44
+ The 'GENTLE' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:201:19
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:201:30
+ The 'MaterialLevel' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:201:44
+ The 'SMOOTH' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:216:18
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:216:29
+ The 'ImmersiveMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:217:16
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:217:27
+ The 'ImmersiveStyle' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:217:42
+ The 'THICK' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:231:18
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:231:29
+ The 'ImmersiveMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:232:16
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:232:27
+ The 'ImmersiveStyle' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:232:42
+ The 'THIN' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:253:20
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:253:31
+ The 'ImmersiveMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:255:15
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:255:26
+ The 'ImmersiveStyle' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:255:41
+ The 'THIN' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:256:15
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:256:26
+ The 'ImmersiveStyle' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:256:41
+ The 'ULTRA_THIN' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:280:12
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:280:23
+ The 'Material' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:280:32
+ The 'empty' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:287:15
+ The 'systemMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:297:13
+ The 'systemMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:314:14
+ The 'systemMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MaterialController.ets:323:15
+ The 'systemMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/AntiPeep.ets:46:21
+ To use this API, you need to apply for the permissions: ohos.permission.DLP_GET_HIDE_STATUS
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/AntiPeep.ets:60:21
+ To use this API, you need to apply for the permissions: ohos.permission.DLP_GET_HIDE_STATUS
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/AntiPeep.ets:97:19
+ To use this API, you need to apply for the permissions: ohos.permission.DLP_GET_HIDE_STATUS
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/AntiPeep.ets:101:22
+ The system capacity of this api 'dlpAntiPeep' is not supported on all devices
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/AntiPeep.ets:101:34
+ The system capacity of this api 'getDlpAntiPeepInfo' is not supported on all devices
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/AntiPeep.ets:101:34
+ To use this API, you need to apply for the permissions: ohos.permission.DLP_GET_HIDE_STATUS
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/AntiPeep.ets:101:59
+ The system capacity of this api 'dlpAntiPeep' is not supported on all devices
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/AntiPeep.ets:101:71
+ The system capacity of this api 'DlpAntiPeepStatus' is not supported on all devices
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/AntiPeep.ets:101:89
+ The system capacity of this api 'HIDE' is not supported on all devices
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/AntiPeep.ets:121:13
+ The system capacity of this api 'dlpAntiPeep' is not supported on all devices
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/AntiPeep.ets:121:25
+ The system capacity of this api 'requestAntiPeepOptions' is not supported on all devices
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/AntiPeep.ets:121:25
+ To use this API, you need to apply for the permissions: ohos.permission.DLP_GET_HIDE_STATUS
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/AntiPeep.ets:134:32
+ To use this API, you need to apply for the permissions: ohos.permission.DLP_GET_HIDE_STATUS
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/AntiPeep.ets:150:19
+ To use this API, you need to apply for the permissions: ohos.permission.DLP_GET_HIDE_STATUS
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/AntiPeep.ets:164:33
+ The system capacity of this api 'dlpAntiPeep' is not supported on all devices
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/AntiPeep.ets:164:45
+ The system capacity of this api 'DlpAntiPeepStatus' is not supported on all devices
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/AntiPeep.ets:164:63
+ The system capacity of this api 'HIDE' is not supported on all devices
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/NotificationPublisher.ets:74:33
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/NotificationPublisher.ets:82:33
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:47:32
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:47:45
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:48:30
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:48:43
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:50:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:50:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:51:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:51:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:52:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:52:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:53:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:53:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:54:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:54:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:55:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:55:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:57:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:57:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:59:27
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:59:40
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:60:25
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:60:38
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:61:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:61:34
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:62:26
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:62:37
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:63:24
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:63:35
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:64:25
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleSampleStore.ets:64:36
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleStore.ets:472:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleStore.ets:472:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleStore.ets:473:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleStore.ets:473:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleStore.ets:474:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleStore.ets:474:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleStore.ets:475:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleStore.ets:475:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleStore.ets:476:22
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleStore.ets:476:35
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleStore.ets:477:22
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleStore.ets:477:35
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleStore.ets:479:22
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleStore.ets:479:35
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleStore.ets:480:22
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleStore.ets:480:35
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleStore.ets:482:22
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleStore.ets:482:35
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleStore.ets:483:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleStore.ets:483:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleStore.ets:484:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RuleStore.ets:484:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RemoteOutboxStore.ets:128:13
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RemoteOutboxStore.ets:139:11
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RemoteOutboxStore.ets:151:49
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RemoteOutboxStore.ets:154:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RemoteOutboxStore.ets:155:20
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/RemoteOutboxStore.ets:158:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/remote/RemoteCredentials.ets:56:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/sync/SyncStore.ets:54:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/sync/SyncStore.ets:54:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/sync/SyncStore.ets:55:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/sync/SyncStore.ets:55:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/sync/SyncStore.ets:56:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/sync/SyncStore.ets:56:19
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/sync/SyncStore.ets:57:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/sync/SyncStore.ets:57:19
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/sync/SyncStore.ets:58:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/sync/SyncStore.ets:58:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/sync/SyncStore.ets:59:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/sync/SyncStore.ets:59:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/SmartFolderStore.ets:320:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/SmartFolderStore.ets:320:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/SmartFolderStore.ets:321:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/SmartFolderStore.ets:321:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/SmartFolderStore.ets:322:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/SmartFolderStore.ets:322:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/SmartFolderStore.ets:323:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/SmartFolderStore.ets:323:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/SmartFolderStore.ets:324:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/SmartFolderStore.ets:324:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/SmartFolderStore.ets:325:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/SmartFolderStore.ets:325:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/sync/MockSyncBackend.ets:79:46
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/sync/CloudStore.ets:113:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/sync/CloudStore.ets:114:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/sync/CloudStore.ets:115:15
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/sync/CloudStore.ets:116:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/sync/CloudStore.ets:117:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/sync/CloudStore.ets:118:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/SyncService.ets:168:46
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/SyncService.ets:173:46
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/SyncService.ets:183:46
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/SyncService.ets:226:13
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/SyncService.ets:285:46
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/SyncService.ets:563:13
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/model/UiMetrics.ets:16:52
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/model/UiMetrics.ets:17:55
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/model/UiMetrics.ets:18:39
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/model/UiMetrics.ets:21:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/model/UiMetrics.ets:22:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/model/UiMetrics.ets:23:36
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/entryability/EntryAbility.ets:123:18
+ This API is unavailable to phone, tablet.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/form/RssLiveFormAbility.ets:7:13
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ReaderImageSave.ets:74:40
+ To use this API, you need to apply for the permissions: ohos.permission.WRITE_IMAGEVIDEO
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/common/components/AppMenuRow.ets:13:40
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/common/components/AppMenuRow.ets:14:37
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/common/components/AppMenuRow.ets:15:41
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/common/components/AppMenuRow.ets:17:19
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/common/components/AppMenuRow.ets:18:47
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/TranslateSecretStore.ets:61:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/views/TagPickerSheet.ets:88:40
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/views/TagPickerSheet.ets:89:36
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MediaPlayerService.ets:79:12
+ The system capacity of this api 'media' is not supported on all devices
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MediaPlayerService.ets:82:12
+ The system capacity of this api 'media' is not supported on all devices
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MediaPlayerService.ets:85:12
+ The system capacity of this api 'media' is not supported on all devices
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MediaPlayerService.ets:88:12
+ The system capacity of this api 'media' is not supported on all devices
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MediaPlayerService.ets:91:12
+ The system capacity of this api 'media' is not supported on all devices
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MediaPlayerService.ets:93:10
+ The system capacity of this api 'media' is not supported on all devices
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MediaPlayerService.ets:371:44
+ The system capacity of this api 'media' is not supported on all devices
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/MediaPlayerService.ets:483:26
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/views/FilterCapsule.ets:142:6
+ The 'systemMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/views/settings/ThemeColorSheet.ets:168:13
+ The 'HdsColorPicker' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/DiscoverDeletedStorage.ets:38:54
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/DiscoverDeletedStorage.ets:46:56
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/DiscoverDeletedStorage.ets:47:16
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/DiscoverDeletedStorage.ets:52:18
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/views/HomeTabView.ets:291:37
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/views/HomeTabView.ets:292:36
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/views/HomeTabView.ets:293:37
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/views/HomeTabView.ets:294:38
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/views/LibraryTiles.ets:27:66
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/service/ClipboardService.ets:21:55
+ To use this API, you need to apply for the permissions: ohos.permission.READ_PASTEBOARD [since 12]
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/pages/Index.ets:246:5
+ 'AlertDialog' has been deprecated.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/pages/Index.ets:246:17
+ 'show' has been deprecated.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/pages/Index.ets:832:43
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/pages/Index.ets:833:36
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/pages/Index.ets:834:48
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/form/RssLiveCardPage.ets:29:7
+ 'animateTo' has been deprecated.
+
+WARN:  ArkTS:WARN Property 'sourceMapsPath' not found in '@monkey0803/keyboard-kit'.
+WARN:  ArkTS:WARN Property 'sourceMapsPath' not found in '@monkey0803/toast-kit'.
+
+> hvigor Finished :entry:default@CompileArkTS... after 11 s 935 ms
+> hvigor Finished :entry:default@GeneratePkgModuleJson... after 3 ms
+> hvigor Finished :entry:default@ProcessCompiledResources... after 1 ms
+> hvigor Finished :entry:default@PackageHap... after 618 ms
+> hvigor Finished :entry:default@PackingCheck... after 4 ms
+> hvigor Finished :entry:default@SignHap... after 1 s 311 ms
+> hvigor Finished :entry:default@CollectDebugSymbol... after 1 ms
+> hvigor Finished :entry:assembleHap... after 1 ms
+> hvigor BUILD SUCCESSFUL in 16 s 61 ms
+
+34 tasks in total: 34 executed, 0 up-to-date

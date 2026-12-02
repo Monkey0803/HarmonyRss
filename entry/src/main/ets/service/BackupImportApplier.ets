@@ -7,6 +7,7 @@ import { FeedSource } from '../model/Feed';
 import { ShareTemplate } from '../model/Share';
 import { articleDatabase, articleRepository, highlightStore, BackupMergeCount } from './ArticleServices';
 import { feedStore, mergeFeedsForBackup } from './FeedStore';
+import { remapBackupFeedReferences } from './BackupFeedMapping';
 import { TagMergeResult, tagStore } from './TagStore';
 import { smartFolderStore } from './SmartFolderStore';
 import { ruleStore } from './RuleStore';
@@ -52,10 +53,12 @@ export class BackupImportApplier {
 
     // 2) 文章：按 id 合并，状态取并集；feed 不在集合里的条目由 Store 计为 skipped。
     try {
+      remapBackupFeedReferences(doc, mergedFeeds);
       const counts: BackupMergeCount = await articleRepository.mergeArticlesForBackup(doc.articles, validFeedIds);
       summary.articlesAdded = counts.added;
       summary.articlesUpdated = counts.updated;
       summary.skipped += counts.skipped;
+      summary.failed += counts.failed;
     } catch (err) {
       logFailure('applyArticles', err as Object);
       summary.failed += 1;

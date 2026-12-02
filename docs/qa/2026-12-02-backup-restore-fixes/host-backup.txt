@@ -1,0 +1,8 @@
+PASS equivalent feed aliases restore articles and rule references to the retained local feed
+PASS missing feeds remain skipped while standalone saved pages restore
+PASS failed SQL batch rolls back, reports failure through applier, and later batches continue
+PASS unavailable article store reports all records as failed
+PASS export parse merge preserves forever and supported retention values with dirty fallback
+Backup regressions: 5 passed, 0 failed
+(node:64171) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

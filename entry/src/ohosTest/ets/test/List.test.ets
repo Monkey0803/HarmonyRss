@@ -35,6 +35,7 @@ import offlineSelectionTest from './OfflineSelection.test';
 import offlineLimitTest from './OfflineLimit.test';
 import backupCodecTest from './BackupCodec.test';
 import backupMergeTest from './BackupMerge.test';
+import backupRestoreTest from './BackupRestore.test';
 import tagStoreTest from './TagStore.test';
 import smartFolderTest from './SmartFolder.test';
 import searchPerfTest from './SearchPerf.test';
@@ -116,6 +117,7 @@ export default function testsuite() {
   offlineLimitTest();
   backupCodecTest();
   backupMergeTest();
+  backupRestoreTest();
   tagStoreTest();
   smartFolderTest();
   searchPerfTest();

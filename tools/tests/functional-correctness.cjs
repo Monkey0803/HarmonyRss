@@ -348,9 +348,10 @@ function translated(text, lang = 'zh') {
     const shareModel = load('model/Share');
     let applied = 0;
     const { BackupImportApplier } = load('service/BackupImportApplier', {
+      './BackupFeedMapping': { remapBackupFeedReferences() {} },
       '@kit.PerformanceAnalysisKit': { hilog: silent }, '../model/Backup': backup,
       '../model/Share': shareModel, './ArticleServices': { articleDatabase: { whenReady: async () => {}, getStore: () => store },
-        articleRepository: { mergeArticlesForBackup: async () => ({ added: 2, updated: 1, skipped: 0 }) },
+        articleRepository: { mergeArticlesForBackup: async () => ({ added: 2, updated: 1, skipped: 0, failed: 0 }) },
         highlightStore: { mergeHighlightsForBackup: async () => 1 } },
       './FeedStore': { feedStore: { load: async () => [], save() {} }, mergeFeedsForBackup: () => [] },
       './TagStore': { tagStore: { mergeForBackup: async () => ({ added: 1, mapping: new Map([['tag', 'local-tag']]) }),

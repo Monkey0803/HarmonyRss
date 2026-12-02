@@ -1,0 +1,20 @@
+{
+  "baseline": "de9a9c99dfcfadd15c0b156eead1fb17febe7d5e",
+  "snapshot": "/tmp/harmonyrss-backup-restore-20261202/project",
+  "device": "Codex_Rss_Acceptance (127.0.0.1:5555), HarmonyOS 7.0.0 API26, 7.0.0.107",
+  "sources": {
+    "entry/src/main/ets/service/BackupImportApplier.ets": "90c9833038b1f67f8e5354c31edcb352581b344e91e292a9bfa542b137ab78be",
+    "entry/src/main/ets/service/ArticleBackupRepository.ets": "01f403da6403e9330e864c5350b12697b6846afcf523806fd53254e433113615",
+    "entry/src/main/ets/service/BackupCodec.ets": "9a4eb8f5f9822054aaee2d4d70f77b4f7a064100e61eba12d434b04bb02c5d39",
+    "entry/src/main/ets/service/BackupFeedMapping.ets": "d11e9d8420bc66cf7fe8a0bcaeb962a44c7caaff16a8a9ebe044ad1fd7ed200d",
+    "entry/src/ohosTest/ets/test/BackupRestore.test.ets": "0c2e8d286f8db6459335aeb8fbc7f505bfa1197e43fad2e79dcdce87e7e223bd",
+    "tools/tests/backup-restore.cjs": "ca203a9c456f433b3a1f07d86f1dfd7d4d3f8f4c6bf1a9b8e64f7bd2f36324e0",
+    "tools/tests/functional-correctness.cjs": "fe2b55c9e5a397f599400e5413582fa0a17e4d114e2642d6ee3efe5de892c08a",
+    "entry/src/main/ets/service/ArticleSchema.ets": "55270759a3ed2145194bfe5baed8ff5cd1b47c43697bc43f1d1e6a36dd433451",
+    "entry/src/ohosTest/ets/test/List.test.ets": "b51497824f82a027ac0929198526380895738152bc7e698494d77537b3045fea"
+  },
+  "artifacts": {
+    "default": "6ec2289ce74f9828a77a458806044856dee4a79f51a81c4572cc61d982437db3",
+    "ohosTest": "95991e2cb09c2cc0a66548cf1734f4f307d05a295e1d0d4129f5fcc0528c5ae1"
+  }
+}

@@ -1,0 +1,1 @@
+[{"filePath":"/private/tmp/harmonyrss-backup-restore-20261202/project/entry/src/main/ets/views/ResponsiveContent.ets","messages":[{"line":17,"column":15,"severity":"warn","message":"Preferentially use the @Builder method instead of custom components.","rule":"@performance/avoid-overusing-custom-component-check"}]}]

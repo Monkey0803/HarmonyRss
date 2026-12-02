@@ -501,6 +501,8 @@ export class BackupMergeCount {
   added: number;
   updated: number;
   skipped: number;
+  /** Number of records in rolled-back batches or an unavailable store. */
+  failed: number = 0;
 
   constructor(added: number = 0, updated: number = 0, skipped: number = 0) {
     this.added = added;

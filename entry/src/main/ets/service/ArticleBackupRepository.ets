@@ -46,7 +46,11 @@ export class ArticleBackupRepository {
     validFeedIds: string[]): Promise<BackupMergeCount> {
     const counts: BackupMergeCount = new BackupMergeCount();
     const store: relationalStore.RdbStore | undefined = this.store;
-    if (store === undefined || records.length === 0) {
+    if (records.length === 0) {
+      return counts;
+    }
+    if (store === undefined) {
+      counts.failed = records.length;
       return counts;
     }
     const allowed: Set<string> = new Set<string>();
@@ -101,6 +105,7 @@ export class ArticleBackupRepository {
         counts.updated += batchUpdated;
         counts.skipped += batchSkipped;
       } catch (err) {
+        counts.failed += end - start;
         const message: string = err instanceof Error ? err.message : 'unknown error';
         hilog.error(DOMAIN, TAG, 'mergeArticlesForBackup batch failed: %{public}s', message);
       }

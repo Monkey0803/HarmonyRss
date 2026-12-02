@@ -206,7 +206,8 @@ function parseFeeds(items: BackupFeedRaw[] | undefined): BackupFeed[] {
       }
       result.push(new BackupFeed(url, textOf(item.title), textOf(item.siteUrl), textOf(item.group),
         booleanOf(item.enabled, true), nonNegativeInt(item.fetchIntervalMinutes),
-        textOr(item.fullTextMode, FullTextMode.GLOBAL), nonNegativeInt(item.retentionDays),
+        textOr(item.fullTextMode, FullTextMode.GLOBAL),
+        numberOf(item.retentionDays) === -1 ? -1 : nonNegativeInt(item.retentionDays),
         textOr(item.notify, TriState.GLOBAL), textOr(item.markReadOnScroll, TriState.GLOBAL)));
     } catch (err) {
       // 单条脏数据不影响整份备份：跳过即可，由导入统计兜底。

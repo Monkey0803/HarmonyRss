@@ -1,0 +1,30 @@
+PASS outbox ack preserves modifications made while network request is pending
+PASS slow backend response cannot acknowledge a newer action
+PASS page 20 with continuation is incomplete; exact end is complete
+PASS repeated continuation stops safely without claiming a complete list
+PASS partial lists preserve absent local states and apply known positive states
+PASS pending protection includes entries after the first 2000
+PASS final SQL guard protects an entire duplicate group
+PASS old article translation resolves last without replacing the current article
+PASS language changes ignore old success and old error
+PASS closing selection invalidates an in-flight result and opening an article clears selection
+PASS translation cache key separates changed source including text beyond translation limit
+PASS truncated cache hits retain the warning and avoid another network call
+PASS summary becoming full text regenerates translation
+PASS DND queue excludes read hidden deleted duplicate and disabled-feed articles
+PASS DND enabled while queue is loading retains notifications without publishing
+PASS notification failures and concurrently queued items remain for a later flush
+PASS new local operation arriving during group expansion is protected by final SQL
+PASS batch import requires explicit selection for multiple feeds and retries only failures
+PASS batch parsing results after closing a panel cannot mutate its rows
+PASS offline stop finishes current article and retry resumes only remaining entries
+PASS offline failures are isolated and retry does not redownload successful articles
+PASS offline network and Wi-Fi gates explain why automatic work is paused
+PASS discover health restores checked time and failure reason without network requests
+PASS backup result includes additions from relationships folders rules and templates
+PASS backup import counts all sections and isolates a failed section
+PASS complex article preserves code tables lazy images while stripping scripts and large navigation
+PASS empty unextractable page has no fabricated readable content
+Passed 27 production-service regression scenarios.
+(node:64182) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
