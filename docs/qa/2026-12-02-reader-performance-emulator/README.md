@@ -15,4 +15,12 @@ SmartPerf PSS 单位按 KiB 换算为 MiB。90 个 1 秒样本的 PSS 最小 282
 
 ## 未覆盖与后续条件
 
-未确认本文有真实图片在 Reader 中成功加载；未隔离冷缓存、网络波动和图片解码成本。后续选择可稳定显示多张真实图片的文章，记录冷/热缓存条件、图片请求和渲染证据，并在能输出有效 FPS 的环境重测滚动。模拟器样本不能代替真机 GPU/内存验收。
+ScienceDaily 本文没有确认图片加载；未隔离其冷缓存、网络波动和图片解码成本。模拟器样本不能代替真机 GPU/内存验收。
+
+## NASA 真实图片与应用级冷/热 Reader 缓存
+
+同一独立模拟器从内置目录订阅 NASA，打开“What’s Up: December 2026 Skywatching Tips from NASA”。Reader 中的 Europa Clipper 与地球插图可见，菜单显示“正文和图片可离线阅读”。在该模拟器清除这篇的离线副本，菜单变为“下载此文章供离线阅读”；强制停止并重新启动应用后再次打开，图片可见且菜单回到“正文和图片可离线阅读”。随后再次强制停止并重开缓存版本，图片仍可见。[冷 Reader 截图](nasa-reader-cold.jpeg)、[热 Reader 截图](nasa-reader-warm.jpeg)。
+
+两次均在应用启动后以 `SP_daemon -N 25 -PKG com.xiaohuihu.rss -r -t` 采样，期间进入同一篇文章并等待图片显示。[冷 Reader 原始 CSV](nasa-reader-cold-25s.csv)、[热 Reader 原始 CSV](nasa-reader-warm-25s.csv)。冷 Reader 的 PSS 首值/峰值/末值为 229.6/281.2/275.0 MiB；热 Reader 为 226.8/285.2/284.8 MiB。两轮采样不是并行对照，进程后台工作、系统缓存和网络状态均未严格隔离；不能把峰值差解释为缓存带来的性能收益。
+
+“冷”仅表示本篇应用 Reader 副本已清除且进程重启。没有清理操作系统 HTTP/图片缓存，也没有记录图片请求命中率；本轮证据只支持可见图片与应用 Reader 状态一致。整机断网图片可用性及有效 FPS 仍待补测。
