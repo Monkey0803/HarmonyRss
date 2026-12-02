@@ -47,9 +47,22 @@ export function isValidAiEndpoint(value: string): boolean {
   return /^https:\/\/[^\s/@?#]+(?:\/[^\s?#]*)?(?:\?[^\s#]*)?$/.test(endpoint);
 }
 
-export function aiCacheKey(articleId: string, target: string, endpoint: string, model: string): string {
-  // v2 让旧版按网页碎片生成的译文不再命中，保留旧记录直至自然过期或用户清空。
-  return JSON.stringify(['v2', articleId, target, aiEndpointOf(endpoint), aiModelOf(model)]);
+/** 双 32 位指纹加长度；读取缓存时仍逐段校验原文，碰撞不会复用错误译文。 */
+export function translationTextFingerprint(text: string): string {
+  let first: number = 2166136261;
+  let second: number = 5381;
+  for (let i = 0; i < text.length; i += 1) {
+    const code: number = text.charCodeAt(i);
+    first = Math.imul(first ^ code, 16777619) >>> 0;
+    second = (Math.imul(second, 33) ^ code) >>> 0;
+  }
+  return text.length.toString() + ':' + first.toString(16) + ':' + second.toString(16);
+}
+
+export function aiCacheKey(articleId: string, target: string, endpoint: string, model: string,
+  sourceText: string = ''): string {
+  return JSON.stringify(['v3', articleId, target, aiEndpointOf(endpoint), aiModelOf(model),
+    translationTextFingerprint(sourceText)]);
 }
 
 export function buildAiTranslationRequest(texts: string[], target: string, model: string): string {

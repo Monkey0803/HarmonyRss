@@ -10,6 +10,38 @@ import { remoteAccountStore } from '../RemoteAccountStore';
 import { RemoteBackend, RemotePushResult, RemoteSession, RemoteStateChange } from './RemoteBackend';
 import { decideState } from './RemoteSyncPlan';
 
+/** 完整性独立于已收集的正向状态；截断不能解释为不存在。 */
+export class RemoteIdSnapshot {
+  readonly ids: Set<string>;
+  readonly complete: boolean;
+  constructor(ids: Set<string> = new Set<string>(), complete: boolean = false) {
+    this.ids = ids;
+    this.complete = complete;
+  }
+}
+
+export async function collectRemoteIds(fetcher: (continuation: string) => Promise<RemoteIdPage>):
+  Promise<RemoteIdSnapshot> {
+  const ids: Set<string> = new Set<string>();
+  const visited: Set<string> = new Set<string>();
+  let continuation: string = '';
+  for (let pages = 0; pages < RemoteSyncConstants.MAX_ID_PAGES; pages += 1) {
+    visited.add(continuation);
+    const page: RemoteIdPage = await fetcher(continuation);
+    for (let i = 0; i < page.ids.length; i += 1) {
+      ids.add(page.ids[i]);
+    }
+    if (page.continuation.length === 0) {
+      return new RemoteIdSnapshot(ids, true);
+    }
+    if (visited.has(page.continuation)) {
+      break;
+    }
+    continuation = page.continuation;
+  }
+  return new RemoteIdSnapshot(ids, false);
+}
+
 export class RemoteStateTransfer {
   private codeOfObject(err: Object): RemoteErrorCode {
     return err instanceof RemoteError ? err.code : RemoteErrorCode.SERVER;
@@ -29,7 +61,7 @@ export class RemoteStateTransfer {
       remoteIds.set(mappings[i].articleId, mappings[i].remoteId);
     }
     const changes: RemoteStateChange[] = [];
-    const localIds: string[] = [];
+    const sent: OutboxItem[] = [];
     for (let i = 0; i < pending.length; i += 1) {
       const item: OutboxItem = pending[i];
       const remoteId: string | undefined = remoteIds.get(item.articleId);
@@ -39,13 +71,13 @@ export class RemoteStateTransfer {
       changes.push(new RemoteStateChange(remoteId,
         item.setRead ? item.readValue : undefined,
         item.setStarred ? item.starredValue : undefined));
-      localIds.push(item.articleId);
+      sent.push(item);
     }
     if (changes.length === 0) {
       // 没有任何可回写的映射 / 变更：直接清掉，避免队列永久积压。
-      const orphans: string[] = [];
+      const orphans: OutboxItem[] = [];
       for (let i = 0; i < pending.length; i += 1) {
-        orphans.push(pending[i].articleId);
+        orphans.push(pending[i]);
       }
       await remoteAccountStore.ackItems(orphans);
       return;
@@ -60,17 +92,18 @@ export class RemoteStateTransfer {
     const failedText: string = pushResult.errors.length > 0
       ? pushResult.errors[0]
       : RemoteErrorCode.SERVER.toString();
-    const acked: string[] = [];
+    const acked: OutboxItem[] = [];
     const attempted: Set<string> = new Set<string>();
     for (let i = 0; i < changes.length; i += 1) {
       const remoteId: string = changes[i].remoteId;
-      const localId: string = localIds[i];
+      const item: OutboxItem = sent[i];
+      const localId: string = item.articleId;
       attempted.add(localId);
       if (applied.has(remoteId) && !failed.has(remoteId)) {
-        acked.push(localId);
+        acked.push(item);
         result.statesPushed += 1;
       } else {
-        await remoteAccountStore.failItem(localId, failedText);
+        await remoteAccountStore.failItem(item, failedText);
       }
     }
     if (acked.length > 0) {
@@ -78,10 +111,10 @@ export class RemoteStateTransfer {
     }
     // 没有远端映射 / 没有任何变更的条目：清掉，避免永久重试。
     if (attempted.size < pending.length) {
-      const orphans: string[] = [];
+      const orphans: OutboxItem[] = [];
       for (let i = 0; i < pending.length; i += 1) {
         if (!attempted.has(pending[i].articleId) && !remoteIds.has(pending[i].articleId)) {
-          orphans.push(pending[i].articleId);
+          orphans.push(pending[i]);
         }
       }
       await remoteAccountStore.ackItems(orphans);
@@ -91,12 +124,10 @@ export class RemoteStateTransfer {
   /** 拉回远端已读 / 收藏：只更新状态列，不覆盖正文 / 进度 / 标签。 */
   async pullStates(account: RemoteAccount, backend: RemoteBackend,
     session: RemoteSession, result: SyncResult): Promise<void> {
-    let unreadOk: boolean = true;
-    let starredOk: boolean = true;
-    let unread: Set<string> = new Set<string>();
-    let starred: Set<string> = new Set<string>();
+    let unread: RemoteIdSnapshot = new RemoteIdSnapshot();
+    let starred: RemoteIdSnapshot = new RemoteIdSnapshot();
     try {
-      unread = await this.collectIds((continuation: string): Promise<RemoteIdPage> => {
+      unread = await collectRemoteIds((continuation: string): Promise<RemoteIdPage> => {
         return backend.fetchUnreadIds(account.baseUrl, session, continuation);
       });
     } catch (err) {
@@ -104,12 +135,11 @@ export class RemoteStateTransfer {
       if (code === RemoteErrorCode.AUTH) {
         throw new RemoteError(code, 'auth expired during pull');
       }
-      unreadOk = false;
-      unread = new Set<string>();
+
       result.errors.push(code.toString());
     }
     try {
-      starred = await this.collectIds((continuation: string): Promise<RemoteIdPage> => {
+      starred = await collectRemoteIds((continuation: string): Promise<RemoteIdPage> => {
         return backend.fetchStarredIds(account.baseUrl, session, continuation);
       });
     } catch (err) {
@@ -117,19 +147,16 @@ export class RemoteStateTransfer {
       if (code === RemoteErrorCode.AUTH) {
         throw new RemoteError(code, 'auth expired during pull');
       }
-      starredOk = false;
-      starred = new Set<string>();
+
       result.errors.push(code.toString());
     }
     const mappings: RemoteMapping[] = await remoteAccountStore.allMappings();
     if (mappings.length === 0) {
       return;
     }
-    const pendingIds: Set<string> = new Set<string>();
-    const pending: OutboxItem[] =
-      await remoteAccountStore.pendingItems(RemoteSyncConstants.MAX_ARTICLES_PER_SYNC);
-    for (let i = 0; i < pending.length; i += 1) {
-      pendingIds.add(pending[i].articleId);
+    const pendingIds: Set<string> = remoteAccountStore.pendingArticleIds();
+    if (!unread.complete || !starred.complete) {
+      result.errors.push('incomplete_state_snapshot');
     }
     const ids: string[] = [];
     for (let i = 0; i < mappings.length; i += 1) {
@@ -153,8 +180,8 @@ export class RemoteStateTransfer {
       if (local === undefined) {
         continue;
       }
-      const remoteRead: boolean = unreadOk ? !unread.has(mapping.remoteId) : local.read;
-      const remoteStarred: boolean = starredOk ? starred.has(mapping.remoteId) : local.starred;
+      const remoteRead: boolean = unread.ids.has(mapping.remoteId) ? false : (unread.complete ? true : local.read);
+      const remoteStarred: boolean = starred.ids.has(mapping.remoteId) ? true : (starred.complete ? false : local.starred);
       const decision = decideState(local.read, local.starred, remoteRead, remoteStarred,
         pendingIds.has(mapping.articleId));
       if (decision.read !== local.read) {
@@ -176,37 +203,18 @@ export class RemoteStateTransfer {
     }
     // 回写作用到整组：先解析主条 / 重复项再批量落库，保证组内状态一致（FR-006）。
     if (readTargets.length > 0) {
-      await dedupeService.applyRead(readTargets, true);
+      await dedupeService.applyRead(readTargets, true, true);
     }
     if (unreadTargets.length > 0) {
-      await dedupeService.applyRead(unreadTargets, false);
+      await dedupeService.applyRead(unreadTargets, false, true);
     }
     if (starredTargets.length > 0) {
-      await dedupeService.applyStarred(starredTargets, true);
+      await dedupeService.applyStarred(starredTargets, true, true);
     }
     if (unstarredTargets.length > 0) {
-      await dedupeService.applyStarred(unstarredTargets, false);
+      await dedupeService.applyStarred(unstarredTargets, false, true);
     }
     result.statesPulled = pulled;
-  }
-
-  /** 分页收集 id（最多 MAX_ID_PAGES 页）。 */
-  private async collectIds(fetcher: (continuation: string) => Promise<RemoteIdPage>): Promise<Set<string>> {
-    const ids: Set<string> = new Set<string>();
-    let continuation: string = '';
-    let pages: number = 0;
-    while (pages < RemoteSyncConstants.MAX_ID_PAGES) {
-      const page: RemoteIdPage = await fetcher(continuation);
-      pages += 1;
-      for (let i = 0; i < page.ids.length; i += 1) {
-        ids.add(page.ids[i]);
-      }
-      if (page.continuation.length === 0) {
-        break;
-      }
-      continuation = page.continuation;
-    }
-    return ids;
   }
 
 }

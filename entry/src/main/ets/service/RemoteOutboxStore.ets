@@ -9,14 +9,6 @@ import { articleDatabase } from './ArticleServices';
 const DOMAIN: number = 0x0000;
 const TAG: string = 'RemoteAccountStore';
 
-function placeholders(count: number): string {
-  const parts: string[] = [];
-  for (let i = 0; i < count; i += 1) {
-    parts.push('?');
-  }
-  return parts.join(',');
-}
-
 export class RemoteOutboxStore {
   protected db(): relationalStore.RdbStore | undefined {
     return articleDatabase.getStore();
@@ -48,7 +40,7 @@ export class RemoteOutboxStore {
         item.setStarred = true;
         item.starredValue = starred;
       }
-      item.updatedAt = Date.now();
+      item.updatedAt = Math.max(Date.now(), item.updatedAt + 1);
       item.retries = 0;
       item.lastError = '';
       store.executeSync('INSERT OR REPLACE INTO ' + ArticleDbConstants.TABLE_SYNC_OUTBOX +
@@ -125,35 +117,47 @@ export class RemoteOutboxStore {
     return result;
   }
 
-  /** 确认已回写：从队列删除。 */
-  async ackItems(articleIds: string[]): Promise<void> {
-    const store: relationalStore.RdbStore | undefined = this.db();
-    if (store === undefined || articleIds.length === 0) {
-      return;
-    }
-    try {
-      store.executeSync('DELETE FROM ' + ArticleDbConstants.TABLE_SYNC_OUTBOX +
-        ' WHERE article_id IN (' + placeholders(articleIds.length) + ')', articleIds);
-    } catch (err) {
-      const error: BusinessError = err as BusinessError;
-      hilog.warn(DOMAIN, TAG, 'ackItems failed: %{public}d', error.code);
-    }
-  }
-
-  /** 回写失败：累加重试次数与最近错误。 */
-  async failItem(articleId: string, error: string): Promise<void> {
+  /** 只确认发送快照；请求期间再次入队的同篇操作必须留下。 */
+  async ackItems(items: OutboxItem[]): Promise<void> {
     const store: relationalStore.RdbStore | undefined = this.db();
     if (store === undefined) {
       return;
     }
-    try {
-      store.executeSync('UPDATE ' + ArticleDbConstants.TABLE_SYNC_OUTBOX +
-        ' SET retries = retries + 1, last_error = ? WHERE article_id = ?',
-        [error, articleId]);
-    } catch (err) {
-      const errorObj: BusinessError = err as BusinessError;
-      hilog.warn(DOMAIN, TAG, 'failItem failed: %{public}d', errorObj.code);
+    for (let i = 0; i < items.length; i += 1) {
+      const item: OutboxItem = items[i];
+      store.executeSync('DELETE FROM ' + ArticleDbConstants.TABLE_SYNC_OUTBOX +
+        ' WHERE article_id = ? AND updated_at = ?', [item.articleId, item.updatedAt]);
     }
+  }
+
+  /** 失败回执同样只作用于发送版本，不能污染新的操作。 */
+  async failItem(item: OutboxItem, error: string): Promise<void> {
+    const store: relationalStore.RdbStore | undefined = this.db();
+    if (store === undefined) {
+      return;
+    }
+    store.executeSync('UPDATE ' + ArticleDbConstants.TABLE_SYNC_OUTBOX +
+      ' SET retries = retries + 1, last_error = ? WHERE article_id = ? AND updated_at = ?',
+      [error, item.articleId, item.updatedAt]);
+  }
+
+  /** 保护集合不受发送批次上限影响；查询失败上抛，禁止按空集合覆盖本地。 */
+  pendingArticleIds(): Set<string> {
+    const store: relationalStore.RdbStore | undefined = this.db();
+    if (store === undefined) {
+      throw new Error('outbox unavailable');
+    }
+    const ids: Set<string> = new Set<string>();
+    const rs: relationalStore.ResultSet = store.querySqlSync(
+      'SELECT article_id FROM ' + ArticleDbConstants.TABLE_SYNC_OUTBOX);
+    try {
+      while (rs.goToNextRow()) {
+        ids.add(rs.getString(0));
+      }
+    } finally {
+      rs.close();
+    }
+    return ids;
   }
 
   /** 待同步条数。 */

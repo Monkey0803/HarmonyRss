@@ -12,14 +12,18 @@ import { ArticleDatabase } from './ArticleDatabase';
 import { DOMAIN, TAG } from './ArticleSchema';
 
 export class ArticleSearchStore extends ArticleDatabase {
+  private rebuildingFts: boolean = false;
+  private rebuildingCjk: boolean = false;
+  private ftsGeneration: number = 0;
+  private cjkGeneration: number = 0;
   /** 检索索引是否可用。 */
   isFtsReady(): boolean {
-    return this.ftsReady;
+    return this.ftsReady && !this.rebuildingFts;
   }
 
   /** 中文索引是否可用（false = 中文检索降级为 LIKE）。 */
   isCjkIndexReady(): boolean {
-    return this.cjkReady;
+    return this.cjkReady && !this.rebuildingCjk;
   }
 
   /** 诊断快照：索引就绪状态 / 条数 / 最近一次检索路径与耗时。 */
@@ -28,7 +32,7 @@ export class ArticleSearchStore extends ArticleDatabase {
     this.cjkIndexedCount = await this.cjkCount();
     hilog.info(DOMAIN, TAG, 'CJKIDX diagnostics ready=%{public}d/%{public}d main=%{public}d cjk=%{public}d',
       this.ftsReady ? 1 : 0, this.cjkReady ? 1 : 0, mainIndexed, this.cjkIndexedCount);
-    return new SearchDiagnostics(this.ftsReady, this.cjkReady, this.cjkFtsCapable,
+    return new SearchDiagnostics(this.isFtsReady(), this.isCjkIndexReady(), this.cjkFtsCapable,
       mainIndexed, this.cjkIndexedCount, this.lastSearchPath, this.lastSearchMillis);
   }
 
@@ -128,11 +132,15 @@ export class ArticleSearchStore extends ArticleDatabase {
     }
     const started: number = Date.now();
     if (hasCjk(query)) {
-      if (this.cjkReady) {
+      if (this.isCjkIndexReady()) {
         try {
+          const generation: number = this.cjkGeneration;
           const plan: CjkQueryPlan = compile(query);
           if (plan.used) {
             const page: SearchPage = await this.searchCjk(store, query, plan, offset, limit);
+            if (generation !== this.cjkGeneration || !this.isCjkIndexReady()) {
+              return this.finishSearch(await this.searchLike(store, query, offset, limit), SearchConstants.PATH_LIKE, started);
+            }
             return this.finishSearch(page, SearchConstants.PATH_CJK, started);
           }
         } catch (err) {
@@ -145,11 +153,15 @@ export class ArticleSearchStore extends ArticleDatabase {
       const fallback: SearchPage = await this.searchLike(store, query, offset, limit);
       return this.finishSearch(fallback, SearchConstants.PATH_LIKE, started);
     }
-    if (this.ftsReady) {
+    if (this.isFtsReady()) {
       try {
+        const generation: number = this.ftsGeneration;
         const expression: string = this.ftsExpression(query);
         if (expression.length > 0) {
           const page: SearchPage = await this.searchFts(store, query, expression, offset, limit);
+          if (generation !== this.ftsGeneration || !this.isFtsReady()) {
+            return this.finishSearch(await this.searchLike(store, query, offset, limit), SearchConstants.PATH_LIKE, started);
+          }
           return this.finishSearch(page, SearchConstants.PATH_FTS, started);
         }
       } catch (err) {
@@ -382,12 +394,15 @@ export class ArticleSearchStore extends ArticleDatabase {
    */
   async rebuildSearchIndex(onProgress: (done: number, total: number) => void): Promise<void> {
     const store: relationalStore.RdbStore | undefined = this.store;
-    if (store === undefined) {
+    if (store === undefined || this.rebuildingFts) {
       return;
     }
+    this.rebuildingFts = true;
+    this.ftsGeneration += 1;
     if (!this.ftsReady) {
       await this.createFts();
       if (!this.ftsReady) {
+        this.rebuildingFts = false;
         onProgress(0, 0);
         return;
       }
@@ -423,7 +438,7 @@ export class ArticleSearchStore extends ArticleDatabase {
         store.beginTransaction();
         try {
           for (let i = 0; i < rows.length; i += 1) {
-            this.ftsInsert(rows[i][0], rows[i][1], rows[i][2], rows[i][3], rows[i][4]);
+            this.ftsInsert(rows[i][0], rows[i][1], rows[i][2], rows[i][3], rows[i][4], true);
           }
           store.commit();
         } catch (inner) {
@@ -436,24 +451,30 @@ export class ArticleSearchStore extends ArticleDatabase {
       }
     } catch (err) {
       const error: BusinessError = err as BusinessError;
+      this.ftsReady = false;
       hilog.error(DOMAIN, TAG, 'rebuild index failed: %{public}d %{public}s',
         error.code, error.message);
+    } finally {
+      this.rebuildingFts = false;
     }
   }
 
   /**
    * 全量重建中文索引：分批（每批 REBUILD_BATCH 条）+ 每批一个事务，回调进度；不阻塞阅读。
    * 中断（应用被杀）后下次启动会重新构建：先清空再写，保证不产生重复行 / 半截数据被当成完整索引。
-   * 失败时保留已写入的部分并刷新条数（诊断可见），检索仍可用（未命中走 LIKE 复核兜底）。
+   * 重建期间与失败后使用 LIKE 检索完整文章表，避免半成品索引漏掉结果。
    */
   async rebuildCjkIndex(onProgress: (done: number, total: number) => void): Promise<void> {
     const store: relationalStore.RdbStore | undefined = this.store;
-    if (store === undefined) {
+    if (store === undefined || this.rebuildingCjk) {
       return;
     }
+    this.rebuildingCjk = true;
+    this.cjkGeneration += 1;
     if (!this.cjkReady) {
       this.createCjk();
       if (!this.cjkReady) {
+        this.rebuildingCjk = false;
         onProgress(0, 0);
         return;
       }
@@ -492,7 +513,7 @@ export class ArticleSearchStore extends ArticleDatabase {
         store.beginTransaction();
         try {
           for (let i = 0; i < rows.length; i += 1) {
-            this.cjkInsert(rows[i][0], rows[i][1], rows[i][2], this.plainOf(rows[i][3], rows[i][4]));
+            this.cjkInsert(rows[i][0], rows[i][1], rows[i][2], this.plainOf(rows[i][3], rows[i][4]), true);
           }
           store.commit();
         } catch (inner) {
@@ -507,10 +528,13 @@ export class ArticleSearchStore extends ArticleDatabase {
       hilog.info(DOMAIN, TAG, 'CJKIDX cjk rebuilt rows=%{public}d', this.cjkIndexedCount);
     } catch (err) {
       const error: BusinessError = err as BusinessError;
-      // 重建失败保留旧状态（已写入的部分仍可用），只记日志 + 刷新条数。
+      // 部分索引不能作为完整搜索范围；失败后降级 LIKE，后续可重新建索引。
       this.cjkIndexedCount = await this.cjkCount();
+      this.cjkReady = false;
       hilog.error(DOMAIN, TAG, 'CJKIDX rebuild cjk index failed: %{public}d %{public}s',
         error.code, error.message);
+    } finally {
+      this.rebuildingCjk = false;
     }
   }
 
@@ -526,7 +550,7 @@ export class ArticleSearchStore extends ArticleDatabase {
   }
 
   protected ftsInsert(articleId: string, title: string, summary: string,
-    plainText: string, author: string): void {
+    plainText: string, author: string, strict: boolean = false): void {
     try {
       const store: relationalStore.RdbStore | undefined = this.store;
       if (store === undefined || !this.ftsReady) {
@@ -538,6 +562,9 @@ export class ArticleSearchStore extends ArticleDatabase {
     } catch (err) {
       const error: BusinessError = err as BusinessError;
       hilog.warn(DOMAIN, TAG, 'fts insert failed: %{public}d %{public}s', error.code, error.message);
+      if (strict) {
+        throw error as Error;
+      }
     }
   }
 
@@ -575,7 +602,8 @@ export class ArticleSearchStore extends ArticleDatabase {
    * 纯英文文章也写一行（grams 为空）：这样索引行数恒等于文章数，
    * 「条数不一致 = 重建被打断」的判断才成立，否则每次启动都会误判为需要重建。
    */
-  protected cjkInsert(articleId: string, title: string, summary: string, plainText: string): void {
+  protected cjkInsert(articleId: string, title: string, summary: string, plainText: string,
+    strict: boolean = false): void {
     const store: relationalStore.RdbStore | undefined = this.store;
     if (store === undefined || !this.cjkReady) {
       return;
@@ -588,6 +616,9 @@ export class ArticleSearchStore extends ArticleDatabase {
       const error: BusinessError = err as BusinessError;
       hilog.warn(DOMAIN, TAG, 'CJKIDX cjk insert failed: %{public}d %{public}s',
         error.code, error.message);
+      if (strict) {
+        throw error as Error;
+      }
     }
   }
 

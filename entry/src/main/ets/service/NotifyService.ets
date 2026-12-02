@@ -57,6 +57,7 @@ export class NotifyService {
   /** 偏好库懒打开：后台任务可能没走设置页初始化，这里保证第一次发布前可用。 */
   private storeReady: Promise<void> = Promise.resolve();
   private storeOpened: boolean = false;
+  private flushingQueue: boolean = false;
 
   /** 是否已获得通知授权。 */
   isEnabled(): boolean {
@@ -240,9 +241,10 @@ export class NotifyService {
    * 点击打开队列里的第一篇文章。
    */
   async flushQueueIfDue(context: common.Context): Promise<void> {
-    if (!this.isEnabled()) {
+    if (!this.isEnabled() || this.flushingQueue) {
       return;
     }
+    this.flushingQueue = true;
     try {
       await this.ensureStore(context);
       const policy: NotifyPolicy = notifyStore.loadPolicy();
@@ -254,26 +256,48 @@ export class NotifyService {
       if (queue.length === 0) {
         return;
       }
+      const articles: Article[] = [];
+      for (let i = 0; i < queue.length; i += 1) {
+        const article: Article | undefined = await articleRepository.loadById(queue[i].articleId);
+        if (article !== undefined) {
+          articles.push(article);
+        }
+      }
+      const feeds: FeedSource[] = await feedStore.load(context, false);
+      const currentPolicy: NotifyPolicy = notifyStore.loadPolicy();
+      if (inDnd(currentPolicy, minutesOfDay(Date.now())) || !this.isEnabled()) {
+        return;
+      }
+      const eligible: Article[] = filterArticles(articles, feeds, currentPolicy);
+      if (eligible.length === 0) {
+        this.removeQueueSnapshot(queue);
+        return;
+      }
       const title: string = context.resourceManager.getStringSync(
-        $r('app.string.notify_dnd_flush_title').id, queue.length);
-      let text: string = '';
-      const first: Article | undefined = await articleRepository.loadById(queue[0].articleId);
-      if (first !== undefined) {
-        text = first.title;
-      }
-      if (text.length === 0) {
-        text = context.resourceManager.getStringSync(
-          $r('app.string.notify_aggregate_more').id, queue.length);
-      }
+        $r('app.string.notify_dnd_flush_title').id, eligible.length);
+      const first: Article = eligible[0];
+      const text: string = first.title.length > 0 ? first.title : context.resourceManager.getStringSync(
+        $r('app.string.notify_aggregate_more').id, eligible.length);
       const ok: boolean = await this.publishNotification(context,
-        stableNotificationId('queue:' + localDateKey(now)), '',
-        title, text, queue[0].articleId, false);
+        stableNotificationId('queue:' + localDateKey(now)), '', title, text, first.id, false);
       if (ok) {
-        notifyStore.saveQueue([]);
+        this.removeQueueSnapshot(queue);
       }
     } catch (err) {
       hilog.error(DOMAIN, TAG, 'flushQueueIfDue failed: %{public}s', describeError(err));
+    } finally {
+      this.flushingQueue = false;
     }
+  }
+
+  /** 发布期间新入队的通知继续保留。 */
+  private removeQueueSnapshot(sent: NotifyQueueItem[]): void {
+    const versions: Map<string, number> = new Map<string, number>();
+    for (let i = 0; i < sent.length; i += 1) {
+      versions.set(sent[i].articleId, sent[i].at);
+    }
+    notifyStore.saveQueue(notifyStore.loadQueue().filter((item: NotifyQueueItem): boolean =>
+      versions.get(item.articleId) !== item.at));
   }
 
   /**

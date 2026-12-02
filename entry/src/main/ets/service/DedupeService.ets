@@ -215,13 +215,13 @@ export class DedupeService {
   }
 
   /** 已读：展开到整组后批量落库；返回实际更新的条数（失败返回 0）。 */
-  async applyRead(ids: string[], value: boolean): Promise<number> {
-    return await this.applyFlag(COL_IS_READ, ids, value);
+  async applyRead(ids: string[], value: boolean, protectPending: boolean = false): Promise<number> {
+    return await this.applyFlag(COL_IS_READ, ids, value, protectPending);
   }
 
   /** 收藏：展开到整组后批量落库。 */
-  async applyStarred(ids: string[], value: boolean): Promise<number> {
-    return await this.applyFlag(COL_IS_STARRED, ids, value);
+  async applyStarred(ids: string[], value: boolean, protectPending: boolean = false): Promise<number> {
+    return await this.applyFlag(COL_IS_STARRED, ids, value, protectPending);
   }
 
   /** 隐藏：展开到整组后批量落库（主条隐藏 → 整组不进主列表）。 */
@@ -264,7 +264,7 @@ export class DedupeService {
   }
 
   /** 组内批量改一个布尔列（列名只来自本文件的常量，参数一律走绑定）。 */
-  private async applyFlag(column: string, ids: string[], value: boolean): Promise<number> {
+  private async applyFlag(column: string, ids: string[], value: boolean, protectPending: boolean = false): Promise<number> {
     if (ids.length === 0) {
       return 0;
     }
@@ -281,8 +281,13 @@ export class DedupeService {
       for (let i = 0; i < expanded.length; i += 1) {
         args.push(expanded[i]);
       }
+      // 最后一次 await 后在同条 SQL 中检查整组发件箱，保护拉取期间的新操作。
+      const guard: string = protectPending ?
+        " AND NOT EXISTS (SELECT 1 FROM sync_outbox o JOIN articles member ON member.id = o.article_id" +
+        " WHERE COALESCE(NULLIF(member.canonical_id, ''), member.id) =" +
+        " COALESCE(NULLIF(articles.canonical_id, ''), articles.id))" : '';
       store.executeSync('UPDATE ' + TABLE_ARTICLES + ' SET ' + column +
-        ' = ? WHERE ' + COL_ID + ' IN (' + placeholders(expanded.length) + ')', args);
+        ' = ? WHERE ' + COL_ID + ' IN (' + placeholders(expanded.length) + ')' + guard, args);
       return expanded.length;
     } catch (err) {
       const error: Error = err as Error;

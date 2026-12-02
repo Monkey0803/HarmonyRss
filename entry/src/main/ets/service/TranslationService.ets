@@ -91,21 +91,23 @@ export class TranslationService {
     }
     const endpoint: string = aiEndpointOf(appSettings.translateAiEndpoint);
     const model: string = aiModelOf(appSettings.translateAiModel);
-    const cacheKey: string = aiCacheKey(articleId, target, endpoint, model);
+    const paragraphs: string[] = splitParagraphs(raw);
+    if (paragraphs.length === 0) {
+      throw new TranslationError(TranslationErrorCode.EMPTY, 'no translatable paragraph');
+    }
+    const truncated: boolean = paragraphs.join('').replace(/\s+/g, '').length < raw.replace(/\s+/g, '').length;
+    const cacheKey: string = aiCacheKey(articleId, target, endpoint, model, raw);
     await translationStore.open(context);
     if (!force) {
       const cached = await translationStore.getAi(cacheKey);
       if (cached !== undefined) {
         const parsed: TranslationParagraph[] = this.decodePayload(cached.payload);
-        if (parsed.length > 0) {
+        if (parsed.length === paragraphs.length && parsed.every((item: TranslationParagraph, index: number): boolean =>
+          item.original === paragraphs[index] && item.translated.trim().length > 0)) {
           return new TranslationResult(parsed, cached.sourceLang, cached.targetLang,
-            cached.provider, true, false);
+            cached.provider, true, truncated);
         }
       }
-    }
-    const paragraphs: string[] = splitParagraphs(raw);
-    if (paragraphs.length === 0) {
-      throw new TranslationError(TranslationErrorCode.EMPTY, 'no translatable paragraph');
     }
     const translated: string[] = await this.translateParagraphs(paragraphs, target, endpoint, model);
     const resultParagraphs: TranslationParagraph[] = [];
@@ -113,7 +115,6 @@ export class TranslationService {
       const value: string = i < translated.length ? translated[i] : '';
       resultParagraphs.push(new TranslationParagraph(paragraphs[i], value));
     }
-    const truncated: boolean = paragraphs.join('').replace(/\s+/g, '').length < raw.replace(/\s+/g, '').length;
     translationStore.putAi(cacheKey, articleId, source, target, this.encodePayload(resultParagraphs));
     return new TranslationResult(resultParagraphs, source, target, 'ai', false, truncated);
   }

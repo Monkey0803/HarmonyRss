@@ -12,7 +12,7 @@ import {
   TranslationParagraph,
   TranslationResult
 } from '../model/Translation';
-import { translationService } from '../service/TranslationService';
+import { TranslationService, translationService } from '../service/TranslationService';
 import { splitParagraphs } from '../service/TranslationPolicy';
 
 /** 面板状态。 */
@@ -49,14 +49,22 @@ export class TranslationViewModel {
   private sourceText: string = '';
   private context: common.Context | undefined = undefined;
 
+  private generation: number = 0;
+  private service: TranslationService;
+
+  constructor(service: TranslationService = translationService) {
+    this.service = service;
+  }
+
   /** 打开某篇文章的翻译面板；有缓存先展示，否则直接翻译。 */
   async openArticle(context: common.Context, articleId: string, text: string): Promise<void> {
+    this.clearSelection();
     this.context = context;
     this.articleId = articleId;
     this.sourceText = text;
     this.paragraphs = [];
     this.sourceLang = '';
-    this.targetLang = translationService.targetLanguage();
+    this.targetLang = this.service.targetLanguage();
     this.provider = '';
     this.fromCache = false;
     this.truncated = false;
@@ -77,6 +85,7 @@ export class TranslationViewModel {
 
   /** 翻译选中文本（不写文章缓存）。 */
   async translateSelection(context: common.Context, text: string): Promise<void> {
+    this.clearSelection();
     this.context = context;
     // 选段翻译独立展示：清掉上一篇的整篇结果，避免面板里出现无关段落。
     this.paragraphs = [];
@@ -100,6 +109,7 @@ export class TranslationViewModel {
     }
     if (this.selectionOriginal.length > 0) {
       await this.runSelection();
+      return;
     }
     if (this.articleId.length > 0) {
       this.status = STATUS_LOADING;
@@ -113,14 +123,24 @@ export class TranslationViewModel {
     if (context === undefined || this.selectionOriginal.length === 0) {
       return;
     }
+    const generation: number = ++this.generation;
+    const target: string = this.service.targetLanguage();
+    const original: string = this.selectionOriginal;
+    this.targetLang = target;
     this.selectionTranslated = '';
     this.selectionError = '';
     this.selectionStatus = STATUS_LOADING;
     try {
-      const translated: string = await translationService.translateSelection(context, this.selectionOriginal);
+      const translated: string = await this.service.translateSelection(context, original);
+      if (generation !== this.generation || target !== this.service.targetLanguage()) {
+        return;
+      }
       this.selectionTranslated = translated;
       this.selectionStatus = STATUS_READY;
     } catch (err) {
+      if (generation !== this.generation || target !== this.service.targetLanguage()) {
+        return;
+      }
       this.selectionError = this.codeOf(err);
       this.selectionStatus = STATUS_ERROR;
     }
@@ -128,6 +148,7 @@ export class TranslationViewModel {
 
   /** 清空选中文本结果。 */
   clearSelection(): void {
+    this.generation += 1;
     this.selectionOriginal = '';
     this.selectionTranslated = '';
     this.selectionError = '';
@@ -137,6 +158,9 @@ export class TranslationViewModel {
   /** 关闭面板：保留文章结果（下次打开命中缓存），清掉选段结果。 */
   close(): void {
     this.clearSelection();
+    if (this.status === STATUS_LOADING) {
+      this.status = STATUS_IDLE;
+    }
     this.onlyTranslation = false;
   }
 
@@ -147,9 +171,15 @@ export class TranslationViewModel {
       this.errorCode = TranslationErrorCode.NETWORK;
       return;
     }
+    const generation: number = ++this.generation;
+    const target: string = this.service.targetLanguage();
+    this.targetLang = target;
     try {
-      const result: TranslationResult = await translationService.translateArticle(
+      const result: TranslationResult = await this.service.translateArticle(
         context, this.articleId, this.sourceText, force);
+      if (generation !== this.generation || target !== this.service.targetLanguage()) {
+        return;
+      }
       this.paragraphs = result.paragraphs;
       this.sourceLang = result.sourceLang;
       this.targetLang = result.targetLang;
@@ -159,6 +189,9 @@ export class TranslationViewModel {
       this.status = STATUS_READY;
       this.errorCode = '';
     } catch (err) {
+      if (generation !== this.generation || target !== this.service.targetLanguage()) {
+        return;
+      }
       this.errorCode = this.codeOf(err);
       this.status = STATUS_ERROR;
     }

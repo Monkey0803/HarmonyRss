@@ -84,8 +84,10 @@ import backupFilesTest from './BackupFiles.test';
 import dateUtilTest from './DateUtil.test';
 import feedAvatarTest from './FeedAvatar.test';
 import widgetFormStoreTest from './WidgetFormStore.test';
+import functionalCorrectnessTest from './FunctionalCorrectness.test';
 
 export default function testsuite() {
+  functionalCorrectnessTest();
   htmlDomTest();
   htmlSanitizerTest();
   readabilityTest();

@@ -164,7 +164,7 @@ export default function translationPolicyTest() {
         aiCacheKey('article', 'zh', 'https://a.example/v1/chat/completions', 'model-b')).assertFalse();
       expect(aiCacheKey('article', 'zh', 'https://a.example/v1/chat/completions', 'model-a') ===
         aiCacheKey('article', 'zh', 'https://b.example/v1/chat/completions', 'model-a')).assertFalse();
-      expect(aiCacheKey('article', 'zh', '', '').startsWith('["v2",')).assertTrue();
+      expect(aiCacheKey('article', 'zh', '', '').startsWith('["v3",')).assertTrue();
     });
 
     it('ai_request_numbers_each_batch', 0, () => {
