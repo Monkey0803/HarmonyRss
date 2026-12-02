@@ -4543,6 +4543,10 @@
       "value": "オフライン保存に失敗しました"
     },
     {
+      "name": "offline_single_limit",
+      "value": "200 MB のキャッシュ上限です。オフラインのコピーを削除して再試行してください。"
+    },
+    {
       "name": "offline_full",
       "value": "Available offline with images"
     },

@@ -4543,6 +4543,10 @@
       "value": "Offline-Download fehlgeschlagen"
     },
     {
+      "name": "offline_single_limit",
+      "value": "200-MB-Cachelimit erreicht. Offline-Kopien löschen und erneut versuchen."
+    },
+    {
       "name": "offline_full",
       "value": "Available offline with images"
     },

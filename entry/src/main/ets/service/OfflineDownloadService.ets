@@ -88,6 +88,7 @@ export class OfflineDownloadService {
 
   /** 用户指定单篇下载；已读、稍后读网页和未选中的源均可使用。 */
   async prepareArticle(id: string, fullTextMode: string, retry: boolean = false): Promise<string> {
+    this.atLimit = false;
     await articleDatabase.whenReady();
     const previous: string = await articleRepository.offlineState(id);
     if (previous === 'full' && !retry) {
@@ -97,7 +98,6 @@ export class OfflineDownloadService {
       return previous;
     }
     this.bytes = await articleRepository.offlineCacheBytes();
-    this.atLimit = false;
     if (this.bytes >= this.maxBytes) {
       this.atLimit = true;
       return previous;

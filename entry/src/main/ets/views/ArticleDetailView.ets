@@ -34,6 +34,7 @@ import { GroupSource } from '../model/Dedupe';
 import { feedViewModel } from '../viewmodel/FeedViewModel';
 import { safeArea } from '../service/SafeAreaController';
 import { NetworkStatus } from '../service/NetworkStatus';
+import { offlineDownloadService } from '../service/OfflineDownloadService';
 import { MaterialController } from '../service/MaterialController';
 import { CommonConstants } from '../common/constants/CommonConstants';
 import { articleActions } from '../service/ArticleActions';
@@ -1655,7 +1656,9 @@ export struct ArticleDetailView {
     } finally {
       this.offlineBusy = false;
     }
-    if (state === 'full') {
+    if (offlineDownloadService.atLimit) {
+      Toast.show($r('app.string.offline_single_limit'));
+    } else if (state === 'full') {
       Toast.show($r('app.string.offline_full'));
     } else if (state === 'text' || state === 'partial') {
       Toast.show($r('app.string.offline_partial'));

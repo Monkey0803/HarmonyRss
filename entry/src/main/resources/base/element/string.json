@@ -4543,6 +4543,10 @@
       "value": "Offline download failed"
     },
     {
+      "name": "offline_single_limit",
+      "value": "200 MB cache limit reached. Clear offline copies and try again."
+    },
+    {
       "name": "offline_full",
       "value": "Available offline with images"
     },

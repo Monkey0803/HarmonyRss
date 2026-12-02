@@ -4543,6 +4543,10 @@
       "value": "離線下載失敗"
     },
     {
+      "name": "offline_single_limit",
+      "value": "已達到 200 MB 快取上限，清理離線副本後重試"
+    },
+    {
       "name": "offline_full",
       "value": "正文和图片可离线阅读"
     },

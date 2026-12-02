@@ -4543,6 +4543,10 @@
       "value": "Échec du téléchargement hors ligne"
     },
     {
+      "name": "offline_single_limit",
+      "value": "Limite de cache de 200 Mo atteinte. Supprimez des copies hors ligne, puis réessayez."
+    },
+    {
       "name": "offline_full",
       "value": "Available offline with images"
     },

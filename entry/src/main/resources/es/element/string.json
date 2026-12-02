@@ -4543,6 +4543,10 @@
       "value": "Error al descargar sin conexión"
     },
     {
+      "name": "offline_single_limit",
+      "value": "Límite de caché de 200 MB alcanzado. Borra copias sin conexión y vuelve a intentarlo."
+    },
+    {
       "name": "offline_full",
       "value": "Available offline with images"
     },

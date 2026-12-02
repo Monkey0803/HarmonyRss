@@ -4543,6 +4543,10 @@
       "value": "离线下载失败"
     },
     {
+      "name": "offline_single_limit",
+      "value": "已达到 200 MB 缓存上限，清理离线副本后重试"
+    },
+    {
       "name": "offline_full",
       "value": "正文和图片可离线阅读"
     },
