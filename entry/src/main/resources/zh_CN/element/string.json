@@ -4699,6 +4699,14 @@
     { "name": "discover_refresh", "value": "刷新目录" },
     { "name": "discover_refreshing", "value": "刷新中…" },
     { "name": "discover_refresh_failed", "value": "刷新失败，继续显示已有目录。" },
+    { "name": "discover_hide", "value": "从发现中隐藏" },
+    { "name": "discover_hide_title", "value": "隐藏这个源？" },
+    { "name": "discover_hide_message", "value": "从发现页隐藏“%1$s”？订阅和本地文章会保留，可在本页底部恢复隐藏的源。" },
+    { "name": "discover_hide_failed", "value": "隐藏记录保存失败。" },
+    { "name": "discover_hide_success", "value": "已从发现页隐藏" },
+    { "name": "discover_restore_hidden", "value": "恢复隐藏的源" },
+    { "name": "discover_restore_success", "value": "已恢复隐藏的源" },
+    { "name": "discover_restore_failed", "value": "恢复隐藏的源失败。" },
     {
       "name": "discover_source_more",
       "value": "%1$s，更多操作"

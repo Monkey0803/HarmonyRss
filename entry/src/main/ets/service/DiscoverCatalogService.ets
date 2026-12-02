@@ -70,6 +70,7 @@ export class DiscoverCatalogService {
   @Trace removing: boolean = false;
   @Trace refreshing: boolean = false;
   @Trace refreshFailed: boolean = false;
+  @Trace hiddenCount: number = 0;
   @Trace updatedAt: number = 0;
   @Trace revision: number = 0;
   private store: preferences.Preferences | undefined = undefined;
@@ -82,6 +83,7 @@ export class DiscoverCatalogService {
     try {
       const keys: string[] = await storage.read();
       this.deletedKeys = keys;
+      this.hiddenCount = keys.length;
       this.deletedStorage = storage;
       DiscoverService.setDeletedSources(keys);
       this.ready = true;
@@ -94,7 +96,7 @@ export class DiscoverCatalogService {
     }
   }
 
-  /** 保存成功才发布过滤结果；调用方随后执行现有订阅删除逻辑。 */
+  /** 保存成功才隐藏目录项；不修改订阅和本地文章。 */
   async removeSource(address: string): Promise<boolean> {
     const storage: DiscoverDeletedStorage | undefined = this.deletedStorage;
     if (!this.ready || storage === undefined || this.removing) {
@@ -112,7 +114,32 @@ export class DiscoverCatalogService {
     try {
       await storage.save(next);
       this.deletedKeys = next;
+      this.hiddenCount = next.length;
       DiscoverService.setDeletedSources(next);
+      this.revision++;
+      return true;
+    } catch (err) {
+      return false;
+    } finally {
+      this.removing = false;
+    }
+  }
+
+  /** 恢复所有被隐藏的目录项；仅在持久化成功后更新界面。 */
+  async restoreHiddenSources(): Promise<boolean> {
+    const storage: DiscoverDeletedStorage | undefined = this.deletedStorage;
+    if (!this.ready || storage === undefined || this.removing) {
+      return false;
+    }
+    if (this.deletedKeys.length === 0) {
+      return true;
+    }
+    this.removing = true;
+    try {
+      await storage.save([]);
+      this.deletedKeys = [];
+      this.hiddenCount = 0;
+      DiscoverService.setDeletedSources([]);
       this.revision++;
       return true;
     } catch (err) {

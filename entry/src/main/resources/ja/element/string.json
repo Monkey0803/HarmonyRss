@@ -4699,6 +4699,14 @@
     { "name": "discover_refresh", "value": "一覧を更新" },
     { "name": "discover_refreshing", "value": "更新中…" },
     { "name": "discover_refresh_failed", "value": "更新に失敗しました。保存済みの一覧を表示します。" },
+    { "name": "discover_hide", "value": "発見から非表示" },
+    { "name": "discover_hide_title", "value": "このソースを非表示にしますか？" },
+    { "name": "discover_hide_message", "value": "「%1$s」を発見から非表示にしますか？購読と保存済み記事は残ります。このページの下部から復元できます。" },
+    { "name": "discover_hide_failed", "value": "非表示設定を保存できませんでした。" },
+    { "name": "discover_hide_success", "value": "発見から非表示にしました" },
+    { "name": "discover_restore_hidden", "value": "非表示のソースを復元" },
+    { "name": "discover_restore_success", "value": "非表示のソースを復元しました" },
+    { "name": "discover_restore_failed", "value": "非表示のソースを復元できませんでした。" },
     {
       "name": "discover_source_more",
       "value": "%1$s のその他の操作"

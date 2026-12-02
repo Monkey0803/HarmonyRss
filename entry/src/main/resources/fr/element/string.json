@@ -4699,6 +4699,14 @@
     { "name": "discover_refresh", "value": "Actualiser le catalogue" },
     { "name": "discover_refreshing", "value": "Actualisation…" },
     { "name": "discover_refresh_failed", "value": "Échec de l’actualisation ; affichage du catalogue enregistré." },
+    { "name": "discover_hide", "value": "Masquer dans Découvrir" },
+    { "name": "discover_hide_title", "value": "Masquer cette source ?" },
+    { "name": "discover_hide_message", "value": "Masquer « %1$s » dans Découvrir ? Les abonnements et articles enregistrés restent disponibles. Restaurez les sources masquées en bas de cette page." },
+    { "name": "discover_hide_failed", "value": "Impossible d’enregistrer la source masquée." },
+    { "name": "discover_hide_success", "value": "Source masquée dans Découvrir" },
+    { "name": "discover_restore_hidden", "value": "Restaurer les sources masquées" },
+    { "name": "discover_restore_success", "value": "Sources masquées restaurées" },
+    { "name": "discover_restore_failed", "value": "Impossible de restaurer les sources masquées." },
     {
       "name": "discover_source_more",
       "value": "Autres actions pour %1$s"

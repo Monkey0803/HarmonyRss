@@ -4699,6 +4699,14 @@
     { "name": "discover_refresh", "value": "重新整理目錄" },
     { "name": "discover_refreshing", "value": "重新整理中…" },
     { "name": "discover_refresh_failed", "value": "重新整理失敗，繼續顯示已有目錄。" },
+    { "name": "discover_hide", "value": "從探索中隱藏" },
+    { "name": "discover_hide_title", "value": "隱藏這個來源？" },
+    { "name": "discover_hide_message", "value": "從探索頁隱藏「%1$s」？訂閱和本機文章會保留，可在本頁底部還原隱藏的來源。" },
+    { "name": "discover_hide_failed", "value": "無法儲存隱藏記錄。" },
+    { "name": "discover_hide_success", "value": "已從探索頁隱藏" },
+    { "name": "discover_restore_hidden", "value": "還原隱藏的來源" },
+    { "name": "discover_restore_success", "value": "已還原隱藏的來源" },
+    { "name": "discover_restore_failed", "value": "無法還原隱藏的來源。" },
     {
       "name": "discover_source_more",
       "value": "%1$s，更多操作"

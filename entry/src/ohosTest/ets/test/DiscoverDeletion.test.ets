@@ -103,6 +103,26 @@ export default function discoverDeletionTest() {
       expect(store.saveCount).assertEqual(2);
     });
 
+    it('restores_hidden_sources_only_after_save_succeeds', 0, async () => {
+      const store: DiscoverDeletionMemoryStore = new DiscoverDeletionMemoryStore();
+      const service: DiscoverCatalogService = new DiscoverCatalogService();
+      DiscoverService.setCatalog(deletionCatalog());
+      await service.loadDeletedSources(store);
+      await service.removeSource('https://example.com/Feed');
+      expect(service.hiddenCount).assertEqual(1);
+      store.failSave = true;
+      expect(await service.restoreHiddenSources()).assertFalse();
+      expect(service.hiddenCount).assertEqual(1);
+      expect(DiscoverService.isDeleted('https://example.com/Feed')).assertTrue();
+      store.failSave = false;
+      expect(await service.restoreHiddenSources()).assertTrue();
+      expect(service.hiddenCount).assertEqual(0);
+      expect(DiscoverService.isDeleted('https://example.com/Feed')).assertFalse();
+      const reopened: DiscoverCatalogService = new DiscoverCatalogService();
+      await reopened.loadDeletedSources(store);
+      expect(reopened.hiddenCount).assertEqual(0);
+    });
+
     it('unreadable_or_corrupt_deletions_never_mark_catalog_ready', 0, async () => {
       const store: DiscoverDeletionMemoryStore = new DiscoverDeletionMemoryStore();
       const service: DiscoverCatalogService = new DiscoverCatalogService();

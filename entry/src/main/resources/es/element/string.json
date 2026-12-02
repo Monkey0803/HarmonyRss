@@ -4699,6 +4699,14 @@
     { "name": "discover_refresh", "value": "Actualizar catálogo" },
     { "name": "discover_refreshing", "value": "Actualizando…" },
     { "name": "discover_refresh_failed", "value": "Error al actualizar; se muestra el catálogo guardado." },
+    { "name": "discover_hide", "value": "Ocultar en Descubrir" },
+    { "name": "discover_hide_title", "value": "¿Ocultar esta fuente?" },
+    { "name": "discover_hide_message", "value": "¿Ocultar «%1$s» en Descubrir? Las suscripciones y los artículos guardados se conservan. Puedes restaurar las fuentes ocultas al final de esta página." },
+    { "name": "discover_hide_failed", "value": "No se pudo guardar la fuente oculta." },
+    { "name": "discover_hide_success", "value": "Fuente oculta en Descubrir" },
+    { "name": "discover_restore_hidden", "value": "Restaurar fuentes ocultas" },
+    { "name": "discover_restore_success", "value": "Fuentes ocultas restauradas" },
+    { "name": "discover_restore_failed", "value": "No se pudieron restaurar las fuentes ocultas." },
     {
       "name": "discover_source_more",
       "value": "Más acciones para %1$s"

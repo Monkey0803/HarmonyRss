@@ -11,7 +11,7 @@ import { uiMetrics } from '../model/UiMetrics';
  */
 
 import { DiscoverCategory, DiscoverFeed } from '../model/Discover';
-import { displayHost, DiscoverSections, DiscoverService, matchingDiscoverSubscriptionIds } from '../service/DiscoverService';
+import { displayHost, DiscoverSections, DiscoverService } from '../service/DiscoverService';
 import { feedViewModel } from '../viewmodel/FeedViewModel';
 import { appSettings } from '../model/AppSettings';
 import { safeArea } from '../service/SafeAreaController';
@@ -65,7 +65,7 @@ export struct DiscoverView {
     discoverHealthService.stop();
   }
 
-  private confirmRemoveSource(feed: DiscoverFeed): void {
+  private confirmHideSource(feed: DiscoverFeed): void {
     if (this.deleteDialogOpen || discoverCatalogService.removing || DiscoverService.isDeleted(feed.feedUrl)) {
       return;
     }
@@ -75,18 +75,16 @@ export struct DiscoverView {
       action: (): void => { this.deleteDialogOpen = false; }
     };
     const removeButton: AlertDialogButtonBaseOptions = {
-      value: $r('app.string.subs_remove'),
+      value: $r('app.string.discover_hide'),
       fontColor: $r('app.color.hm_danger'),
       action: (): void => {
         this.deleteDialogOpen = false;
-        this.removeCatalogSource(feed);
+        this.hideCatalogSource(feed);
       }
     };
     const params: AlertDialogParamWithButtons = {
-      title: $r('app.string.discover_remove_title'),
-      message: this.isSubscribed(feed.feedUrl)
-        ? $r('app.string.discover_remove_subscribed_message', feed.title)
-        : $r('app.string.discover_remove_message', feed.title),
+      title: $r('app.string.discover_hide_title'),
+      message: $r('app.string.discover_hide_message', feed.title),
       autoCancel: true,
       cancel: (): void => { this.deleteDialogOpen = false; },
       primaryButton: cancelButton,
@@ -95,19 +93,22 @@ export struct DiscoverView {
     this.getUIContext().showAlertDialog(MaterialController.dialogParams(params, appSettings.immersiveOn));
   }
 
-  private async removeCatalogSource(feed: DiscoverFeed): Promise<void> {
+  private async hideCatalogSource(feed: DiscoverFeed): Promise<void> {
     if (discoverCatalogService.removing) {
       return;
     }
     discoverHealthService.stop();
     const saved: boolean = await discoverCatalogService.removeSource(feed.feedUrl);
     if (!saved) {
-      Toast.show($r('app.string.discover_remove_failed'));
+      Toast.show($r('app.string.discover_hide_failed'));
       return;
     }
-    const ids: string[] = matchingDiscoverSubscriptionIds(feed.feedUrl, feedViewModel.feeds);
-    feedViewModel.removeFeeds(ids);
-    Toast.show($r('app.string.discover_remove_success'));
+    Toast.show($r('app.string.discover_hide_success'));
+  }
+
+  private async restoreHiddenSources(): Promise<void> {
+    const restored: boolean = await discoverCatalogService.restoreHiddenSources();
+    Toast.show(restored ? $r('app.string.discover_restore_success') : $r('app.string.discover_restore_failed'));
   }
 
   @Builder
@@ -117,9 +118,9 @@ export struct DiscoverView {
         this.checkSource(feed.feedUrl);
       }).withEnabled(discoverCatalogService.ready && !discoverCatalogService.removing &&
         !discoverHealthService.running && !this.deleteDialogOpen),
-      new MenuItemSpec('remove', $r('app.string.subs_remove'), (): void => {
-        this.confirmRemoveSource(feed);
-      }).markDanger().withEnabled(!discoverCatalogService.removing)
+      new MenuItemSpec('hide', $r('app.string.discover_hide'), (): void => {
+        this.confirmHideSource(feed);
+      }).withEnabled(!discoverCatalogService.removing)
     ]))
   }
 
@@ -355,6 +356,15 @@ export struct DiscoverView {
   @Builder
   AddFeedEntry() {
     Column({ space: $r('app.float.space_xs') }) {
+      if (discoverCatalogService.hiddenCount > 0) {
+        Button($r('app.string.discover_restore_hidden'))
+          .buttonStyle(ButtonStyleMode.TEXTUAL)
+          .fontSize($r('app.float.font_size_action'))
+          .fontColor(themePalette.accent())
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
+          .enabled(!discoverCatalogService.removing)
+          .onClick(() => { this.restoreHiddenSources(); })
+      }
       Text($r('app.string.discover_add_prompt'))
         .fontSize($r('app.float.font_size_caption'))
         .fontColor($r('app.color.hm_text_secondary'))

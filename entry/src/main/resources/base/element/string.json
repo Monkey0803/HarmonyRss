@@ -4699,6 +4699,14 @@
     { "name": "discover_refresh", "value": "Refresh catalog" },
     { "name": "discover_refreshing", "value": "Refreshing…" },
     { "name": "discover_refresh_failed", "value": "Refresh failed; showing the saved catalog." },
+    { "name": "discover_hide", "value": "Hide from Discover" },
+    { "name": "discover_hide_title", "value": "Hide this source?" },
+    { "name": "discover_hide_message", "value": "Hide “%1$s” from Discover? Subscriptions and saved articles remain. You can restore hidden sources at the bottom of this page." },
+    { "name": "discover_hide_failed", "value": "Could not save the hidden source." },
+    { "name": "discover_hide_success", "value": "Source hidden from Discover" },
+    { "name": "discover_restore_hidden", "value": "Restore hidden sources" },
+    { "name": "discover_restore_success", "value": "Hidden sources restored" },
+    { "name": "discover_restore_failed", "value": "Could not restore hidden sources." },
     {
       "name": "discover_source_more",
       "value": "More actions for %1$s"
