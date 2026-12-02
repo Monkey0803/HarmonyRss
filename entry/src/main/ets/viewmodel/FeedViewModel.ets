@@ -1872,6 +1872,7 @@ export class FeedViewModel {
 
   /** 刷新缓存占用统计。 */
   async refreshCacheStats(): Promise<void> {
+    await articleDatabase.whenReady();
     const stats: CacheStats = await articleRepository.cacheStats();
     this.cachedArticles = stats.articles;
     this.cachedChars = stats.bytes;
