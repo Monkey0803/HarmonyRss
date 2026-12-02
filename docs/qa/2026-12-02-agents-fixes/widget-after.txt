@@ -1,0 +1,5 @@
+PASS new-card registration and persistence
+PASS legacy-card repair, message refresh and deduplication
+PASS registered cards receive theme update
+PASS removal persisted; blank id ignored
+PASS concurrent registration and interleaved removal

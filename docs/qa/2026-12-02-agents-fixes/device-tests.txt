@@ -1,0 +1,92 @@
+
+OHOS_REPORT_SUM: 4
+OHOS_REPORT_STATUS: class=WidgetFormStore
+
+
+OHOS_REPORT_STATUS: class=WidgetFormStore
+OHOS_REPORT_STATUS: current=1
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=4
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=registration_survives_cache_reload_and_is_idempotent
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=WidgetFormStore
+OHOS_REPORT_STATUS: current=1
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=4
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=registration_survives_cache_reload_and_is_idempotent
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=367
+
+
+OHOS_REPORT_STATUS: class=WidgetFormStore
+OHOS_REPORT_STATUS: current=2
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=4
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=removal_survives_cache_reload
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=WidgetFormStore
+OHOS_REPORT_STATUS: current=2
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=4
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=removal_survives_cache_reload
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=591
+
+
+OHOS_REPORT_STATUS: class=WidgetFormStore
+OHOS_REPORT_STATUS: current=3
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=4
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=concurrent_registration_and_removal_preserve_other_ids
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=WidgetFormStore
+OHOS_REPORT_STATUS: current=3
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=4
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=concurrent_registration_and_removal_preserve_other_ids
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=744
+
+
+OHOS_REPORT_STATUS: class=WidgetFormStore
+OHOS_REPORT_STATUS: current=4
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=4
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=blank_id_does_not_change_registration
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=WidgetFormStore
+OHOS_REPORT_STATUS: current=4
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=4
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=blank_id_does_not_change_registration
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=41
+
+
+OHOS_REPORT_STATUS: class=WidgetFormStore
+OHOS_REPORT_STATUS: suiteconsuming=1743
+
+
+OHOS_REPORT_RESULT: stream=Tests run: 4, Failure: 0, Error: 0, Pass: 4, Ignore: 0
+OHOS_REPORT_CODE: 0
+OHOS_REPORT_STATUS: taskconsuming=1743
+
+TestFinished-ResultCode: 0
+TestFinished-ResultMsg: your test finished!!!
+user test finished.

@@ -1,0 +1,16 @@
+AssertionError [ERR_ASSERTION]: onAddForm must register card
++ actual - expected
+
++ []
+- [
+-   'new-card'
+- ]
+
+    at /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/docs/qa/2026-12-02-agents-fixes/widget-regression.cjs:50:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [],
+  expected: [Array],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

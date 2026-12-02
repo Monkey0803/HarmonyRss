@@ -1,0 +1,1107 @@
+> hvigor UP-TO-DATE :entry:ohosTest@PreBuild...
+> hvigor Finished :entry:ohosTest@CreateModuleInfo... after 1 ms
+> hvigor UP-TO-DATE :entry:ohosTest@GenerateMetadata...
+> hvigor Finished :entry:ohosTest@ConfigureCmake... after 1 ms
+> hvigor UP-TO-DATE :entry:ohosTest@MergeProfile...
+> hvigor UP-TO-DATE :entry:ohosTest@CreateBuildProfile...
+> hvigor Finished :entry:ohosTest@PreCheckSyscap... after 1 ms
+> hvigor UP-TO-DATE :entry:ohosTest@GeneratePkgContextInfo...
+> hvigor Finished :entry:ohosTest@GeneratePkgSdkInfo... after 1 ms
+> hvigor Finished :entry:ohosTest@ProcessIntegratedHsp... after 1 ms
+> hvigor Finished :entry:ohosTest@BuildNativeWithCmake... after 1 ms
+> hvigor UP-TO-DATE :entry:ohosTest@MakePackInfo...
+> hvigor Finished :entry:ohosTest@SyscapTransform... after 2 ms
+> hvigor UP-TO-DATE :entry:ohosTest@ProcessProfile...
+> hvigor UP-TO-DATE :entry:ohosTest@ProcessRouterMap...
+> hvigor UP-TO-DATE :entry:ohosTest@ProcessShareConfig...
+> hvigor Finished :entry:ohosTest@ProcessStartupConfig... after 2 ms
+> hvigor Finished :entry:ohosTest@BuildNativeWithNinja... after 1 ms
+> hvigor UP-TO-DATE :entry:ohosTest@ProcessResource...
+> hvigor UP-TO-DATE :entry:ohosTest@GenerateLoaderJson...
+> hvigor UP-TO-DATE :entry:ohosTest@ProcessLibs...
+> hvigor UP-TO-DATE :entry:ohosTest@CompileResource...
+> hvigor UP-TO-DATE :entry:ohosTest@DoNativeStrip...
+> hvigor Finished :entry:ohosTest@OhosTestBuildJS... after 2 ms
+> hvigor UP-TO-DATE :entry:ohosTest@CacheNativeLibs...
+> hvigor WARN: WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleDatabase.ets:201:11
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:521:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:521:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:522:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:522:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:523:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:523:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:524:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:524:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:525:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:525:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:526:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:526:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:528:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:528:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:529:27
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:529:40
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:530:25
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:530:38
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:531:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:531:34
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:532:26
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:532:37
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:533:24
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:533:35
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:534:27
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:534:40
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:535:32
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:535:45
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:536:30
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/TagStore.ets:536:41
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/DedupeService.ets:253:55
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/DedupeService.ets:256:15
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/DedupeService.ets:259:36
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/DedupeService.ets:259:49
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/DedupeService.ets:262:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleBackupRepository.ets:117:49
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleBackupRepository.ets:119:15
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleBackupRepository.ets:123:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleBackupRepository.ets:124:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleBackupRepository.ets:125:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleBackupRepository.ets:126:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleBackupRepository.ets:127:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleBackupRepository.ets:128:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleBackupRepository.ets:129:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleBackupRepository.ets:131:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleDedupeStore.ets:119:49
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleDedupeStore.ets:122:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleDedupeStore.ets:122:36
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleDedupeStore.ets:122:49
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleDedupeStore.ets:124:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleDedupeStore.ets:129:49
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleDedupeStore.ets:132:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleDedupeStore.ets:134:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleDedupeStore.ets:202:57
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleDedupeStore.ets:207:20
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleDedupeStore.ets:209:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleDedupeStore.ets:209:34
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleDedupeStore.ets:212:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:275:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:276:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:277:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:278:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:279:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:280:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:282:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:284:27
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:285:25
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:286:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:287:26
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:288:24
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:289:25
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:291:27
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:292:32
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:293:30
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:296:31
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:298:30
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:299:37
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:300:46
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:301:32
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:803:51
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:805:19
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:806:33
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:806:46
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:812:16
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:812:29
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:813:16
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:813:29
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:814:16
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:814:29
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:815:16
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:815:29
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:816:16
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:816:27
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/ArticleRepository.ets:819:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/skills/xiaohuihu-rss-reader/scripts/RssReaderSkill.ets:10:11
+ The 'scriptManager' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/skills/xiaohuihu-rss-reader/scripts/RssReaderSkill.ets:10:25
+ The 'completeArkTSScriptInApp' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/skills/xiaohuihu-rss-reader/scripts/RssReaderSkill.ets:10:25
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/skills/xiaohuihu-rss-reader/scripts/RssReaderSkill.ets:10:55
+ The 'context' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/skills/xiaohuihu-rss-reader/scripts/RssReaderSkill.ets:10:69
+ The 'requestCode' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/SettingsStore.ets:595:46
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/SmartFolderStore.ets:320:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/SmartFolderStore.ets:320:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/SmartFolderStore.ets:321:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/SmartFolderStore.ets:321:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/SmartFolderStore.ets:322:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/SmartFolderStore.ets:322:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/SmartFolderStore.ets:323:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/SmartFolderStore.ets:323:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/SmartFolderStore.ets:324:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/SmartFolderStore.ets:324:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/SmartFolderStore.ets:325:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/SmartFolderStore.ets:325:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/SearchPerf.test.ets:71:53
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/SearchPerf.test.ets:73:15
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/SearchPerf.test.ets:73:34
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/SearchPerf.test.ets:73:45
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/SearchPerf.test.ets:75:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/SearchPerf.test.ets:116:55
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/SearchPerf.test.ets:117:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/SearchPerf.test.ets:144:55
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/SearchPerf.test.ets:145:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/DiscoverDeletedStorage.ets:38:54
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/DiscoverDeletedStorage.ets:46:56
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/DiscoverDeletedStorage.ets:47:16
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/DiscoverDeletedStorage.ets:52:18
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/sync/SyncStore.ets:54:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/sync/SyncStore.ets:54:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/sync/SyncStore.ets:55:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/sync/SyncStore.ets:55:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/sync/SyncStore.ets:56:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/sync/SyncStore.ets:56:19
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/sync/SyncStore.ets:57:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/sync/SyncStore.ets:57:19
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/sync/SyncStore.ets:58:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/sync/SyncStore.ets:58:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/sync/SyncStore.ets:59:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/sync/SyncStore.ets:59:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:47:32
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:47:45
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:48:30
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:48:43
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:50:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:50:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:51:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:51:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:52:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:52:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:53:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:53:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:54:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:54:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:55:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:55:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:57:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:57:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:59:27
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:59:40
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:60:25
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:60:38
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:61:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:61:34
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:62:26
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:62:37
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:63:24
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:63:35
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:64:25
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleSampleStore.ets:64:36
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleStore.ets:472:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleStore.ets:472:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleStore.ets:473:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleStore.ets:473:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleStore.ets:474:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleStore.ets:474:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleStore.ets:475:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleStore.ets:475:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleStore.ets:476:22
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleStore.ets:476:35
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleStore.ets:477:22
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleStore.ets:477:35
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleStore.ets:479:22
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleStore.ets:479:35
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleStore.ets:480:22
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleStore.ets:480:35
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleStore.ets:482:22
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleStore.ets:482:35
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleStore.ets:483:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleStore.ets:483:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleStore.ets:484:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/RuleStore.ets:484:21
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/sync/CloudStore.ets:113:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/sync/CloudStore.ets:114:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/sync/CloudStore.ets:115:15
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/sync/CloudStore.ets:116:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/sync/CloudStore.ets:117:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/sync/CloudStore.ets:118:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/sync/MockSyncBackend.ets:79:46
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/SyncService.ets:168:46
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/SyncService.ets:173:46
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/SyncService.ets:183:46
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/SyncService.ets:226:13
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/SyncService.ets:285:46
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/SyncService.ets:563:13
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:145:14
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:145:25
+ The 'Material' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:145:34
+ The 'empty' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:184:44
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:184:55
+ The 'MaterialLevel' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:184:69
+ The 'SMOOTH' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:195:19
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:195:30
+ The 'MaterialLevel' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:195:44
+ The 'EXQUISITE' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:198:19
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:198:30
+ The 'MaterialLevel' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:198:44
+ The 'GENTLE' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:201:19
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:201:30
+ The 'MaterialLevel' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:201:44
+ The 'SMOOTH' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:216:18
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:216:29
+ The 'ImmersiveMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:217:16
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:217:27
+ The 'ImmersiveStyle' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:217:42
+ The 'THICK' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:231:18
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:231:29
+ The 'ImmersiveMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:232:16
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:232:27
+ The 'ImmersiveStyle' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:232:42
+ The 'THIN' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:253:20
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:253:31
+ The 'ImmersiveMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:255:15
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:255:26
+ The 'ImmersiveStyle' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:255:41
+ The 'THIN' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:256:15
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:256:26
+ The 'ImmersiveStyle' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:256:41
+ The 'ULTRA_THIN' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:280:12
+ The 'uiMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:280:23
+ The 'Material' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:280:32
+ The 'empty' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:287:15
+ The 'systemMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:297:13
+ The 'systemMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:314:14
+ The 'systemMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/main/ets/service/MaterialController.ets:323:15
+ The 'systemMaterial' API is supported since SDK version 26.0.0. However, the current compatible SDK version is 6.1.0(23).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:35:28
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:37:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:38:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:40:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:53:11
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:60:65
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:61:56
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:63:16
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:63:40
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:67:11
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:76:32
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:82:6
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:83:34
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:85:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:87:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:89:6
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:93:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:94:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:101:53
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:104:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:105:25
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:106:26
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:109:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:121:56
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:124:18
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:125:25
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:128:11
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:133:57
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:135:19
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:136:56
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:139:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:146:57
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:149:19
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:150:35
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:157:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:165:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:168:6
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:169:6
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:174:32
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:178:27
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:179:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:184:17
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:188:6
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:194:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:195:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:197:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:198:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:200:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:207:19
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:209:19
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:230:24
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:249:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:250:43
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:260:11
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:263:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:267:15
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:272:60
+ 'getMediaContent' has been deprecated.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:272:60
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:273:66
+ 'getMediaContent' has been deprecated.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:273:66
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:274:29
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:276:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:278:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:280:35
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:283:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:285:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:287:9
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:313:11
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:319:15
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:326:11
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:326:56
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:327:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:342:11
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:345:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:348:52
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:358:20
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:360:33
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:364:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:369:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:370:15
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:374:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:375:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:377:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:378:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:380:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:381:8
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:390:12
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:391:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:395:10
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:396:27
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:400:40
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:404:67
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:407:61
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:410:24
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:410:49
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:412:16
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:415:19
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: /Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/src/ohosTest/ets/test/ListPerformanceFixture.test.ets:418:29
+ Function may throw exceptions. Special handling is required.
+
+WARN:  ArkTS:WARN Property 'sourceMapsPath' not found in '@monkey0803/keyboard-kit'.
+WARN:  ArkTS:WARN Property 'sourceMapsPath' not found in '@monkey0803/toast-kit'.
+
+> hvigor Finished :entry:ohosTest@OhosTestCompileArkTS... after 4 s 156 ms
+> hvigor Finished :entry:ohosTest@OhosTestCopyMockConfigJson... after 1 ms
+> hvigor UP-TO-DATE :entry:ohosTest@GeneratePkgModuleJson...
+> hvigor Finished :entry:ohosTest@ProcessCompiledResources... after 1 ms
+> hvigor Finished :entry:ohosTest@PackageHap... after 428 ms
+> hvigor Finished :entry:ohosTest@PackingCheck... after 4 ms
+> hvigor Finished :entry:ohosTest@SignHap... after 3 s 240 ms
+> hvigor Finished :entry:ohosTest@CollectDebugSymbol... after 1 ms
+> hvigor Finished :entry:assembleHap... after 1 ms
+> hvigor BUILD SUCCESSFUL in 10 s 988 ms
+
+34 tasks in total: 18 executed, 16 up-to-date

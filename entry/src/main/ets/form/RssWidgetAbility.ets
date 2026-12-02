@@ -107,6 +107,9 @@ export default class RssWidgetAbility extends FormExtensionAbility {
       return;
     }
     try {
+      // 新增、周期和手动刷新共用登记入口，已有卡片也能补登记。
+      // 登记先于数据库读取，正文快照失败不应阻断主题色推送。
+      await WidgetFormStore.add(this.context, formId);
       const dimension: string = this.dimensionFor(formId);
       const count: number = dimension === WidgetConstants.DIMENSION_SMALL
         ? WidgetConstants.SMALL_TITLE_COUNT

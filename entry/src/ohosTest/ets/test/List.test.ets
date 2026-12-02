@@ -83,6 +83,7 @@ import articleMigrationTest from './ArticleMigration.test';
 import backupFilesTest from './BackupFiles.test';
 import dateUtilTest from './DateUtil.test';
 import feedAvatarTest from './FeedAvatar.test';
+import widgetFormStoreTest from './WidgetFormStore.test';
 
 export default function testsuite() {
   htmlDomTest();
@@ -160,4 +161,5 @@ export default function testsuite() {
   backupFilesTest();
   dateUtilTest();
   feedAvatarTest();
+  widgetFormStoreTest();
 }

@@ -81,11 +81,19 @@ HarmonyOS (ArkTS) RSS 阅读器，使用 UI Design Kit（HDS）组件 + ArkUI �
 
 ### 自查命令
 ```sh
-rg -n --glob '!**/build/**' --glob '*.ets' \
-  "^\s*@Component\s*$|@State\b|@Prop\s|@Link\b|@Provide\b|@Consume\b|@Observed\b|@ObjectLink|@Watch\(|@Track\b|@Reusable\b|@BuilderParam|@StorageLink|@StorageProp|@LocalStorageLink|@LocalStorageProp|@Entry\(|AppStorage\.|LocalStorage|PersistentStorage|HdsListItem" \
-  entry/src/main/ets AppScope
+rg -n -U --pcre2 --glob '!**/build/**' --glob '*.ets' \
+  '(?s:/\*.*?\*/)(*SKIP)(*F)|//[^\n]*(*SKIP)(*F)|"(?:\\.|[^"\\])*"(*SKIP)(*F)|\x27(?:\\.|[^\x27\\])*\x27(*SKIP)(*F)|`(?:\\.|[^`\\])*`(*SKIP)(*F)|@(Component|State|Prop|Link|Provide|Consume|Observed|ObjectLink|Watch|Track|Reusable|StorageLink|StorageProp|LocalStorageLink|LocalStorageProp)\b|@Entry\s*\(|\b(AppStorage|LocalStorage|PersistentStorage|HdsListItem)\b' \
+  entry/src/main/ets AppScope keyboard-kit/src
 ```
-输出为空即符合纯 V2 要求。
+此命令跳过注释和字符串，检查禁止的装饰器、状态容器及组件；无匹配时无输出，`rg` 退出码为1。
+这是静态初筛，不能单凭空输出认定完全符合V2：模板字符串插值、别名及第三方组件定义仍需结合源码与ArkTS编译复核。
+
+`@BuilderParam` 在V2组件中允许使用，单独列出并确认所属组件为 `@ComponentV2`，不要求本命令输出为空：
+
+```sh
+rg -n --glob '!**/build/**' --glob '*.ets' '^\s*@(ComponentV2|BuilderParam)\b' \
+  entry/src/main/ets AppScope keyboard-kit/src
+```
 
 ## 常用命令
 - 静态检查（.ets）：`arkts_check`

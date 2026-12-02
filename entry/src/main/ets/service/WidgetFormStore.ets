@@ -15,6 +15,9 @@ import { PreferencesConstants } from '../common/constants/PreferencesConstants';
 const MAX_FORM_IDS: number = 50;
 
 export class WidgetFormStore {
+  /** 卡片刷新可能并发，串行执行完整读改写，避免登记相互覆盖。 */
+  private static pendingWrite: Promise<void> = Promise.resolve();
+
   private static async read(context: common.Context): Promise<string[]> {
     try {
       const store: preferences.Preferences =
@@ -45,6 +48,7 @@ export class WidgetFormStore {
       const store: preferences.Preferences =
         await preferences.getPreferences(context, PreferencesConstants.STORE_NAME);
       store.putSync(PreferencesConstants.KEY_WIDGET_FORM_IDS, JSON.stringify(ids));
+      await store.flush();
     } catch (err) {
       const error: BusinessError = err as BusinessError;
       console.error('WidgetFormStore.write failed: ' + error.code.toString());
@@ -53,30 +57,42 @@ export class WidgetFormStore {
 
   /** 登记一张新卡片。 */
   static async add(context: common.Context, formId: string): Promise<void> {
-    if (formId.length === 0) {
-      return;
-    }
-    const ids: string[] = await WidgetFormStore.read(context);
-    if (ids.indexOf(formId) >= 0) {
-      return;
-    }
-    ids.push(formId);
-    await WidgetFormStore.write(context, ids.slice(0, MAX_FORM_IDS));
+    await WidgetFormStore.update(context, formId, true);
   }
 
   /** 卡片被移除。 */
   static async remove(context: common.Context, formId: string): Promise<void> {
-    const ids: string[] = await WidgetFormStore.read(context);
-    const index: number = ids.indexOf(formId);
-    if (index < 0) {
+    await WidgetFormStore.update(context, formId, false);
+  }
+
+  private static async update(context: common.Context, formId: string, added: boolean): Promise<void> {
+    if (formId.length === 0) {
       return;
     }
-    ids.splice(index, 1);
-    await WidgetFormStore.write(context, ids);
+    const operation: Promise<void> = WidgetFormStore.pendingWrite.then(async () => {
+      const ids: string[] = await WidgetFormStore.read(context);
+      const index: number = ids.indexOf(formId);
+      if (added) {
+        if (index >= 0 || ids.length >= MAX_FORM_IDS) {
+          return;
+        }
+        ids.push(formId);
+      } else {
+        if (index < 0) {
+          return;
+        }
+        ids.splice(index, 1);
+      }
+      await WidgetFormStore.write(context, ids);
+    });
+    // 某次异常不阻塞后续卡片的登记和移除。
+    WidgetFormStore.pendingWrite = operation.catch(() => {});
+    await operation;
   }
 
   /** 当前所有卡片 id（拷贝）。 */
   static async list(context: common.Context): Promise<string[]> {
+    await WidgetFormStore.pendingWrite;
     return WidgetFormStore.read(context);
   }
 }
