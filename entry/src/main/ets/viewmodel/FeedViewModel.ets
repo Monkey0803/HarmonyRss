@@ -1469,7 +1469,7 @@ export class FeedViewModel {
   }
 
   /** 删除订阅源及其文章（含本地缓存）。 */
-  removeFeed(feedId: string): void {
+  removeFeed(feedId: string, pruneOffline: boolean = true): void {
     const nextFeeds: FeedSource[] = [];
     for (let i = 0; i < this.feeds.length; i += 1) {
       if (this.feeds[i].id !== feedId) {
@@ -1484,6 +1484,9 @@ export class FeedViewModel {
     }
     this.feeds = nextFeeds;
     this.all = nextAll;
+    if (pruneOffline) {
+      offlineDownloadService.pruneSelection(this.feeds);
+    }
     articleRepository.deleteByFeed(feedId);
     this.publish();
     feedStore.save(this.feeds);
@@ -1512,11 +1515,12 @@ export class FeedViewModel {
     }
     this.loading = true;
     try {
-      this.removeFeed(feedId);
+      this.removeFeed(feedId, false);
       const resolved: ResolvedFeed =
         new ResolvedFeed(preview.resolvedUrl, preview.parsed, preview.etag, preview.lastModified);
       return await this.commitResolved(resolved, title, group);
     } finally {
+      offlineDownloadService.pruneSelection(this.feeds);
       this.loading = false;
     }
   }

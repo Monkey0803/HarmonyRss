@@ -30,6 +30,7 @@ import cjkTokenizerTest from './CjkTokenizer.test';
 import searchPlanTest from './SearchPlan.test';
 import retentionTest from './Retention.test';
 import feedStoreTest from './FeedStore.test';
+import offlineSelectionTest from './OfflineSelection.test';
 import backupCodecTest from './BackupCodec.test';
 import backupMergeTest from './BackupMerge.test';
 import tagStoreTest from './TagStore.test';
@@ -103,6 +104,7 @@ export default function testsuite() {
   searchPlanTest();
   retentionTest();
   feedStoreTest();
+  offlineSelectionTest();
   backupCodecTest();
   backupMergeTest();
   tagStoreTest();

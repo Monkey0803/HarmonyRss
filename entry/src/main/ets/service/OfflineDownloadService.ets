@@ -13,6 +13,25 @@ export function selectedForOffline(feed: FeedSource, feedIds: string[], groups: 
   return feedIds.indexOf(feed.id) >= 0 || (feed.group.length > 0 && groups.indexOf(feed.group) >= 0);
 }
 
+export class OfflineSelection {
+  readonly feedIds: string[];
+  readonly groups: string[];
+
+  constructor(feedIds: string[], groups: string[]) {
+    this.feedIds = feedIds;
+    this.groups = groups;
+  }
+}
+
+export function retainedOfflineSelection(feeds: FeedSource[], feedIds: string[], groups: string[]): OfflineSelection {
+  const existingIds: string[] = feeds.map((feed: FeedSource): string => feed.id);
+  const existingGroups: string[] = feeds.map((feed: FeedSource): string => feed.group);
+  return new OfflineSelection(
+    feedIds.filter((id: string): boolean => existingIds.indexOf(id) >= 0),
+    groups.filter((group: string): boolean => existingGroups.indexOf(group) >= 0)
+  );
+}
+
 @ObservedV2
 export class OfflineDownloadService {
   @Trace running: boolean = false;
@@ -47,6 +66,18 @@ export class OfflineDownloadService {
       ? appSettings.offlineGroups.concat([group]).filter((id: string, index: number, all: string[]) =>
         all.indexOf(id) === index)
       : appSettings.offlineGroups.filter((id: string) => id !== group);
+    settingsStore.save();
+  }
+
+  /** 订阅源删除后移除失效的单源与分组选择，避免同名新分组继承旧开关。 */
+  pruneSelection(feeds: FeedSource[]): void {
+    const next: OfflineSelection = retainedOfflineSelection(feeds, appSettings.offlineFeedIds, appSettings.offlineGroups);
+    if (next.feedIds.length === appSettings.offlineFeedIds.length &&
+      next.groups.length === appSettings.offlineGroups.length) {
+      return;
+    }
+    appSettings.offlineFeedIds = next.feedIds;
+    appSettings.offlineGroups = next.groups;
     settingsStore.save();
   }
 
