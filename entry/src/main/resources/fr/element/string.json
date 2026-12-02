@@ -4775,6 +4775,10 @@
     {"name": "backup_result_label_folders", "value": "Dossiers intelligents ajoutés"},
     {"name": "backup_result_label_rules", "value": "Règles ajoutées"},
     {"name": "backup_result_label_templates", "value": "Modèles de partage ajoutés"},
-    {"name": "backup_result_partial", "value": "Partiellement terminé — vérifiez les échecs ci-dessous"}
+    {"name": "backup_result_partial", "value": "Partiellement terminé — vérifiez les échecs ci-dessous"},
+    {
+      "name": "health_next_retry",
+      "value": "Nouvel essai automatique au plus tôt %s. Vous pouvez réessayer maintenant."
+    }
   ]
 }

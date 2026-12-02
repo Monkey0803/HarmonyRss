@@ -1,3 +1,4 @@
+import feedFetchPolicyTest from './FeedFetchPolicy.test';
 /*
  * List.test.ets — 单元测试套件入口（聚合各测试文件）。
  *
@@ -113,6 +114,7 @@ export default function testsuite() {
   searchPlanTest();
   retentionTest();
   feedStoreTest();
+  feedFetchPolicyTest();
   offlineSelectionTest();
   offlineLimitTest();
   backupCodecTest();

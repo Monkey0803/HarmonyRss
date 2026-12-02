@@ -1,0 +1,2 @@
+Forbidden V1 scan: no matches (rg exit 1).
+BuilderParam sites retain existing ComponentV2 owners; added fixture is Entry + ComponentV2.

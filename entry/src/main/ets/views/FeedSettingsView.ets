@@ -14,7 +14,7 @@ import {
   FULLTEXT_MODE_OPTIONS,
   TRI_STATE_OPTIONS
 } from '../model/SettingsOptions';
-import { FeedIntervalMinutes, RetentionDaysValue } from '../common/constants/SettingsConstants';
+import { AutoRefreshMinutes, FeedIntervalMinutes, RetentionDaysValue } from '../common/constants/SettingsConstants';
 import { feedViewModel } from '../viewmodel/FeedViewModel';
 import { appSettings } from '../model/AppSettings';
 import { safeArea } from '../service/SafeAreaController';
@@ -23,9 +23,12 @@ import { DateUtil } from '../common/utils/DateUtil';
 import { Toast } from '@monkey0803/toast-kit';
 import { FeedErrorText } from '../common/utils/FeedErrorText';
 import { offlineDownloadService } from '../service/OfflineDownloadService';
+import { SettingIconTitle } from './settings/SettingsRows';
 import { AppMenu } from '../common/components/AppMenu';
 import { choiceMenu } from '../common/components/ChoiceMenu';
 import { ChoiceValueChip } from '../common/components/ChoiceField';
+import { nextFeedFetchAt } from '../service/FeedFetchPolicy';
+import { uiMetrics } from '../model/UiMetrics';
 import { themePalette } from '../model/ThemePalette';
 
 /** 下拉选项行（自己按当前 id 取文案并弹 Menu）。 */
@@ -44,21 +47,19 @@ struct FeedOptionRow {
   }
 
   build() {
-    Row() {
-      Row({ space: $r('app.float.space_m') }) {
-        SymbolGlyph(this.icon)
-          .fontSize($r('app.float.icon_size'))
-          .fontColor([themePalette.accent()])
-        Text(this.title)
-          .fontSize($r('app.float.font_size_body'))
-          .fontColor($r('app.color.hm_text_primary'))
+    Flex({ direction: uiMetrics.largeFont ? FlexDirection.Column : FlexDirection.Row,
+      alignItems: uiMetrics.largeFont ? ItemAlign.Start : ItemAlign.Center }) {
+      Row() {
+        SettingIconTitle({ icon: this.icon, title: this.title })
       }
-      Blank()
-      ChoiceValueChip({ label: this.choice.labelOf(this.currentId) })
+      .width('100%')
+      .layoutWeight(uiMetrics.largeFont ? 0 : 1)
+      ChoiceValueChip({ label: this.choice.labelOf(this.currentId), expanded: uiMetrics.largeFont })
     }
     .width('100%')
-    .height($r('app.float.row_height'))
-    .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_m') })
+    .constraintSize({ minHeight: $r('app.float.row_height') })
+    .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_m'),
+      top: $r('app.float.space_s'), bottom: $r('app.float.space_s') })
     .bindMenu(this.OptionMenu(),
       MaterialController.menuOptions({ placement: Placement.BottomRight }, appSettings.immersiveOn))
   }
@@ -135,8 +136,9 @@ export struct FeedSettingsView {
           Text($r('app.string.feed_settings_enabled'))
             .fontSize($r('app.float.font_size_body'))
             .fontColor($r('app.color.hm_text_primary'))
+            .layoutWeight(1)
         }
-        Blank()
+        .layoutWeight(1)
         Toggle({ type: ToggleType.Switch, isOn: feed.enabled })
           .selectedColor(themePalette.fill())
           .onChange((value: boolean) => {
@@ -146,8 +148,9 @@ export struct FeedSettingsView {
           })
       }
       .width('100%')
-      .height($r('app.float.row_height'))
-      .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_m') })
+      .constraintSize({ minHeight: $r('app.float.row_height') })
+      .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_m'),
+      top: $r('app.float.space_s'), bottom: $r('app.float.space_s') })
 
       Text($r('app.string.feed_settings_enabled_hint'))
         .fontSize($r('app.float.font_size_caption'))
@@ -246,13 +249,12 @@ export struct FeedSettingsView {
   @Builder
   HealthCard(feed: FeedSource) {
     Column({ space: $r('app.float.space_s') }) {
-      Row({ space: $r('app.float.space_m') }) {
+      Column({ space: $r('app.float.space_s') }) {
         Text(feed.lastUpdated > 0
           ? $r('app.string.health_last_success', DateUtil.format(feed.lastUpdated))
           : $r('app.string.health_never'))
           .fontSize($r('app.float.font_size_caption'))
           .fontColor($r('app.color.hm_text_secondary'))
-        Blank()
         Text(feed.failureCount > 0
           ? $r('app.string.health_failure_count', feed.failureCount)
           : $r('app.string.health_ok'))
@@ -260,13 +262,20 @@ export struct FeedSettingsView {
           .fontColor(feed.failureCount > 0 ? $r('app.color.hm_danger') : $r('app.color.hm_text_secondary'))
       }
       .width('100%')
+      .alignItems(HorizontalAlign.Start)
 
       if (feed.lastError.length > 0) {
         Text(FeedErrorText.of(feed.lastErrorCode))
           .fontSize($r('app.float.font_size_caption'))
           .fontColor($r('app.color.hm_danger'))
-          .maxLines(2)
-          .textOverflow({ overflow: TextOverflow.Ellipsis })
+          .width('100%')
+      }
+
+      if (feed.failureCount > 0 && feed.enabled && nextFeedFetchAt(feed, AutoRefreshMinutes.of(appSettings.autoRefresh)) > 0) {
+        Text($r('app.string.health_next_retry',
+          DateUtil.format(nextFeedFetchAt(feed, AutoRefreshMinutes.of(appSettings.autoRefresh)))))
+          .fontSize($r('app.float.font_size_caption'))
+          .fontColor($r('app.color.hm_text_secondary'))
           .width('100%')
       }
 
@@ -274,7 +283,9 @@ export struct FeedSettingsView {
         Blank()
         Button(this.retrying ? $r('app.string.health_retrying') : $r('app.string.health_retry'))
           .buttonStyle(ButtonStyleMode.NORMAL)
-          .fontSize($r('app.float.font_size_caption'))
+          .fontSize($r('app.float.font_size_action'))
+          .constraintSize({ minHeight: uiMetrics.controlHeight })
+          .padding({ left: $r('app.float.space_l'), right: $r('app.float.space_l') })
           .fontColor($r('app.color.hm_on_brand'))
           .backgroundColor(feed.enabled ? themePalette.fill() : $r('app.color.hm_text_secondary'))
           .enabled(feed.enabled && !this.retrying)
@@ -297,7 +308,7 @@ export struct FeedSettingsView {
       Text($r('app.string.offline_feed'))
         .fontSize($r('app.float.font_size_body'))
         .fontColor($r('app.color.hm_text_primary'))
-      Blank()
+        .layoutWeight(1)
       Toggle({ type: ToggleType.Switch, isOn: appSettings.offlineFeedIds.indexOf(feed.id) >= 0 })
         .selectedColor(themePalette.fill())
         .onChange((value: boolean) => {
@@ -308,8 +319,9 @@ export struct FeedSettingsView {
         })
     }
     .width('100%')
-    .height($r('app.float.row_height'))
-    .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_m') })
+    .constraintSize({ minHeight: $r('app.float.row_height') })
+    .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_m'),
+      top: $r('app.float.space_s'), bottom: $r('app.float.space_s') })
     .backgroundColor($r('app.color.hm_card_background'))
     .borderRadius($r('app.float.radius_card'))
   }

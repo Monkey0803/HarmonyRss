@@ -1,7 +1,7 @@
 /*
- * FeedStore.ets — 订阅源列表的落盘与恢复（@ohos.data.preferences）。
+ * FeedStore.ets — 订阅源以 RDB 为准，偏好库保留兼容镜像与迁移标记。
  *
- * 只存订阅地址与语义设置（JSON 数组），读出来逐条做类型校验与归一：
+ * 保存订阅地址、设置与本机抓取健康状态；旧 JSON 镜像逐条校验与归一：
  *   - 旧记录缺新字段 → 用默认值（不丢源、不误停用）；
  *   - 脏值（未知枚举 / 负数 / 超大天数）→ 回退到默认 / 跟随全局。
  * 首次运行（读不到值 / 全部非法）时播种内置订阅源。
@@ -30,6 +30,7 @@ interface FeedRecord {
   etag: string;
   lastModified: string;
   lastUpdated?: number;
+  lastAttemptAt?: number;
   lastError?: string;
   lastErrorCode?: string;
   enabled?: boolean;
@@ -162,6 +163,8 @@ export function decodeFeedRecords(text: string): FeedSource[] {
       // 老数据没有这些字段，读不到就当作「没有校验值 / 从未同步」。
       feed.etag = typeof record.etag === 'string' ? record.etag : '';
       feed.lastModified = typeof record.lastModified === 'string' ? record.lastModified : '';
+      feed.lastAttemptAt = typeof record.lastAttemptAt === 'number' && Number.isFinite(record.lastAttemptAt) &&
+        record.lastAttemptAt > 0 ? record.lastAttemptAt : 0;
       feed.lastUpdated = typeof record.lastUpdated === 'number' && record.lastUpdated > 0
         ? record.lastUpdated : 0;
       feed.lastError = typeof record.lastError === 'string' ? record.lastError : '';
@@ -205,6 +208,7 @@ export function encodeFeeds(feeds: FeedSource[]): string {
       etag: feed.etag,
       lastModified: feed.lastModified,
       lastUpdated: feed.lastUpdated,
+      lastAttemptAt: feed.lastAttemptAt,
       lastError: feed.lastError,
       lastErrorCode: feed.lastErrorCode,
       enabled: feed.enabled,
@@ -316,7 +320,7 @@ export class FeedStore {
    * 返回 undefined 表示「库不可用 / 查询失败」——与「确实没有订阅（空数组）」区分开，
    * 避免一次读失败被当成用户删光而回退到旧副本或触发播种。
    */
-  private readFromDb(): FeedSource[] | undefined {
+  private readFromDb(singleId: string = ''): FeedSource[] | undefined {
     const store: relationalStore.RdbStore | undefined = articleDatabase.getStore();
     if (store === undefined) {
       return undefined;
@@ -325,9 +329,10 @@ export class FeedStore {
     try {
       const rs: relationalStore.ResultSet = store.querySqlSync(
         'SELECT id, url, title, site_url, feed_group, etag, last_modified, last_updated,' +
-        ' last_error, last_error_code, enabled, fetch_interval, full_text_mode, retention_days,' +
+        ' last_attempt_at, last_error, last_error_code, enabled, fetch_interval, full_text_mode, retention_days,' +
         ' notify, mark_read_on_scroll, failure_count FROM ' + ArticleDbConstants.TABLE_FEEDS +
-        ' ORDER BY position ASC, id ASC');
+        (singleId.length > 0 ? ' WHERE id = ?' : '') +
+        ' ORDER BY position ASC, id ASC', singleId.length > 0 ? [singleId] : []);
       try {
         while (rs.goToNextRow()) {
           const url: string = rs.getString(rs.getColumnIndex('url'));
@@ -343,6 +348,7 @@ export class FeedStore {
           feed.etag = rs.getString(rs.getColumnIndex('etag'));
           feed.lastModified = rs.getString(rs.getColumnIndex('last_modified'));
           feed.lastUpdated = rs.getLong(rs.getColumnIndex('last_updated'));
+          feed.lastAttemptAt = Math.max(0, rs.getLong(rs.getColumnIndex('last_attempt_at')));
           feed.lastError = rs.getString(rs.getColumnIndex('last_error'));
           feed.lastErrorCode = normalizeFeedErrorCode(
             rs.getString(rs.getColumnIndex('last_error_code')), feed.lastError.length > 0);
@@ -366,6 +372,32 @@ export class FeedStore {
     return feeds;
   }
 
+  /** 吸收后台已结束的较新请求状态，避免前台旧快照绕过退避或在全量保存时覆盖它。 */
+  refreshFetchStates(feeds: FeedSource[]): void {
+    const persisted: FeedSource[] | undefined = this.readFromDb(feeds.length === 1 ? feeds[0].id : '');
+    if (persisted === undefined) {
+      return;
+    }
+    const byId: Map<string, FeedSource> = new Map<string, FeedSource>();
+    for (let i = 0; i < persisted.length; i += 1) {
+      byId.set(persisted[i].id, persisted[i]);
+    }
+    for (let i = 0; i < feeds.length; i += 1) {
+      const current: FeedSource = feeds[i];
+      const saved: FeedSource | undefined = byId.get(current.id);
+      if (saved !== undefined && saved.url === current.url && saved.lastAttemptAt > current.lastAttemptAt &&
+        saved.lastAttemptAt <= Date.now()) {
+        current.lastAttemptAt = saved.lastAttemptAt;
+        current.lastUpdated = saved.lastUpdated;
+        current.failureCount = saved.failureCount;
+        current.lastError = saved.lastError;
+        current.lastErrorCode = saved.lastErrorCode;
+        current.etag = saved.etag;
+        current.lastModified = saved.lastModified;
+      }
+    }
+  }
+
   /** 全量写 RDB（订阅量级是几百条，整体替换比逐条 diff 简单可靠）。返回是否写入成功。 */
   private writeDb(feeds: FeedSource[]): boolean {
     const store: relationalStore.RdbStore | undefined = articleDatabase.getStore();
@@ -375,17 +407,18 @@ export class FeedStore {
     try {
       store.beginTransaction();
       try {
+        this.refreshFetchStates(feeds);
         store.executeSync('DELETE FROM ' + ArticleDbConstants.TABLE_FEEDS);
         for (let i = 0; i < feeds.length; i += 1) {
           const feed: FeedSource = feeds[i];
           store.executeSync('INSERT OR REPLACE INTO ' + ArticleDbConstants.TABLE_FEEDS +
             ' (id, url, title, site_url, feed_group, etag, last_modified, last_updated, last_error,' +
             ' last_error_code, enabled, fetch_interval, full_text_mode, retention_days, notify,' +
-            ' mark_read_on_scroll, failure_count, position) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+            ' mark_read_on_scroll, failure_count, position, last_attempt_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
             [feed.id.length > 0 ? feed.id : feed.url, feed.url, feed.title, feed.siteUrl, feed.group,
               feed.etag, feed.lastModified, feed.lastUpdated, feed.lastError, feed.lastErrorCode,
               feed.enabled ? 1 : 0, feed.fetchIntervalMinutes, feed.fullTextMode, feed.retentionDays,
-              feed.notify, feed.markReadOnScroll, feed.failureCount, i]);
+              feed.notify, feed.markReadOnScroll, feed.failureCount, i, feed.lastAttemptAt]);
         }
         store.commit();
         return true;
@@ -419,6 +452,7 @@ export class FeedStore {
             'etag': feed.etag,
             'last_modified': feed.lastModified,
             'last_updated': feed.lastUpdated,
+            'last_attempt_at': feed.lastAttemptAt,
             'last_error': feed.lastError,
             'last_error_code': feed.lastErrorCode,
             'failure_count': feed.failureCount
@@ -426,11 +460,16 @@ export class FeedStore {
           const byId: relationalStore.RdbPredicates =
             new relationalStore.RdbPredicates(ArticleDbConstants.TABLE_FEEDS);
           byId.equalTo('id', feed.id.length > 0 ? feed.id : feed.url);
+          byId.equalTo('url', feed.url);
+          byId.beginWrap().lessThanOrEqualTo('last_attempt_at', feed.lastAttemptAt)
+            .or().greaterThan('last_attempt_at', Date.now()).endWrap();
           const rows: number = store.updateSync(values, byId);
           if (rows === 0) {
             const byUrl: relationalStore.RdbPredicates =
               new relationalStore.RdbPredicates(ArticleDbConstants.TABLE_FEEDS);
             byUrl.equalTo('url', feed.url);
+            byUrl.beginWrap().lessThanOrEqualTo('last_attempt_at', feed.lastAttemptAt)
+              .or().greaterThan('last_attempt_at', Date.now()).endWrap();
             store.updateSync(values, byUrl);
           }
         }

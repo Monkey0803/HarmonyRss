@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Codex_Rss_Optimization",
+    "deviceType": "phone",
+    "productModel": "Pura X View",
+    "os.osVersion": "HarmonyOS 7.0.0(26.0.0)",
+    "os.softwareVersion": "7.0.0.107",
+    "hw.lcd.single.width": "1320",
+    "hw.lcd.single.height": "2232",
+    "hw.lcd.density": "480"
+  },
+  {
+    "name": "Codex_Rss_Optimization_Tablet",
+    "deviceType": "tablet",
+    "productModel": "MatePad Pro 13",
+    "os.osVersion": "HarmonyOS 7.0.0(26.0.0)",
+    "os.softwareVersion": "7.0.0.107",
+    "hw.lcd.single.width": "2880",
+    "hw.lcd.single.height": "1920",
+    "hw.lcd.density": "320"
+  }
+]

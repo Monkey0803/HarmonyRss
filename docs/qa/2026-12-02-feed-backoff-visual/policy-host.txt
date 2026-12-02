@@ -1,0 +1,13 @@
+PASS v10 migration preserves rows, adds default column and is idempotent
+PASS 1..long term failures follow capped exponential delay and exact deadline
+PASS successful or 304 fetch resets error and respects normal source interval
+PASS disabled, legacy and rollback cases remain recoverable
+PASS JSON and RDB roundtrip retain local attempt timestamp
+PASS background state survives stale foreground settings save without changing settings
+PASS stale background completion cannot overwrite newer attempt or resurrect deleted source
+PASS clock rollback can replace a future persisted timestamp and then respects backoff
+PASS startup keeps healthy feed refresh but cannot bypass persisted failure backoff
+PASS single-source health refresh reads only its row
+Passed 10 feed backoff scenarios
+(node:92771) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

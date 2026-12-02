@@ -4775,6 +4775,10 @@
     {"name": "backup_result_label_folders", "value": "追加したスマートフォルダ"},
     {"name": "backup_result_label_rules", "value": "追加したルール"},
     {"name": "backup_result_label_templates", "value": "追加した共有テンプレート"},
-    {"name": "backup_result_partial", "value": "一部完了しました。以下の失敗項目を確認してください"}
+    {"name": "backup_result_partial", "value": "一部完了しました。以下の失敗項目を確認してください"},
+    {
+      "name": "health_next_retry",
+      "value": "自動再試行は %s 以降です。今すぐ再試行もできます。"
+    }
   ]
 }

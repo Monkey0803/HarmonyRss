@@ -1,3 +1,4 @@
+import { isFeedStartupFetchDue, isFeedFetchDue, recordFeedSuccess, recordFeedFailure } from '../service/FeedFetchPolicy';
 /*
  * FeedViewModel.ets — 订阅与文章的装配、抓取编排（@ObservedV2）。
  *
@@ -50,8 +51,6 @@ import { offlineDownloadService } from '../service/OfflineDownloadService';
 import { HttpDefaults } from '../service/HttpClient';
 
 /** 复用一个 Date 实例：日期分桶在列表滚动时会被频繁调用，避免每次都分配对象。 */
-
-const MINUTE_MS: number = 60 * 1000;
 
 /** 分组头行的占位订阅源（永不渲染）。 */
 const PLACEHOLDER_FEED: FeedSource = new FeedSource('', '', '', '');
@@ -291,8 +290,8 @@ export class FeedViewModel {
     this.backfillDedupeKeys();
     // 启动时清理超期回收站 + 按节流执行一次保留清理（异步，不阻塞首屏与抓取）。
     this.applyRetentionIfDue();
-    // 冷启动是用户动作：force=true 保证首屏能拿到内容（仍不抓停用源）。
-    await this.refreshAll(true);
+    // 冷启动更新健康源，但不能绕过失败源的持久化退避。
+    await this.refreshAll(true, true);
   }
 
   whenLocalReady(): Promise<void> {
@@ -340,14 +339,18 @@ export class FeedViewModel {
    * 抓取全部订阅源，写入本地缓存后重新读库。
    * @param force 手动刷新传 true：绕过「源级间隔未到期」，但不绕过「源已停用」。
    */
-  async refreshAll(force: boolean = false): Promise<void> {
+  async refreshAll(force: boolean = false, startup: boolean = false): Promise<void> {
     if (this.feeds.length === 0) {
       this.all = [];
       this.publish();
       return;
     }
-    const targets: FeedSource[] = this.gateFeeds(this.feeds, force);
+    const targets: FeedSource[] = this.gateFeeds(this.feeds, force, startup);
     if (targets.length === 0) {
+      // 全部源正在退避时仍建立自动调度基准，避免 maybeAutoRefresh 永久视为未初始化。
+      if (startup && this.lastUpdated === 0) {
+        this.lastUpdated = Date.now();
+      }
       this.loading = false;
       return;
     }
@@ -366,28 +369,12 @@ export class FeedViewModel {
    * 抓取门控：只保留「已启用」且「已到抓取间隔」的源。
    * force = true 时绕过到期判断（用户手动下拉 / 点刷新），但停用源仍然跳过。
    */
-  private gateFeeds(feeds: FeedSource[], force: boolean): FeedSource[] {
-    const result: FeedSource[] = [];
+  private gateFeeds(feeds: FeedSource[], force: boolean, startup: boolean = false): FeedSource[] {
+    feedStore.refreshFetchStates(feeds);
     const now: number = Date.now();
-    for (let i = 0; i < feeds.length; i += 1) {
-      const feed: FeedSource = feeds[i];
-      if (!feed.enabled) {
-        continue;
-      }
-      if (force) {
-        result.push(feed);
-        continue;
-      }
-      const minutes: number = this.effectiveSettings(feed.id).intervalMinutes;
-      if (minutes <= 0) {
-        continue;
-      }
-      // lastUpdated 是「最近成功时间」；从未成功过（0）视为到期。
-      if (feed.lastUpdated <= 0 || now - feed.lastUpdated >= minutes * MINUTE_MS) {
-        result.push(feed);
-      }
-    }
-    return result;
+    return feeds.filter((feed: FeedSource): boolean => startup
+      ? isFeedStartupFetchDue(feed, AutoRefreshMinutes.of(appSettings.autoRefresh), now)
+      : isFeedFetchDue(feed, AutoRefreshMinutes.of(appSettings.autoRefresh), force, now));
   }
 
   /** 导出当前订阅源为 OPML 文本。 */
@@ -489,17 +476,15 @@ export class FeedViewModel {
 
   /** 抓取成功：清空连续失败计数，刷新「最近成功时间」。 */
   private markFeedSuccess(feed: FeedSource): void {
-    feed.lastError = '';
-    feed.lastErrorCode = FeedError.NONE;
-    feed.failureCount = 0;
-    feed.lastUpdated = Date.now();
+    recordFeedSuccess(feed);
+    feedStore.updateFetchStates([feed]);
   }
 
   /** 抓取失败：累加连续失败计数，保留错误描述供订阅页 / 源设置页展示。 */
   private markFeedFailure(feed: FeedSource, message: string, code: FeedError): void {
-    feed.failureCount = feed.failureCount + 1;
-    feed.lastError = message;
-    feed.lastErrorCode = code;
+    feedStore.refreshFetchStates([feed]);
+    recordFeedFailure(feed, message, code);
+    feedStore.updateFetchStates([feed]);
     this.lastFailureCode = code;
   }
 
@@ -664,12 +649,8 @@ export class FeedViewModel {
     if (this.loading || this.lastUpdated === 0) {
       return;
     }
-    const minutes: number = AutoRefreshMinutes.of(appSettings.autoRefresh);
-    if (minutes === AutoRefreshMinutes.OFF || this.feeds.length === 0) {
-      return;
-    }
-    const stale: boolean = Date.now() - this.lastUpdated >= minutes * MINUTE_MS;
-    if (stale) {
+    // 源级间隔与退避统一由门控判断；全局关闭时仍尊重单源明确的间隔覆盖。
+    if (this.gateFeeds(this.feeds, false).length > 0) {
       this.refreshAll();
     }
   }

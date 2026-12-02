@@ -1,0 +1,168 @@
+
+OHOS_REPORT_SUM: 8
+OHOS_REPORT_STATUS: class=FeedFetchPolicy
+
+
+OHOS_REPORT_STATUS: class=FeedFetchPolicy
+OHOS_REPORT_STATUS: current=1
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=8
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=exponential_delay_is_capped_at_one_day
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=FeedFetchPolicy
+OHOS_REPORT_STATUS: current=1
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=8
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=exponential_delay_is_capped_at_one_day
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=4
+
+
+OHOS_REPORT_STATUS: class=FeedFetchPolicy
+OHOS_REPORT_STATUS: current=2
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=8
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=failure_blocks_automatic_but_manual_retry_bypasses
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=FeedFetchPolicy
+OHOS_REPORT_STATUS: current=2
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=8
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=failure_blocks_automatic_but_manual_retry_bypasses
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=1
+
+
+OHOS_REPORT_STATUS: class=FeedFetchPolicy
+OHOS_REPORT_STATUS: current=3
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=8
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=normal_interval_and_backoff_take_later_deadline
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=FeedFetchPolicy
+OHOS_REPORT_STATUS: current=3
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=8
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=normal_interval_and_backoff_take_later_deadline
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=1
+
+
+OHOS_REPORT_STATUS: class=FeedFetchPolicy
+OHOS_REPORT_STATUS: current=4
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=8
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=valid_or_304_success_resets_health_and_keeps_normal_interval
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=FeedFetchPolicy
+OHOS_REPORT_STATUS: current=4
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=8
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=valid_or_304_success_resets_health_and_keeps_normal_interval
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=2
+
+
+OHOS_REPORT_STATUS: class=FeedFetchPolicy
+OHOS_REPORT_STATUS: current=5
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=8
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=legacy_failure_without_attempt_can_probe
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=FeedFetchPolicy
+OHOS_REPORT_STATUS: current=5
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=8
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=legacy_failure_without_attempt_can_probe
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=0
+
+
+OHOS_REPORT_STATUS: class=FeedFetchPolicy
+OHOS_REPORT_STATUS: current=6
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=8
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=clock_rollback_does_not_block_forever
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=FeedFetchPolicy
+OHOS_REPORT_STATUS: current=6
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=8
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=clock_rollback_does_not_block_forever
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=0
+
+
+OHOS_REPORT_STATUS: class=FeedFetchPolicy
+OHOS_REPORT_STATUS: current=7
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=8
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=global_disabled_and_source_override_are_respected
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=FeedFetchPolicy
+OHOS_REPORT_STATUS: current=7
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=8
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=global_disabled_and_source_override_are_respected
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=1
+
+
+OHOS_REPORT_STATUS: class=FeedFetchPolicy
+OHOS_REPORT_STATUS: current=8
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=8
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=restart_mirror_retains_attempt_and_backoff
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=FeedFetchPolicy
+OHOS_REPORT_STATUS: current=8
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=8
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=restart_mirror_retains_attempt_and_backoff
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=1
+
+
+OHOS_REPORT_STATUS: class=FeedFetchPolicy
+OHOS_REPORT_STATUS: suiteconsuming=10
+
+
+OHOS_REPORT_RESULT: stream=Tests run: 8, Failure: 0, Error: 0, Pass: 8, Ignore: 0
+OHOS_REPORT_CODE: 0
+OHOS_REPORT_STATUS: taskconsuming=10
+
+TestFinished-ResultCode: 0
+TestFinished-ResultMsg: your test finished!!!
+user test finished.

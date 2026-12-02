@@ -1,0 +1,8 @@
+Base: edb63a4 (independent backup restoration changes already committed).
+9358be8bd0b0a9669da0a7d21ef7f6f72dbc35270b3aa9bcac453e3ddc71498a  entry/build/default/outputs/default/entry-default-signed.hap
+37239dc0d05deae6bb43a55264fbc5d1305ceffdb4d7433d89b9a20b6327ccba  entry/build/default/outputs/ohosTest/entry-ohosTest-signed.hap
+Final test HAP: 592 cases, 0 failures, 0 errors.
+Final main HAP reinstalled on phone 127.0.0.1:10622 after testing; cold start screenshot recorded.
+Tablet 127.0.0.1:10623 ran production UI acceptance before the final single-source query optimization; main HAP restored and cold start recorded.
+VisualAcceptanceAbility is absent from the production HAP module.json.
+Both owned emulators stopped; existing devices untouched.

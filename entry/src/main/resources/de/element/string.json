@@ -4775,6 +4775,10 @@
     {"name": "backup_result_label_folders", "value": "Hinzugefügte intelligente Ordner"},
     {"name": "backup_result_label_rules", "value": "Hinzugefügte Regeln"},
     {"name": "backup_result_label_templates", "value": "Hinzugefügte Freigabevorlagen"},
-    {"name": "backup_result_partial", "value": "Teilweise abgeschlossen – fehlgeschlagene Abschnitte unten prüfen"}
+    {"name": "backup_result_partial", "value": "Teilweise abgeschlossen – fehlgeschlagene Abschnitte unten prüfen"},
+    {
+      "name": "health_next_retry",
+      "value": "Automatischer Wiederholungsversuch frühestens %s. Sie können es jetzt erneut versuchen."
+    }
   ]
 }

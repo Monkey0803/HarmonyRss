@@ -281,24 +281,18 @@ export struct SettingsFeedView {
           .constraintSize({ minHeight: $r('app.float.row_height') })
           .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_m') })
           Divider().color($r('app.color.hm_divider'))
-          Row() {
-            Row() {
-              SettingIconTitle({ icon: $r('sys.symbol.arrow_down_circle'), title: $r('app.string.offline_download_now') })
-            }
-            .layoutWeight(1)
-            Text(offlineDownloadService.running
-              ? $r('app.string.offline_progress', offlineDownloadService.completed, offlineDownloadService.total)
-              : $r('app.string.offline_download_now'))
+          ActionSettingRow({
+            icon: $r('sys.symbol.arrow_down_circle'),
+            title: $r('app.string.offline_download_now'),
+            onAction: () => { offlineDownloadService.prepare(feedViewModel.feeds, true).catch(() => {}); }
+          })
+          if (offlineDownloadService.running) {
+            Text($r('app.string.offline_progress', offlineDownloadService.completed, offlineDownloadService.total))
               .fontSize($r('app.float.font_size_caption'))
               .fontColor(themePalette.accent())
-              .maxLines(1)
+              .width('100%')
+              .padding($r('app.float.space_m'))
           }
-          .width('100%')
-          .constraintSize({ minHeight: $r('app.float.row_height') })
-          .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_m') })
-          .onClick(() => {
-            offlineDownloadService.prepare(feedViewModel.feeds, true).catch(() => {});
-          })
         }
         .width('100%')
         .backgroundColor($r('app.color.hm_card_background'))

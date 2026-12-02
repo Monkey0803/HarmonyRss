@@ -4775,6 +4775,10 @@
     {"name": "backup_result_label_folders", "value": "新增智慧資料夾"},
     {"name": "backup_result_label_rules", "value": "新增規則"},
     {"name": "backup_result_label_templates", "value": "新增分享範本"},
-    {"name": "backup_result_partial", "value": "部分完成，請檢查下方失敗項目"}
+    {"name": "backup_result_partial", "value": "部分完成，請檢查下方失敗項目"},
+    {
+      "name": "health_next_retry",
+      "value": "自動重試不早於 %s；也可立即重試。"
+    }
   ]
 }

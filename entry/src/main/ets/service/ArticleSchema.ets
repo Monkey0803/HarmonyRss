@@ -275,6 +275,7 @@ export const SQL_CREATE_FEEDS: string =
   'etag TEXT NOT NULL DEFAULT \'\', ' +
   'last_modified TEXT NOT NULL DEFAULT \'\', ' +
   'last_updated INTEGER NOT NULL DEFAULT 0, ' +
+  'last_attempt_at INTEGER NOT NULL DEFAULT 0, ' +
   'last_error TEXT NOT NULL DEFAULT \'\', ' +
   'last_error_code TEXT NOT NULL DEFAULT \'\', ' +
   'enabled INTEGER NOT NULL DEFAULT 1, ' +

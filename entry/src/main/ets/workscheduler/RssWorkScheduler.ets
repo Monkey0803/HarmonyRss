@@ -1,3 +1,4 @@
+import { isFeedFetchDue, recordFeedSuccess, recordFeedFailure } from '../service/FeedFetchPolicy';
 /*
  * RssWorkScheduler.ets — 后台定时抓取的执行入口（WorkSchedulerExtensionAbility）。
  *
@@ -32,7 +33,6 @@ import { FeedError, FeedFetchError } from '../common/constants/RssConstants';
 
 const DOMAIN: number = 0x0000;
 const TAG: string = 'RssWorkScheduler';
-const MINUTE_MS: number = 60 * 1000;
 
 export default class RssWorkScheduler extends WorkSchedulerExtensionAbility {
   onWorkStart(work: workScheduler.WorkInfo): void {
@@ -52,16 +52,7 @@ export default class RssWorkScheduler extends WorkSchedulerExtensionAbility {
 
   /** 该源当前是否到抓取时间（停用 / 未配置间隔时返回 false）。 */
   private isDue(feed: FeedSource): boolean {
-    if (!feed.enabled) {
-      return false;
-    }
-    const minutes: number = feed.fetchIntervalMinutes > 0
-      ? feed.fetchIntervalMinutes
-      : AutoRefreshMinutes.of(appSettings.autoRefresh);
-    if (minutes <= 0) {
-      return false;
-    }
-    return feed.lastUpdated <= 0 || Date.now() - feed.lastUpdated >= minutes * MINUTE_MS;
+    return isFeedFetchDue(feed, AutoRefreshMinutes.of(appSettings.autoRefresh));
   }
 
   private async fetchAll(): Promise<void> {
@@ -80,6 +71,7 @@ export default class RssWorkScheduler extends WorkSchedulerExtensionAbility {
     const fresh: Article[] = [];
     for (let i = 0; i < feeds.length; i += 1) {
       const feed: FeedSource = feeds[i];
+      feedStore.refreshFetchStates([feed]);
       if (!this.isDue(feed)) {
         continue;
       }
@@ -89,20 +81,21 @@ export default class RssWorkScheduler extends WorkSchedulerExtensionAbility {
         // 把新的校验值写回订阅源，下一次（界面或后台）就能命中 304。
         feed.etag = result.etag;
         feed.lastModified = result.lastModified;
+        if (!result.notModified && result.parsed === undefined) {
+          throw new FeedFetchError(FeedError.PARSE_ERROR, 'document is not a feed');
+        }
         if (result.parsed !== undefined) {
           toArticles(feed, result.parsed, fresh);
         }
-        feed.lastError = '';
-        feed.lastErrorCode = FeedError.NONE;
-        feed.failureCount = 0;
-        feed.lastUpdated = Date.now();
+        recordFeedSuccess(feed);
       } catch (err) {
         const error: Error = err as Error;
         hilog.warn(DOMAIN, TAG, 'fetch failed: %{public}s', error.message);
-        feed.failureCount = feed.failureCount + 1;
-        feed.lastError = error.message;
-        feed.lastErrorCode = err instanceof FeedFetchError ? err.code : FeedError.FETCH_FAILED;
+        feedStore.refreshFetchStates([feed]);
+        recordFeedFailure(feed, error.message,
+          err instanceof FeedFetchError ? err.code : FeedError.FETCH_FAILED);
       }
+      feedStore.updateFetchStates([feed]);
     }
     // 只有真正新插入的文章才执行规则（重复抓取到的历史文章不回溯）。
     const inserted: Article[] = articleRepository.insertNew(fresh);
@@ -112,7 +105,6 @@ export default class RssWorkScheduler extends WorkSchedulerExtensionAbility {
     }
     // 校验值 / 健康状态变了要落盘，否则下次条件请求拿不到。
     // 只按行更新抓取状态：抓取期间用户新增 / 删除的订阅不能被这份旧快照全表覆盖。
-    feedStore.updateFetchStates(feeds);
     await offlineDownloadService.prepare(feeds);
     hilog.info(DOMAIN, TAG, 'background refresh done, fetched: %{public}d', fresh.length);
 

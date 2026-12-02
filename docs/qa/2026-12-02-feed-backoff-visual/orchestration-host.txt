@@ -1,0 +1,4 @@
+PASS all startup feeds in backoff still auto-recover when due
+PASS foreground honors explicit source interval while global auto-refresh is off
+PASS background waiting on A sees foreground B failure before sending B; 304 resets A
+PASS non-feed response is a persisted background failure

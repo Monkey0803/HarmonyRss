@@ -1,5 +1,6 @@
 import { BackupSummary, SnapshotInfo } from '../model/Backup';
 import { DateUtil } from '../common/utils/DateUtil';
+import { uiMetrics } from '../model/UiMetrics';
 import { themePalette } from '../model/ThemePalette';
 
 /**
@@ -15,18 +16,20 @@ export struct BackupStatRow {
   @Param danger: boolean = false;
 
   build() {
-    Row() {
+    Flex({ direction: uiMetrics.largeFont ? FlexDirection.Column : FlexDirection.Row,
+      alignItems: uiMetrics.largeFont ? ItemAlign.Start : ItemAlign.Center }) {
       Text(this.label)
         .fontSize($r('app.float.font_size_caption'))
         .fontColor($r('app.color.hm_text_secondary'))
-      Blank()
+        .layoutWeight(uiMetrics.largeFont ? 0 : 1)
       Text(this.value.toString())
         .fontSize($r('app.float.font_size_caption'))
         .fontColor(this.danger ? $r('app.color.hm_danger') : $r('app.color.hm_text_primary'))
     }
     .width('100%')
-    .height($r('app.float.row_height'))
-    .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_m') })
+    .constraintSize({ minHeight: $r('app.float.row_height') })
+    .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_m'),
+      top: $r('app.float.space_s'), bottom: $r('app.float.space_s') })
   }
 }
 
@@ -139,18 +142,19 @@ export struct BackupResultCard {
 
   build() {
     Column() {
-      Row() {
+      Column({ space: $r('app.float.space_xs') }) {
         Text(this.summary.failed > 0 ? $r('app.string.backup_result_partial') : $r('app.string.backup_result_title'))
           .fontSize($r('app.float.font_size_caption'))
           .fontColor($r('app.color.hm_text_secondary'))
-        Blank()
         Text(this.finishedAt > 0 ? DateUtil.format(this.finishedAt) : '')
           .fontSize($r('app.float.font_size_caption'))
           .fontColor($r('app.color.hm_text_secondary'))
       }
       .width('100%')
-      .height($r('app.float.row_height'))
-      .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_m') })
+      .constraintSize({ minHeight: $r('app.float.row_height') })
+      .alignItems(HorizontalAlign.Start)
+      .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_m'),
+        top: $r('app.float.space_s'), bottom: $r('app.float.space_s') })
 
       Divider().color($r('app.color.hm_divider'))
       BackupStatRow({ label: $r('app.string.backup_result_label_feeds'), value: this.summary.feedsAdded })

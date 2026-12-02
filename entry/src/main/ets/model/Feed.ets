@@ -24,6 +24,8 @@ export class FeedSource {
   @Trace iconUrl: string = '';
   /** 最近一次**成功**抓取的时间戳（毫秒）；失败不更新。 */
   @Trace lastUpdated: number;
+  /** 最近一次抓取结束（成功或失败）；仅本机健康状态，不参与备份或同步。 */
+  @Trace lastAttemptAt: number = 0;
   /** 本地保留的文章数，由 ViewModel 按文章列表重算。 */
   @Trace articleCount: number;
   /** 未读条目数（由 ViewModel 依据缓存计算）。 */

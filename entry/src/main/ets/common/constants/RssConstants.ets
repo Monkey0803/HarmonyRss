@@ -163,9 +163,9 @@ export class ArticleDbConstants {
    *   v5 = 远端账号 / 游标 / 映射 / 待同步队列；v6 = 规则表 + articles.is_hidden；
    *   v7 = 跨源去重：articles.link_key / title_key / canonical_id + 3 个索引；
    *   v8 = 媒体附件 articles.enclosures + 音频进度 articles.media_progress；
-   *   v9 = 云同步记录 sync_records）。
+   *   v9 = 云同步记录 sync_records；v10 = 订阅源表；v11 = 源级最近抓取时间与退避）。
    */
-  static readonly SCHEMA_VERSION: number = 10;
+  static readonly SCHEMA_VERSION: number = 11;
 }
 
 /**

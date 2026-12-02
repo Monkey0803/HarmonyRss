@@ -21,7 +21,25 @@ export class ArticleTableMigrator {
 
   public createFeedTables(): void {
     try {
-      this.store?.executeSync(SQL_CREATE_FEEDS);
+      const store: relationalStore.RdbStore | undefined = this.store;
+      if (store === undefined) {
+        return;
+      }
+      store.executeSync(SQL_CREATE_FEEDS);
+      const columns: relationalStore.ResultSet = store.querySqlSync('PRAGMA table_info(feeds)');
+      let hasAttempt: boolean = false;
+      try {
+        while (columns.goToNextRow()) {
+          if (columns.getString(columns.getColumnIndex('name')) === 'last_attempt_at') {
+            hasAttempt = true;
+          }
+        }
+      } finally {
+        columns.close();
+      }
+      if (!hasAttempt) {
+        store.executeSync('ALTER TABLE feeds ADD COLUMN last_attempt_at INTEGER NOT NULL DEFAULT 0');
+      }
     } catch (err) {
       const error: BusinessError = err as BusinessError;
       hilog.error(DOMAIN, TAG, 'create feed table failed: %{public}d', error.code);

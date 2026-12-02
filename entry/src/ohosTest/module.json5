@@ -17,6 +17,13 @@
     ],
     "abilities": [
       {
+        "name": "VisualAcceptanceAbility",
+        "srcEntry": "./ets/testability/VisualAcceptanceAbility.ets",
+        "startWindowIcon": "$media:icon",
+        "startWindowBackground": "$color:start_window_background",
+        "exported": true
+      },
+      {
         "name": "TestAbility",
         "srcEntry": "./ets/testability/TestAbility.ets",
         "description": "$string:TestAbility_desc",

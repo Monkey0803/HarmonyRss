@@ -4775,6 +4775,10 @@
     {"name": "backup_result_label_folders", "value": "Smart folders added"},
     {"name": "backup_result_label_rules", "value": "Rules added"},
     {"name": "backup_result_label_templates", "value": "Share templates added"},
-    {"name": "backup_result_partial", "value": "Partially completed — review failed sections below"}
+    {"name": "backup_result_partial", "value": "Partially completed — review failed sections below"},
+    {
+      "name": "health_next_retry",
+      "value": "Automatic retry no earlier than %s. You can retry now."
+    }
   ]
 }

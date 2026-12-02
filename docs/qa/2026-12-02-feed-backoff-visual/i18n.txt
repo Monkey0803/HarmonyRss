@@ -1,0 +1,6 @@
+zh_CN: ok (1219 keys)
+zh_Hant: ok (1219 keys)
+ja: ok (1219 keys)
+de: ok (1219 keys)
+fr: ok (1219 keys)
+es: ok (1219 keys)

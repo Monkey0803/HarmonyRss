@@ -791,15 +791,21 @@ export struct AddFeedPanel {
       this.GroupPicker()
     }
     .enabled(!this.submitting)
-    Row() {
+    Flex({ direction: uiMetrics.largeFont ? FlexDirection.Column : FlexDirection.Row }) {
       Button($r('app.string.dialog_cancel'))
         .constraintSize({ minHeight: uiMetrics.controlHeight })
+        .width(uiMetrics.largeFont ? '100%' : '45%')
+        .fontSize($r('app.float.font_size_body'))
         .buttonStyle(ButtonStyleMode.TEXTUAL)
         .enabled(!this.submitting)
         .onClick(() => { this.cancelPreview(); })
-      Blank()
+      if (!uiMetrics.largeFont) {
+        Blank()
+      }
       Button(this.submitting ? $r('app.string.subs_adding') : $r('app.string.subs_confirm'))
         .constraintSize({ minHeight: uiMetrics.controlHeight })
+        .width(uiMetrics.largeFont ? '100%' : '45%')
+        .fontSize($r('app.float.font_size_body'))
         .fontColor($r('app.color.hm_on_brand'))
         .backgroundColor(themePalette.fill())
         .enabled(!this.submitting && this.batchHasSelection())

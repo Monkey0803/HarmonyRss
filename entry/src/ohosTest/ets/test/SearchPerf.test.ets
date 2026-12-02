@@ -24,7 +24,7 @@ import { BackupArticle } from '../../../main/ets/model/Backup';
 import { SearchPage } from '../../../main/ets/model/Search';
 
 const TOTAL: number = 10000;
-const BATCH: number = 500;
+const BATCH: number = 100;
 const ROUNDS: number = 6;
 const PAGE_SIZE: number = 30;
 const DOUBLE_LIMIT_MS: number = 800;
@@ -216,6 +216,8 @@ export default function searchPerfTest() {
             db.rollBack();
             throw inner as Error;
           }
+          // 仅测试数据准备：分批让出 UI 线程，避免同步造数触发 THREAD_BLOCK_6S。
+          await new Promise<void>((resolve) => { setTimeout(resolve, 1); });
         }
         const count: number = await countOf(db, 'SELECT COUNT(*) AS c FROM articles', []);
         console.info('PERF inserted total=' + count);

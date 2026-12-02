@@ -4775,6 +4775,10 @@
     {"name": "backup_result_label_folders", "value": "新增智能文件夹"},
     {"name": "backup_result_label_rules", "value": "新增规则"},
     {"name": "backup_result_label_templates", "value": "新增分享模板"},
-    {"name": "backup_result_partial", "value": "部分完成，请检查下方失败项"}
+    {"name": "backup_result_partial", "value": "部分完成，请检查下方失败项"},
+    {
+      "name": "health_next_retry",
+      "value": "自动重试不早于 %s；也可立即重试。"
+    }
   ]
 }

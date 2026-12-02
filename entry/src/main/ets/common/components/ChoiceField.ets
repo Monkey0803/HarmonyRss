@@ -18,20 +18,23 @@ import { themePalette } from '../../model/ThemePalette';
 export struct ChoiceValueChip {
   /** 当前值的展示文案。 */
   @Param label: ResourceStr = '';
+  /** 纵排设置行可占整行，避免大字体取值在窄胶囊里被截断。 */
+  @Param expanded: boolean = false;
 
   build() {
     Row({ space: $r('app.float.space_xs') }) {
       Text(this.label)
         .fontSize($r('app.float.font_size_body'))
         .fontColor($r('app.color.hm_text_primary'))
-        .maxLines(uiMetrics.largeFont ? 3 : 1)
+        .maxLines(this.expanded ? undefined : (uiMetrics.largeFont ? 3 : 1))
+        .layoutWeight(this.expanded ? 1 : 0)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
       SymbolGlyph($r('sys.symbol.arrowtriangle_down_fill'))
         .fontSize($r('app.float.icon_size_tiny'))
         .fontColor([themePalette.accent()])
         .flexShrink(0)
     }
-    .constraintSize({ maxWidth: '58%', minHeight: $r('app.float.value_chip_height') })
+    .constraintSize({ maxWidth: this.expanded ? '100%' : '58%', minHeight: $r('app.float.value_chip_height') })
     .flexShrink(0)
     .padding({ left: $r('app.float.space_l'), right: $r('app.float.space_l'),
       top: $r('app.float.space_xs'), bottom: $r('app.float.space_xs') })

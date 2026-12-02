@@ -4775,6 +4775,10 @@
     {"name": "backup_result_label_folders", "value": "Carpetas inteligentes añadidas"},
     {"name": "backup_result_label_rules", "value": "Reglas añadidas"},
     {"name": "backup_result_label_templates", "value": "Plantillas para compartir añadidas"},
-    {"name": "backup_result_partial", "value": "Completado parcialmente: revisa los fallos abajo"}
+    {"name": "backup_result_partial", "value": "Completado parcialmente: revisa los fallos abajo"},
+    {
+      "name": "health_next_retry",
+      "value": "Reintento automático no antes de %s. Puede reintentar ahora."
+    }
   ]
 }
