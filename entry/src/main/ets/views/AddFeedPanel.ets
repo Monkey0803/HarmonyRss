@@ -9,7 +9,8 @@ import { uiMetrics } from '../model/UiMetrics';
  * 单地址走「输入 → 预览 → 确认」，多地址先展示列表、确认后批量添加（共享同一分组）。
  */
 
-import { FeedPreview, PreviewItem, BatchResult } from '../model/FeedPreview';
+import { FeedPreview, PreviewItem, BatchResult, BatchFeedItem } from '../model/FeedPreview';
+import { BatchFeedImportService } from '../service/BatchFeedImportService';
 import { feedViewModel } from '../viewmodel/FeedViewModel';
 import { FeedError } from '../common/constants/RssConstants';
 import { FeedErrorText } from '../common/utils/FeedErrorText';
@@ -54,6 +55,11 @@ export struct AddFeedPanel {
   @Local suggestions: RssHubSuggestion[] = [];
   @Local routeCheckingUrl: string = '';
   @Local batchUrls: string[] = [];
+  @Local batchItems: BatchFeedItem[] = [];
+  private batchImport: BatchFeedImportService = new BatchFeedImportService(
+    (url: string): Promise<FeedPreview[]> => feedViewModel.previewFeeds(url),
+    (preview: FeedPreview, group: string): Promise<boolean> => feedViewModel.commitFeed(preview, '', group),
+    (): FeedError => feedViewModel.errorCode);
   @Local lookupError: FeedError = FeedError.NONE;
   @Local previewViaRssHub: boolean = false;
   private rsshubPreviewUrls: string[] = [];
@@ -136,7 +142,20 @@ export struct AddFeedPanel {
     this.lookupError = FeedError.NONE;
     if (urls.length > 1) {
       this.batchUrls = urls;
+      this.batchItems = urls.map((url: string): BatchFeedItem => new BatchFeedItem(url));
       this.suggestions = [];
+      this.submitting = true;
+      const request: number = ++this.previewRequest;
+      try {
+        for (let i = 0; i < this.batchItems.length && this.active && request === this.previewRequest; i += 1) {
+          await this.batchImport.inspect(this.batchItems[i], (): boolean =>
+            this.active && request === this.previewRequest);
+        }
+      } finally {
+        if (request === this.previewRequest) {
+          this.submitting = false;
+        }
+      }
       return;
     }
     this.persistBase();
@@ -188,21 +207,44 @@ export struct AddFeedPanel {
     this.selectPreview(choices[0]);
   }
 
+  private batchHasSelection(): boolean {
+    const ready: BatchFeedItem[] = this.batchItems.filter((item: BatchFeedItem): boolean => item.status === 'ready');
+    return ready.length > 0 && ready.every((item: BatchFeedItem): boolean => item.selectedUrl.length > 0);
+  }
+
   private async confirmBatch(): Promise<void> {
-    if (this.submitting || this.batchUrls.length === 0) {
+    if (this.submitting || !this.batchHasSelection()) {
       return;
     }
     this.submitting = true;
     const request: number = ++this.previewRequest;
-    const result: BatchResult = await feedViewModel.addFeeds(this.batchUrls.join('\n'), this.draftGroup);
+    const result: BatchResult = await this.batchImport.commitSelected(this.batchItems, this.draftGroup,
+      (): boolean => this.active && request === this.previewRequest);
     if (!this.active || request !== this.previewRequest) {
       return;
     }
     this.submitting = false;
     Toast.show($r('app.string.subs_batch_result', result.added, result.duplicate, result.failed));
-    if (result.added > 0) {
+    if (this.batchItems.every((item: BatchFeedItem): boolean =>
+      item.status === 'added' || item.status === 'duplicate')) {
+      const added: boolean = this.batchItems.some((item: BatchFeedItem): boolean => item.status === 'added');
       this.reset();
-      this.onSubmitResult(true);
+      this.onSubmitResult(added);
+    }
+  }
+
+  private async retryBatchItem(item: BatchFeedItem): Promise<void> {
+    if (this.submitting) {
+      return;
+    }
+    this.submitting = true;
+    const request: number = ++this.previewRequest;
+    try {
+      await this.batchImport.inspect(item, (): boolean => this.active && request === this.previewRequest);
+    } finally {
+      if (request === this.previewRequest) {
+        this.submitting = false;
+      }
     }
   }
 
@@ -241,6 +283,7 @@ export struct AddFeedPanel {
     this.submitting = false;
     this.pending = undefined;
     this.batchUrls = [];
+    this.batchItems = [];
     this.suggestions = [];
     this.rsshubPreviewUrls = [];
     this.previewViaRssHub = false;
@@ -258,6 +301,7 @@ export struct AddFeedPanel {
     this.inputText = '';
     this.pending = undefined;
     this.batchUrls = [];
+    this.batchItems = [];
     this.suggestions = [];
     this.rsshubPreviewUrls = [];
     this.previewViaRssHub = false;
@@ -684,12 +728,60 @@ export struct AddFeedPanel {
       .fontColor($r('app.color.hm_text_primary'))
     Scroll() {
       Column({ space: $r('app.float.space_s') }) {
-        ForEach(this.batchUrls, (address: string) => {
-          Text(address)
-            .fontSize($r('app.float.font_size_caption'))
-            .fontColor($r('app.color.hm_text_secondary'))
-            .width('100%')
-        }, (address: string) => address)
+        ForEach(this.batchItems, (item: BatchFeedItem) => {
+          Column({ space: $r('app.float.space_xs') }) {
+            Text(item.inputUrl)
+              .fontSize($r('app.float.font_size_caption'))
+              .fontColor($r('app.color.hm_text_secondary'))
+              .width('100%')
+            if (item.status === 'ready') {
+              if (item.choices.length > 1) {
+                Text($r('app.string.subs_choose_feed'))
+                  .fontSize($r('app.float.font_size_caption'))
+                  .fontColor($r('app.color.hm_text_secondary'))
+              }
+              ForEach(item.choices, (choice: FeedPreview) => {
+                Button() {
+                  Column({ space: $r('app.float.space_xs') }) {
+                    Text(choice.title)
+                      .fontSize($r('app.float.font_size_body'))
+                      .fontColor($r('app.color.hm_text_primary'))
+                    Text(choice.resolvedUrl)
+                      .fontSize($r('app.float.font_size_caption'))
+                      .fontColor($r('app.color.hm_text_secondary'))
+                  }
+                  .width('100%')
+                  .padding($r('app.float.space_s'))
+                }
+                .width('100%')
+                .constraintSize({ minHeight: uiMetrics.controlHeight })
+                .backgroundColor(item.selectedUrl === choice.resolvedUrl ? themePalette.tint() :
+                  $r('app.color.hm_value_chip_background'))
+                .enabled(!this.submitting)
+                .accessibilitySelected(item.selectedUrl === choice.resolvedUrl)
+                .onClick(() => { item.selectedUrl = choice.resolvedUrl; })
+              }, (choice: FeedPreview) => choice.resolvedUrl)
+            } else if (item.status === 'failed') {
+              Text(FeedErrorText.of(item.error))
+                .fontSize($r('app.float.font_size_caption'))
+                .fontColor($r('app.color.hm_danger'))
+              Button($r('app.string.offline_retry_item'))
+                .buttonStyle(ButtonStyleMode.TEXTUAL)
+                .fontSize($r('app.float.font_size_action'))
+                .constraintSize({ minHeight: uiMetrics.controlHeight })
+                .enabled(!this.submitting)
+                .onClick(() => { this.retryBatchItem(item); })
+            } else {
+              Text(item.status === 'added' ? $r('app.string.subs_batch_added') :
+                (item.status === 'duplicate' ? FeedErrorText.of(FeedError.DUPLICATE_URL) :
+                  $r('app.string.discover_checking')))
+                .fontSize($r('app.float.font_size_caption'))
+                .fontColor($r('app.color.hm_text_secondary'))
+            }
+          }
+          .width('100%')
+          .alignItems(HorizontalAlign.Start)
+        }, (item: BatchFeedItem) => item.inputUrl)
       }
       .width('100%')
     }
@@ -710,7 +802,7 @@ export struct AddFeedPanel {
         .constraintSize({ minHeight: uiMetrics.controlHeight })
         .fontColor($r('app.color.hm_on_brand'))
         .backgroundColor(themePalette.fill())
-        .enabled(!this.submitting)
+        .enabled(!this.submitting && this.batchHasSelection())
         .onClick(() => { this.confirmBatch(); })
     }
     .width('100%')

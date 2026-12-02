@@ -1,3 +1,5 @@
+import { common } from '@kit.AbilityKit';
+import { preferences } from '@kit.ArkData';
 import { FeedError, FeedFetchError } from '../common/constants/RssConstants';
 import { FeedFetcher, feedService, ResolvedFeed, resolveFeedAddress } from './FeedService';
 import { normalizeFeedKey } from './DiscoverService';
@@ -24,7 +26,15 @@ export class DiscoverHealthResult {
   }
 }
 
-/** 仅进程内缓存。停止不强制中断共享网络层，但旧请求占用并发槽且不能写回结果。 */
+interface DiscoverHealthRecord {
+  url: string;
+  state: DiscoverHealthState;
+  checkedAt: number;
+  error: FeedError;
+  httpStatus: number;
+}
+
+/** 保存最近检测结果与时间；不自动发起检测，也不把旧结果当作实时可用性。 */
 @ObservedV2
 export class DiscoverHealthService {
   @Trace running: boolean = false;
@@ -36,6 +46,60 @@ export class DiscoverHealthService {
   private active: number = 0;
   private generation: number = 0;
   private fetcher: FeedFetcher;
+  private storage: preferences.Preferences | undefined = undefined;
+
+  async open(context: common.Context): Promise<void> {
+    if (this.storage !== undefined) {
+      return;
+    }
+    try {
+      this.storage = await preferences.getPreferences(context, 'rss_discover_health_v1');
+      const raw: preferences.ValueType = this.storage.getSync('results', '[]');
+      const records: DiscoverHealthRecord[] = JSON.parse(typeof raw === 'string' ? raw : '[]') as DiscoverHealthRecord[];
+      if (!Array.isArray(records)) {
+        return;
+      }
+      for (let i = 0; i < records.length && i < 1000; i += 1) {
+        const item: DiscoverHealthRecord = records[i];
+        if (item === undefined || typeof item.url !== 'string' ||
+          (item.state !== DiscoverHealthState.AVAILABLE && item.state !== DiscoverHealthState.FAILED) ||
+          typeof item.checkedAt !== 'number' || !Number.isFinite(item.checkedAt) || item.checkedAt <= 0 ||
+          typeof item.error !== 'string' || typeof item.httpStatus !== 'number') {
+          continue;
+        }
+        const key: string = normalizeFeedKey(item.url);
+        if (key.length > 0 && !this.results.has(key)) {
+          this.results.set(key, new DiscoverHealthResult(item.state, item.checkedAt, item.error, item.httpStatus));
+        }
+      }
+      this.revision++;
+    } catch (err) {
+      console.warn('discover health history unavailable');
+    }
+  }
+
+  private save(): void {
+    const storage: preferences.Preferences | undefined = this.storage;
+    if (storage === undefined) {
+      return;
+    }
+    const records: DiscoverHealthRecord[] = [];
+    this.results.forEach((item: DiscoverHealthResult, url: string): void => {
+      if (item.state === DiscoverHealthState.AVAILABLE || item.state === DiscoverHealthState.FAILED) {
+        const record: DiscoverHealthRecord = {
+          url: url, state: item.state, checkedAt: item.checkedAt, error: item.error, httpStatus: item.httpStatus
+        };
+        records.push(record);
+      }
+    });
+    records.sort((a: DiscoverHealthRecord, b: DiscoverHealthRecord): number => b.checkedAt - a.checkedAt);
+    try {
+      storage.putSync('results', JSON.stringify(records.slice(0, 1000)));
+      storage.flush().catch(() => {});
+    } catch (err) {
+      console.warn('discover health history save failed');
+    }
+  }
 
   constructor(fetcher: FeedFetcher = feedService) {
     this.fetcher = fetcher;
@@ -110,6 +174,7 @@ export class DiscoverHealthService {
         this.results.set(key, new DiscoverHealthResult(error === FeedError.NONE
           ? DiscoverHealthState.AVAILABLE : DiscoverHealthState.FAILED, Date.now(), error, httpStatus));
         this.revision++;
+        this.save();
         this.completed++;
         this.running = this.completed < this.total;
       }

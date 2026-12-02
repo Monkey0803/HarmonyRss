@@ -1,3 +1,4 @@
+import { FeedError } from '../common/constants/RssConstants';
 /*
  * FeedPreview.ets — 「添加订阅源」的预览/批量结果模型（纯数据，非 observable）。
  *
@@ -61,4 +62,18 @@ export class BatchResult {
   added: number = 0;
   duplicate: number = 0;
   failed: number = 0;
+}
+
+/** 面板逐项状态；成功条目保留，失败可单独重试，多候选不默认选首项。 */
+@ObservedV2
+export class BatchFeedItem {
+  readonly inputUrl: string;
+  @Trace choices: FeedPreview[] = [];
+  @Trace selectedUrl: string = '';
+  @Trace status: string = 'pending';
+  @Trace error: FeedError = FeedError.NONE;
+
+  constructor(inputUrl: string) {
+    this.inputUrl = inputUrl;
+  }
 }

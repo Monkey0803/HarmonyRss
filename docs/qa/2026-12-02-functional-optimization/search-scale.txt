@@ -1,0 +1,10 @@
+Dataset: 100000 articles; setup 1170 ms
+(node:80702) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"query":"鸿","rows":100000,"millis":257,"path":"cjk"}
+{"query":"鸿蒙","rows":100000,"millis":226,"path":"cjk"}
+{"query":"鸿蒙系统","rows":100000,"millis":358,"path":"cjk"}
+{"query":"harmony","rows":100000,"millis":432,"path":"fts"}
+{"query":"鸿蒙 from:Tech is:unread","rows":50000,"millis":237,"path":"cjk"}
+PASS full results for searches starting before/during main/CJK rebuild and after rebuild
+PASS partial row-write failures invalidate indexes and preserve full search results

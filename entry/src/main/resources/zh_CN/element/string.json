@@ -4760,6 +4760,21 @@
     {
       "name": "discover_health_validate",
       "value": "检测有效性"
-    }
+    },
+    {"name": "offline_stop", "value": "完成当前文章后停止"},
+    {"name": "offline_retry_remaining", "value": "重试失败及未处理项"},
+    {"name": "offline_retry_item", "value": "重试此项"},
+    {"name": "subs_batch_added", "value": "已添加"},
+    {"name": "offline_reason_stopped", "value": "已在当前文章完成后停止。"},
+    {"name": "offline_reason_network", "value": "网络不可用，联网后可重试。"},
+    {"name": "offline_reason_wifi", "value": "等待 Wi-Fi 或以太网连接。"},
+    {"name": "offline_reason_disabled", "value": "自动离线下载已关闭。"},
+    {"name": "offline_reason_interrupted", "value": "上次任务被中断，可重试继续。"},
+    {"name": "offline_reason_failed", "value": "部分文章下载失败，可重试失败项。"},
+    {"name": "backup_result_label_links", "value": "新增文章标签关联"},
+    {"name": "backup_result_label_folders", "value": "新增智能文件夹"},
+    {"name": "backup_result_label_rules", "value": "新增规则"},
+    {"name": "backup_result_label_templates", "value": "新增分享模板"},
+    {"name": "backup_result_partial", "value": "部分完成，请检查下方失败项"}
   ]
 }

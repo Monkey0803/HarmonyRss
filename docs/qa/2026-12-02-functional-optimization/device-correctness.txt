@@ -1,0 +1,124 @@
+
+OHOS_REPORT_SUM: 6
+OHOS_REPORT_STATUS: class=FunctionalCorrectness
+
+
+OHOS_REPORT_STATUS: class=FunctionalCorrectness
+OHOS_REPORT_STATUS: current=1
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=578
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=ack_and_failure_only_apply_to_the_sent_version
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=FunctionalCorrectness
+OHOS_REPORT_STATUS: current=1
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=578
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=ack_and_failure_only_apply_to_the_sent_version
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=117
+
+
+OHOS_REPORT_STATUS: class=FunctionalCorrectness
+OHOS_REPORT_STATUS: current=2
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=578
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=protects_more_than_one_push_batch
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=FunctionalCorrectness
+OHOS_REPORT_STATUS: current=2
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=578
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=protects_more_than_one_push_batch
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=1187
+
+
+OHOS_REPORT_STATUS: class=FunctionalCorrectness
+OHOS_REPORT_STATUS: current=3
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=578
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=twenty_pages_with_continuation_is_incomplete
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=FunctionalCorrectness
+OHOS_REPORT_STATUS: current=3
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=578
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=twenty_pages_with_continuation_is_incomplete
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=2
+
+
+OHOS_REPORT_STATUS: class=FunctionalCorrectness
+OHOS_REPORT_STATUS: current=4
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=578
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=last_page_and_loop_have_distinct_completeness
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=FunctionalCorrectness
+OHOS_REPORT_STATUS: current=4
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=578
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=last_page_and_loop_have_distinct_completeness
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=1
+
+
+OHOS_REPORT_STATUS: class=FunctionalCorrectness
+OHOS_REPORT_STATUS: current=5
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=578
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=search_keeps_full_results_while_indexes_are_rebuilding
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=FunctionalCorrectness
+OHOS_REPORT_STATUS: current=5
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=578
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=search_keeps_full_results_while_indexes_are_rebuilding
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=39
+
+
+OHOS_REPORT_STATUS: class=FunctionalCorrectness
+OHOS_REPORT_STATUS: current=6
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=578
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=cache_key_changes_with_article_content
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=FunctionalCorrectness
+OHOS_REPORT_STATUS: current=6
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=578
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=cache_key_changes_with_article_content
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=1
+
+
+OHOS_REPORT_STATUS: class=FunctionalCorrectness
+OHOS_REPORT_STATUS: suiteconsuming=1347
+
+
+OHOS_REPORT_SUM: 6

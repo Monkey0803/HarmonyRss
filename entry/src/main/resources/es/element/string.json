@@ -4760,6 +4760,21 @@
     {
       "name": "discover_health_validate",
       "value": "Comprobar validez"
-    }
+    },
+    {"name": "offline_stop", "value": "Detener tras el artículo actual"},
+    {"name": "offline_retry_remaining", "value": "Reintentar los fallidos y pendientes"},
+    {"name": "offline_retry_item", "value": "Reintentar este elemento"},
+    {"name": "subs_batch_added", "value": "Añadido"},
+    {"name": "offline_reason_stopped", "value": "Detenido tras el artículo actual."},
+    {"name": "offline_reason_network", "value": "Sin red. Reintenta cuando haya conexión."},
+    {"name": "offline_reason_wifi", "value": "Esperando Wi-Fi o Ethernet."},
+    {"name": "offline_reason_disabled", "value": "Las descargas automáticas sin conexión están desactivadas."},
+    {"name": "offline_reason_interrupted", "value": "La tarea se interrumpió. Reintenta para continuar."},
+    {"name": "offline_reason_failed", "value": "No se pudieron descargar algunos artículos. Reintenta los fallidos."},
+    {"name": "backup_result_label_links", "value": "Asociaciones de etiquetas añadidas"},
+    {"name": "backup_result_label_folders", "value": "Carpetas inteligentes añadidas"},
+    {"name": "backup_result_label_rules", "value": "Reglas añadidas"},
+    {"name": "backup_result_label_templates", "value": "Plantillas para compartir añadidas"},
+    {"name": "backup_result_partial", "value": "Completado parcialmente: revisa los fallos abajo"}
   ]
 }

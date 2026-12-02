@@ -4760,6 +4760,21 @@
     {
       "name": "discover_health_validate",
       "value": "Check validity"
-    }
+    },
+    {"name": "offline_stop", "value": "Stop after current article"},
+    {"name": "offline_retry_remaining", "value": "Retry failed and remaining"},
+    {"name": "offline_retry_item", "value": "Retry this item"},
+    {"name": "subs_batch_added", "value": "Added"},
+    {"name": "offline_reason_stopped", "value": "Stopped after the current article."},
+    {"name": "offline_reason_network", "value": "Network unavailable. Retry when connected."},
+    {"name": "offline_reason_wifi", "value": "Waiting for Wi-Fi or Ethernet."},
+    {"name": "offline_reason_disabled", "value": "Automatic offline downloads are turned off."},
+    {"name": "offline_reason_interrupted", "value": "The task was interrupted. Retry to continue."},
+    {"name": "offline_reason_failed", "value": "Some articles could not be downloaded. Retry the failed items."},
+    {"name": "backup_result_label_links", "value": "Article–tag links added"},
+    {"name": "backup_result_label_folders", "value": "Smart folders added"},
+    {"name": "backup_result_label_rules", "value": "Rules added"},
+    {"name": "backup_result_label_templates", "value": "Share templates added"},
+    {"name": "backup_result_partial", "value": "Partially completed — review failed sections below"}
   ]
 }

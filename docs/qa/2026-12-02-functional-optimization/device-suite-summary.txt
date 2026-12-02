@@ -1,0 +1,18 @@
+OHOS_REPORT_STATUS: numtests=578
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=invalid_color_falls_back_to_default_pair
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=1
+
+
+OHOS_REPORT_STATUS: class=WidgetThemeColors
+OHOS_REPORT_STATUS: suiteconsuming=4
+
+
+OHOS_REPORT_RESULT: stream=Tests run: 578, Failure: 0, Error: 0, Pass: 578, Ignore: 0
+OHOS_REPORT_CODE: 0
+OHOS_REPORT_STATUS: taskconsuming=19097
+
+TestFinished-ResultCode: 0
+TestFinished-ResultMsg: your test finished!!!
+user test finished.

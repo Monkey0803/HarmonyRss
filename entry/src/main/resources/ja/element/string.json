@@ -4760,6 +4760,21 @@
     {
       "name": "discover_health_validate",
       "value": "有効性を確認"
-    }
+    },
+    {"name": "offline_stop", "value": "現在の記事の完了後に停止"},
+    {"name": "offline_retry_remaining", "value": "失敗・未処理項目を再試行"},
+    {"name": "offline_retry_item", "value": "この項目を再試行"},
+    {"name": "subs_batch_added", "value": "追加済み"},
+    {"name": "offline_reason_stopped", "value": "現在の記事の完了後に停止しました。"},
+    {"name": "offline_reason_network", "value": "ネットワークに接続後、再試行してください。"},
+    {"name": "offline_reason_wifi", "value": "Wi-Fi またはイーサネット接続を待っています。"},
+    {"name": "offline_reason_disabled", "value": "自動オフラインダウンロードは無効です。"},
+    {"name": "offline_reason_interrupted", "value": "前回の処理が中断されました。再試行できます。"},
+    {"name": "offline_reason_failed", "value": "一部の記事をダウンロードできませんでした。再試行できます。"},
+    {"name": "backup_result_label_links", "value": "追加した記事タグ関連"},
+    {"name": "backup_result_label_folders", "value": "追加したスマートフォルダ"},
+    {"name": "backup_result_label_rules", "value": "追加したルール"},
+    {"name": "backup_result_label_templates", "value": "追加した共有テンプレート"},
+    {"name": "backup_result_partial", "value": "一部完了しました。以下の失敗項目を確認してください"}
   ]
 }

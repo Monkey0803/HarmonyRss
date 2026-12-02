@@ -260,6 +260,7 @@ export class FeedViewModel {
       }
       this.scheduleCacheStatsRefresh();
     };
+    await offlineDownloadService.configure(context);
     offlineDownloadService.bindStatePublisher(publishOfflineState);
     articleContentService.bindCacheStatePublisher(publishOfflineState);
     this.all = await articleRepository.loadForList();

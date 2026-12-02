@@ -129,7 +129,7 @@ export struct BackupView {
     }
     backupViewModel.importNow(context).then((summary: BackupSummary | undefined) => {
       if (summary !== undefined) {
-        Toast.show($r('app.string.backup_toast_imported'));
+        Toast.show(summary.failed > 0 ? $r('app.string.backup_result_partial') : $r('app.string.backup_toast_imported'));
         return;
       }
       Toast.show(backupViewModel.lastCancelled
@@ -198,7 +198,7 @@ export struct BackupView {
     }
     backupViewModel.restoreFromCloud(context).then((summary: BackupSummary | undefined) => {
       Toast.show(summary !== undefined
-        ? $r('app.string.backup_toast_restored')
+        ? (summary.failed > 0 ? $r('app.string.backup_result_partial') : $r('app.string.backup_toast_restored'))
         : this.errorText());
     });
   }
@@ -237,7 +237,8 @@ export struct BackupView {
     }
     backupViewModel.restore(context, info).then((ok: boolean) => {
       Toast.show(ok
-        ? $r('app.string.backup_toast_restored')
+        ? ((backupViewModel.summary?.failed ?? 0) > 0 ? $r('app.string.backup_result_partial') :
+          $r('app.string.backup_toast_restored'))
         : this.errorText());
     });
   }

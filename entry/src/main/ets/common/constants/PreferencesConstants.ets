@@ -151,4 +151,6 @@ export class PreferencesConstants {
   static readonly KEY_CLOUD_SYNC_MOCK_DB: string = 'cloudSyncMockDb';
   /** 已添加的服务卡片 formId 列表（JSON 字符串数组；改主题色时定向刷新）。 */
   static readonly KEY_WIDGET_FORM_IDS: string = 'widgetFormIds';
+  /** 离线任务结果与待重试文章 id；仅本机，不进入备份与同步白名单。 */
+  static readonly KEY_OFFLINE_LAST_RUN: string = 'offlineLastRun';
 }

@@ -313,6 +313,10 @@ export class BackupSummary {
   articlesUpdated: number;
   highlightsAdded: number;
   tagsAdded: number;
+  articleTagsAdded: number = 0;
+  smartFoldersAdded: number = 0;
+  rulesAdded: number = 0;
+  templatesAdded: number = 0;
   /** 因依赖缺失 / 无法合并而跳过的条数（不视为失败）。 */
   skipped: number;
   /** 单条写入失败的条数（不中断整次导入）。 */
@@ -336,7 +340,8 @@ export class BackupSummary {
 
   /** 新增总量（订阅 + 文章 + 高亮 + 标签），用于「最近一次结果」摘要行。 */
   totalAdded(): number {
-    return this.feedsAdded + this.articlesAdded + this.highlightsAdded + this.tagsAdded;
+    return this.feedsAdded + this.articlesAdded + this.highlightsAdded + this.tagsAdded +
+      this.articleTagsAdded + this.smartFoldersAdded + this.rulesAdded + this.templatesAdded;
   }
 
   hasChanges(): boolean {

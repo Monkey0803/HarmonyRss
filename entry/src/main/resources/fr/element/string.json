@@ -4760,6 +4760,21 @@
     {
       "name": "discover_health_validate",
       "value": "Vérifier la validité"
-    }
+    },
+    {"name": "offline_stop", "value": "Arrêter après cet article"},
+    {"name": "offline_retry_remaining", "value": "Réessayer les éléments en échec et restants"},
+    {"name": "offline_retry_item", "value": "Réessayer cet élément"},
+    {"name": "subs_batch_added", "value": "Ajouté"},
+    {"name": "offline_reason_stopped", "value": "Arrêté après l’article en cours."},
+    {"name": "offline_reason_network", "value": "Réseau indisponible. Réessayez après connexion."},
+    {"name": "offline_reason_wifi", "value": "En attente du Wi-Fi ou Ethernet."},
+    {"name": "offline_reason_disabled", "value": "Les téléchargements hors ligne automatiques sont désactivés."},
+    {"name": "offline_reason_interrupted", "value": "La tâche a été interrompue. Réessayez pour continuer."},
+    {"name": "offline_reason_failed", "value": "Certains articles n’ont pas pu être téléchargés. Réessayez."},
+    {"name": "backup_result_label_links", "value": "Associations article-étiquette ajoutées"},
+    {"name": "backup_result_label_folders", "value": "Dossiers intelligents ajoutés"},
+    {"name": "backup_result_label_rules", "value": "Règles ajoutées"},
+    {"name": "backup_result_label_templates", "value": "Modèles de partage ajoutés"},
+    {"name": "backup_result_partial", "value": "Partiellement terminé — vérifiez les échecs ci-dessous"}
   ]
 }

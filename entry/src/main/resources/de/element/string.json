@@ -4760,6 +4760,21 @@
     {
       "name": "discover_health_validate",
       "value": "Gültigkeit prüfen"
-    }
+    },
+    {"name": "offline_stop", "value": "Nach aktuellem Artikel stoppen"},
+    {"name": "offline_retry_remaining", "value": "Fehlgeschlagene und übrige erneut versuchen"},
+    {"name": "offline_retry_item", "value": "Diesen Eintrag erneut versuchen"},
+    {"name": "subs_batch_added", "value": "Hinzugefügt"},
+    {"name": "offline_reason_stopped", "value": "Nach dem aktuellen Artikel gestoppt."},
+    {"name": "offline_reason_network", "value": "Kein Netzwerk. Nach Verbindung erneut versuchen."},
+    {"name": "offline_reason_wifi", "value": "Warte auf WLAN oder Ethernet."},
+    {"name": "offline_reason_disabled", "value": "Automatische Offline-Downloads sind ausgeschaltet."},
+    {"name": "offline_reason_interrupted", "value": "Der Vorgang wurde unterbrochen. Erneut versuchen, um fortzufahren."},
+    {"name": "offline_reason_failed", "value": "Einige Artikel konnten nicht geladen werden. Erneut versuchen."},
+    {"name": "backup_result_label_links", "value": "Hinzugefügte Artikel-Tag-Verknüpfungen"},
+    {"name": "backup_result_label_folders", "value": "Hinzugefügte intelligente Ordner"},
+    {"name": "backup_result_label_rules", "value": "Hinzugefügte Regeln"},
+    {"name": "backup_result_label_templates", "value": "Hinzugefügte Freigabevorlagen"},
+    {"name": "backup_result_partial", "value": "Teilweise abgeschlossen – fehlgeschlagene Abschnitte unten prüfen"}
   ]
 }

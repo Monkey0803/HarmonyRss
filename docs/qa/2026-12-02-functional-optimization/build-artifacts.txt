@@ -1,0 +1,38 @@
+entry/build/default/outputs/default/entry-default-signed.hap
+SHA256 5ff57b646b215bdeae352b2c5d184b364e70b251d14e2cb6b4b55e1d13487c68
+entry/build/default/outputs/ohosTest/entry-ohosTest-signed.hap
+SHA256 c99fe3f2f9ffdc5766c629d7c2b87861a706739dc1fc67b354702fb8d0ced87d
+
+Main build:
+> hvigor UP-TO-DATE :entry:default@SignHap...
+> hvigor Finished :entry:default@CollectDebugSymbol... after 1 ms
+> hvigor Finished :entry:assembleHap... after 1 ms
+> hvigor BUILD SUCCESSFUL in 205 ms
+
+33 tasks in total: 14 executed, 19 up-to-date
+
+Merged central compile_commands.json for C++ language server.
+
+Build completed successfully
+
+New version 1.3.13-alpha available, run `devecocli update` to upgrade
+
+Test build:
+> hvigor Finished :entry:ohosTest@SignHap... after 85 ms
+> hvigor Finished :entry:ohosTest@CollectDebugSymbol... after 1 ms
+> hvigor Finished :entry:assembleHap... after 1 ms
+> hvigor BUILD SUCCESSFUL in 2 s 175 ms
+
+34 tasks in total: 18 executed, 16 up-to-date
+
+Merged central compile_commands.json for C++ language server.
+
+Build completed successfully
+
+New version 1.3.13-alpha available, run `devecocli update` to upgrade
+
+Main reinstall:
+[Info]App install path:/Users/huxiaohui/Documents/YostarWork/Github/HM/HarmonyRss/entry/build/default/outputs/default/entry-default-signed.hap msg:install bundle successfully.
+AppMod finish
+
+start ability successfully.

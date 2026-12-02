@@ -140,7 +140,7 @@ export struct BackupResultCard {
   build() {
     Column() {
       Row() {
-        Text($r('app.string.backup_result_title'))
+        Text(this.summary.failed > 0 ? $r('app.string.backup_result_partial') : $r('app.string.backup_result_title'))
           .fontSize($r('app.float.font_size_caption'))
           .fontColor($r('app.color.hm_text_secondary'))
         Blank()
@@ -164,6 +164,14 @@ export struct BackupResultCard {
       BackupStatRow({ label: $r('app.string.backup_result_label_highlights'), value: this.summary.highlightsAdded })
       Divider().color($r('app.color.hm_divider'))
       BackupStatRow({ label: $r('app.string.backup_result_label_tags'), value: this.summary.tagsAdded })
+      Divider().color($r('app.color.hm_divider'))
+      BackupStatRow({ label: $r('app.string.backup_result_label_links'), value: this.summary.articleTagsAdded })
+      Divider().color($r('app.color.hm_divider'))
+      BackupStatRow({ label: $r('app.string.backup_result_label_folders'), value: this.summary.smartFoldersAdded })
+      Divider().color($r('app.color.hm_divider'))
+      BackupStatRow({ label: $r('app.string.backup_result_label_rules'), value: this.summary.rulesAdded })
+      Divider().color($r('app.color.hm_divider'))
+      BackupStatRow({ label: $r('app.string.backup_result_label_templates'), value: this.summary.templatesAdded })
       Divider().color($r('app.color.hm_divider'))
       BackupStatRow({ label: $r('app.string.backup_result_label_skipped'), value: this.summary.skipped })
       if (this.summary.failed > 0) {

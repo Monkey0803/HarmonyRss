@@ -55,6 +55,18 @@ export struct SettingsFeedView {
     this.reloadOfflineUsage();
   }
 
+  private offlineReason(): ResourceStr {
+    switch (offlineDownloadService.reason) {
+      case 'stopped': return $r('app.string.offline_reason_stopped');
+      case 'network': return $r('app.string.offline_reason_network');
+      case 'wifi': return $r('app.string.offline_reason_wifi');
+      case 'disabled': return $r('app.string.offline_reason_disabled');
+      case 'limit': return $r('app.string.offline_limit');
+      case 'interrupted': return $r('app.string.offline_reason_interrupted');
+      default: return $r('app.string.offline_reason_failed');
+    }
+  }
+
   private async reloadOfflineUsage(): Promise<void> {
     await articleDatabase.whenReady();
     offlineDownloadService.bytes = await articleRepository.offlineCacheBytes();
@@ -250,7 +262,7 @@ export struct SettingsFeedView {
               })
           }
           .width('100%')
-          .height($r('app.float.row_height'))
+          .constraintSize({ minHeight: $r('app.float.row_height') })
           .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_m') })
           Divider().color($r('app.color.hm_divider'))
           Row() {
@@ -266,7 +278,7 @@ export struct SettingsFeedView {
               })
           }
           .width('100%')
-          .height($r('app.float.row_height'))
+          .constraintSize({ minHeight: $r('app.float.row_height') })
           .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_m') })
           Divider().color($r('app.color.hm_divider'))
           Row() {
@@ -282,7 +294,7 @@ export struct SettingsFeedView {
               .maxLines(1)
           }
           .width('100%')
-          .height($r('app.float.row_height'))
+          .constraintSize({ minHeight: $r('app.float.row_height') })
           .padding({ left: $r('app.float.space_m'), right: $r('app.float.space_m') })
           .onClick(() => {
             offlineDownloadService.prepare(feedViewModel.feeds, true).catch(() => {});
@@ -294,6 +306,27 @@ export struct SettingsFeedView {
         if (offlineDownloadService.total > 0 && !offlineDownloadService.running) {
           Text($r('app.string.offline_result', offlineDownloadService.completed, offlineDownloadService.failed,
             offlineDownloadService.total - offlineDownloadService.completed - offlineDownloadService.failed))
+            .fontSize($r('app.float.font_size_caption'))
+            .fontColor($r('app.color.hm_text_secondary'))
+            .width('100%')
+            .margin({ top: $r('app.float.space_s') })
+        }
+        if (offlineDownloadService.running) {
+          ActionSettingRow({
+            icon: $r('sys.symbol.xmark'),
+            title: $r('app.string.offline_stop'),
+            onAction: () => { offlineDownloadService.stop(); }
+          })
+        } else if (offlineDownloadService.retryCount > 0) {
+          ActionSettingRow({
+            icon: $r('sys.symbol.arrow_down_circle'),
+            title: $r('app.string.offline_retry_remaining'),
+            onAction: () => { offlineDownloadService.retryLast(feedViewModel.feeds); }
+          })
+        }
+        if (offlineDownloadService.reason.length > 0 && offlineDownloadService.reason !== 'running' &&
+          offlineDownloadService.reason !== 'completed') {
+          Text(this.offlineReason())
             .fontSize($r('app.float.font_size_caption'))
             .fontColor($r('app.color.hm_text_secondary'))
             .width('100%')

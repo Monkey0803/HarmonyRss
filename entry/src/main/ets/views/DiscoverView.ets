@@ -58,6 +58,7 @@ export struct DiscoverView {
     const context: common.Context | undefined = this.getUIContext().getHostContext();
     if (context !== undefined) {
       discoverCatalogService.open(context);
+      discoverHealthService.open(context);
     }
   }
 

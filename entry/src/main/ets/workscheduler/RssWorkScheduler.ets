@@ -76,6 +76,7 @@ export default class RssWorkScheduler extends WorkSchedulerExtensionAbility {
     }
     // 通知 / 抓取间隔 / 保留策略都存在偏好库里：扩展与界面可能不是同一份模块状态，这里自己读一次。
     await settingsStore.load(context);
+    await offlineDownloadService.configure(context);
     const fresh: Article[] = [];
     for (let i = 0; i < feeds.length; i += 1) {
       const feed: FeedSource = feeds[i];

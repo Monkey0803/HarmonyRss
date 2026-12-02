@@ -106,7 +106,7 @@ export class BackupImportApplier {
         links.push(new BackupArticleTag(item.articleId, mappedTagId));
       }
       const linksAdded: number = await tagStore.mergeArticleTagsForBackup(links);
-      // BackupSummary 没有标签关联字段：只记日志，避免为它改动对外的统计契约。
+      summary.articleTagsAdded = linksAdded;
       hilog.info(DOMAIN, TAG, 'article tags merged: %{public}d', linksAdded);
     } catch (err) {
       logFailure('applyArticleTags', err as Object);
@@ -116,6 +116,7 @@ export class BackupImportApplier {
     // 5) 智能文件夹 / 规则：按 id 合并（存在即跳过，不覆盖本地编辑）。
     try {
       const foldersAdded: number = await smartFolderStore.mergeForBackup(doc.smartFolders);
+      summary.smartFoldersAdded = foldersAdded;
       hilog.info(DOMAIN, TAG, 'smart folders merged: %{public}d', foldersAdded);
     } catch (err) {
       logFailure('applySmartFolders', err as Object);
@@ -123,6 +124,7 @@ export class BackupImportApplier {
     }
     try {
       const rulesAdded: number = await ruleStore.mergeForBackup(doc.rules);
+      summary.rulesAdded = rulesAdded;
       hilog.info(DOMAIN, TAG, 'rules merged: %{public}d', rulesAdded);
     } catch (err) {
       logFailure('applyRules', err as Object);
@@ -154,6 +156,8 @@ export class BackupImportApplier {
         const saved: boolean = await shareTemplates.saveAll(merged);
         if (!saved) {
           summary.failed += 1;
+        } else {
+          summary.templatesAdded = added;
         }
       }
     } catch (err) {

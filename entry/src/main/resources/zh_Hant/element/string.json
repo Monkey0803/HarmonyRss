@@ -4760,6 +4760,21 @@
     {
       "name": "discover_health_validate",
       "value": "檢測有效性"
-    }
+    },
+    {"name": "offline_stop", "value": "完成目前文章後停止"},
+    {"name": "offline_retry_remaining", "value": "重試失敗及未處理項目"},
+    {"name": "offline_retry_item", "value": "重試此項"},
+    {"name": "subs_batch_added", "value": "已加入"},
+    {"name": "offline_reason_stopped", "value": "已在目前文章完成後停止。"},
+    {"name": "offline_reason_network", "value": "網絡無法使用，連線後可重試。"},
+    {"name": "offline_reason_wifi", "value": "等待 Wi-Fi 或乙太網路連線。"},
+    {"name": "offline_reason_disabled", "value": "自動離線下載已關閉。"},
+    {"name": "offline_reason_interrupted", "value": "上次工作已中斷，可重試繼續。"},
+    {"name": "offline_reason_failed", "value": "部分文章下載失敗，可重試失敗項目。"},
+    {"name": "backup_result_label_links", "value": "新增文章標籤關聯"},
+    {"name": "backup_result_label_folders", "value": "新增智慧資料夾"},
+    {"name": "backup_result_label_rules", "value": "新增規則"},
+    {"name": "backup_result_label_templates", "value": "新增分享範本"},
+    {"name": "backup_result_partial", "value": "部分完成，請檢查下方失敗項目"}
   ]
 }
