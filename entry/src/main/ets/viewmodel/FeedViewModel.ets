@@ -214,6 +214,7 @@ export class FeedViewModel {
   /** 已预取过正文的文章 id（详情页读完当前文章后预热下一篇）。 */
   private prefetched: Set<string> = new Set<string>();
   private observedDataVersion: number = 0;
+  private cacheStatsRefreshTimer: number = -1;
 
   /**
    * 轻量装配：订阅源 → 本地缓存（离线可读），**不触发联网抓取**。
@@ -257,6 +258,7 @@ export class FeedViewModel {
           break;
         }
       }
+      this.scheduleCacheStatsRefresh();
     };
     offlineDownloadService.bindStatePublisher(publishOfflineState);
     articleContentService.bindCacheStatePublisher(publishOfflineState);
@@ -1876,6 +1878,18 @@ export class FeedViewModel {
     const stats: CacheStats = await articleRepository.cacheStats();
     this.cachedArticles = stats.articles;
     this.cachedChars = stats.bytes;
+    offlineDownloadService.bytes = await articleRepository.offlineCacheBytes();
+  }
+
+  /** Reader 文本与延迟补图会先后写库；合并频繁通知并刷新两处缓存占用。 */
+  private scheduleCacheStatsRefresh(): void {
+    if (this.cacheStatsRefreshTimer >= 0) {
+      clearTimeout(this.cacheStatsRefreshTimer);
+    }
+    this.cacheStatsRefreshTimer = setTimeout(() => {
+      this.cacheStatsRefreshTimer = -1;
+      this.refreshCacheStats().catch(() => {});
+    }, 300);
   }
 
   /** 清理未收藏文章的正文缓存，返回清理条数；内存里的正文一并失效。 */

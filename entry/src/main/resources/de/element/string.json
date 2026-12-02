@@ -4495,6 +4495,10 @@
       "value": "Downloaded %1$d / %2$d"
     },
     {
+      "name": "offline_result",
+      "value": "Letzter Download: Text für %1$d gespeichert, %2$d fehlgeschlagen, %3$d offen"
+    },
+    {
       "name": "offline_limit",
       "value": "200 MB cache limit reached; automatic downloads paused"
     },

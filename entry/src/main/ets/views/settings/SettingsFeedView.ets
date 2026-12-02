@@ -291,6 +291,14 @@ export struct SettingsFeedView {
         .width('100%')
         .backgroundColor($r('app.color.hm_card_background'))
         .borderRadius($r('app.float.radius_card'))
+        if (offlineDownloadService.total > 0 && !offlineDownloadService.running) {
+          Text($r('app.string.offline_result', offlineDownloadService.completed, offlineDownloadService.failed,
+            offlineDownloadService.total - offlineDownloadService.completed - offlineDownloadService.failed))
+            .fontSize($r('app.float.font_size_caption'))
+            .fontColor($r('app.color.hm_text_secondary'))
+            .width('100%')
+            .margin({ top: $r('app.float.space_s') })
+        }
         Text(offlineDownloadService.atLimit ? $r('app.string.offline_limit') :
           $r('app.string.offline_usage', Math.round(offlineDownloadService.bytes / 1024 / 1024)))
           .fontSize($r('app.float.font_size_caption'))

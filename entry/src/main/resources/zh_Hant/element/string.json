@@ -4495,6 +4495,10 @@
       "value": "已下载 %1$d / %2$d"
     },
     {
+      "name": "offline_result",
+      "value": "上次下載：正文已存 %1$d，失敗 %2$d，未處理 %3$d"
+    },
+    {
       "name": "offline_limit",
       "value": "已达到 200 MB 缓存上限，自动下载已暂停"
     },
